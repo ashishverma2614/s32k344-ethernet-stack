@@ -1,0 +1,38 @@
+<!-- SPDX-License-Identifier: MIT. Copyright (c) 2026 Ashish kumar Verma. -->
+<svg viewBox="0 0 820 400" role="img" aria-label="Sequence diagram of one TCP connection between the laptop and the board: three-way handshake, 100 bytes each way, and the four-segment close started by the board." xmlns="http://www.w3.org/2000/svg" width="820" height="400" color="#16212A" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<rect x="0" y="0" width="100%" height="100%" rx="10" fill="#FFFFFF"/>
+          <defs>
+            <marker id="ar10c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#A85D28"/></marker>
+            <marker id="ar10s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#10708A"/></marker>
+          </defs>
+          <text x="100" y="22" font-family="Archivo, sans-serif" font-size="13" font-weight="600" text-anchor="middle" fill="currentColor">Your laptop</text>
+          <text x="700" y="22" font-family="Archivo, sans-serif" font-size="13" font-weight="600" text-anchor="middle" fill="currentColor">Your board</text>
+          <line x1="100" y1="34" x2="100" y2="380" stroke="currentColor" stroke-width="1.2" opacity=".35"/>
+          <line x1="700" y1="34" x2="700" y2="380" stroke="currentColor" stroke-width="1.2" opacity=".35"/>
+          <g font-family="IBM Plex Mono, monospace" font-size="10.5">
+            <text x="10" y="56" fill="currentColor" opacity=".55">open</text>
+            <line x1="104" y1="62" x2="696" y2="62" stroke="#A85D28" stroke-width="1.7" marker-end="url(#ar10c)"/>
+            <text x="400" y="56" text-anchor="middle" fill="#A85D28">SYN  seq …697</text>
+            <line x1="696" y1="90" x2="104" y2="90" stroke="#10708A" stroke-width="1.7" marker-end="url(#ar10s)"/>
+            <text x="400" y="84" text-anchor="middle" fill="#10708A">SYN ACK  seq …414  ack …698</text>
+            <line x1="104" y1="118" x2="696" y2="118" stroke="#A85D28" stroke-width="1.7" marker-end="url(#ar10c)"/>
+            <text x="400" y="112" text-anchor="middle" fill="#A85D28">ACK  ack …415</text>
+            <text x="10" y="160" fill="currentColor" opacity=".55">data</text>
+            <line x1="104" y1="166" x2="696" y2="166" stroke="#A85D28" stroke-width="2.2" marker-end="url(#ar10c)"/>
+            <text x="400" y="160" text-anchor="middle" fill="#A85D28">100 bytes  seq …698</text>
+            <line x1="696" y1="194" x2="104" y2="194" stroke="#10708A" stroke-width="2.2" marker-end="url(#ar10s)"/>
+            <text x="400" y="188" text-anchor="middle" fill="#10708A">100 bytes back  seq …415  ack …798</text>
+            <line x1="104" y1="222" x2="696" y2="222" stroke="#A85D28" stroke-width="1.7" marker-end="url(#ar10c)"/>
+            <text x="400" y="216" text-anchor="middle" fill="#A85D28">ACK  ack …515</text>
+            <text x="10" y="264" fill="currentColor" opacity=".55">close</text>
+            <line x1="696" y1="270" x2="104" y2="270" stroke="#10708A" stroke-width="1.7" marker-end="url(#ar10s)"/>
+            <text x="400" y="264" text-anchor="middle" fill="#10708A">FIN  seq …515</text>
+            <line x1="104" y1="298" x2="696" y2="298" stroke="#A85D28" stroke-width="1.7" marker-end="url(#ar10c)"/>
+            <text x="400" y="292" text-anchor="middle" fill="#A85D28">ACK  ack …516</text>
+            <line x1="104" y1="326" x2="696" y2="326" stroke="#A85D28" stroke-width="1.7" marker-end="url(#ar10c)"/>
+            <text x="400" y="320" text-anchor="middle" fill="#A85D28">FIN  seq …798</text>
+            <line x1="696" y1="354" x2="104" y2="354" stroke="#10708A" stroke-width="1.7" marker-end="url(#ar10s)"/>
+            <text x="400" y="348" text-anchor="middle" fill="#10708A">ACK  ack …799</text>
+            <text x="706" y="378" fill="#10708A">TIME-WAIT, 60 s</text>
+          </g>
+        </svg>

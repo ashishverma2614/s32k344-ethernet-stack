@@ -1,0 +1,36 @@
+<!-- SPDX-License-Identifier: MIT. Copyright (c) 2026 Ashish kumar Verma. -->
+<svg viewBox="0 0 880 190" role="img" aria-label="Ethernet frame layout: 6-byte destination, 6-byte source, 2-byte EtherType, 46 to 1500 bytes of payload, and a 4-byte frame check sequence." xmlns="http://www.w3.org/2000/svg" width="880" height="190" color="#16212A" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<rect x="0" y="0" width="100%" height="100%" rx="10" fill="#FFFFFF"/>
+          <rect x="10"  y="52" width="130" height="46" rx="3" fill="#F2E3D6" stroke="#A85D28" stroke-width="1.5"/>
+          <rect x="140" y="52" width="130" height="46" rx="3" fill="#F2E3D6" stroke="#A85D28" stroke-width="1.5"/>
+          <rect x="270" y="52" width="90"  height="46" rx="3" fill="#F2E3D6" stroke="#A85D28" stroke-width="1.5"/>
+          <rect x="360" y="52" width="380" height="46" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <rect x="740" y="52" width="110" height="46" rx="3" fill="#F2E3D6" stroke="#A85D28" stroke-width="1.5"/>
+
+          <text x="75"  y="72" font-family="Archivo, sans-serif" font-size="12" text-anchor="middle" fill="currentColor">Destination</text>
+          <text x="75"  y="89" font-family="IBM Plex Mono, monospace" font-size="10" text-anchor="middle" fill="#A85D28">6 bytes</text>
+          <text x="205" y="72" font-family="Archivo, sans-serif" font-size="12" text-anchor="middle" fill="currentColor">Source</text>
+          <text x="205" y="89" font-family="IBM Plex Mono, monospace" font-size="10" text-anchor="middle" fill="#A85D28">6 bytes</text>
+          <text x="315" y="72" font-family="Archivo, sans-serif" font-size="12" text-anchor="middle" fill="currentColor">Type</text>
+          <text x="315" y="89" font-family="IBM Plex Mono, monospace" font-size="10" text-anchor="middle" fill="#A85D28">2</text>
+          <text x="550" y="72" font-family="Archivo, sans-serif" font-size="12" text-anchor="middle" fill="currentColor">Payload</text>
+          <text x="550" y="89" font-family="IBM Plex Mono, monospace" font-size="10" text-anchor="middle" fill="currentColor" opacity=".7">46 &#8211; 1500 bytes</text>
+          <text x="795" y="72" font-family="Archivo, sans-serif" font-size="12" text-anchor="middle" fill="currentColor">FCS</text>
+          <text x="795" y="89" font-family="IBM Plex Mono, monospace" font-size="10" text-anchor="middle" fill="#A85D28">4</text>
+
+          <text x="10" y="34" font-family="IBM Plex Mono, monospace" font-size="10" fill="currentColor" opacity=".55">HEADER &#8212; 14 BYTES, ALWAYS</text>
+          <line x1="10" y1="40" x2="360" y2="40" stroke="#A85D28" stroke-width="1" opacity=".5"/>
+
+          <text x="740" y="34" font-family="IBM Plex Mono, monospace" font-size="10" fill="currentColor" opacity=".55">CHECKSUM</text>
+          <line x1="740" y1="40" x2="850" y2="40" stroke="#A85D28" stroke-width="1" opacity=".5"/>
+
+          <text x="10" y="128" font-family="IBM Plex Mono, monospace" font-size="11" fill="currentColor" opacity=".8">02 00 00 00 00 01</text>
+          <text x="140" y="128" font-family="IBM Plex Mono, monospace" font-size="11" fill="currentColor" opacity=".8">&#8203; …sender…</text>
+          <text x="272" y="128" font-family="IBM Plex Mono, monospace" font-size="11" fill="currentColor" opacity=".8">08 00</text>
+          <text x="362" y="128" font-family="IBM Plex Mono, monospace" font-size="11" fill="currentColor" opacity=".8">45 00 00 3C …</text>
+          <text x="742" y="128" font-family="IBM Plex Mono, monospace" font-size="11" fill="currentColor" opacity=".8">by hardware</text>
+
+          <text x="10" y="156" font-family="Archivo, sans-serif" font-size="11.5" fill="currentColor" opacity=".62">your board</text>
+          <text x="272" y="156" font-family="Archivo, sans-serif" font-size="11.5" fill="#10708A">0x0800 = "IPv4 inside"</text>
+          <text x="362" y="156" font-family="Archivo, sans-serif" font-size="11.5" fill="currentColor" opacity=".62">the IP packet from chapter 2</text>
+        </svg>

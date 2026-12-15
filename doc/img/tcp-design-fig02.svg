@@ -1,0 +1,42 @@
+<!-- SPDX-License-Identifier: MIT. Copyright (c) 2026 Ashish kumar Verma. -->
+<svg viewBox="0 0 900 430" role="img" aria-label="All eleven TCP states with transitions: LISTEN and SYN-SENT leading to SYN-RECEIVED and ESTABLISHED; passive close through CLOSE-WAIT and LAST-ACK; active close through FIN-WAIT-1, FIN-WAIT-2 or CLOSING, into TIME-WAIT, then CLOSED." xmlns="http://www.w3.org/2000/svg" width="900" height="430" color="#16212A" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<rect x="0" y="0" width="100%" height="100%" rx="10" fill="#FFFFFF"/>
+<defs><marker id="sa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker>
+<marker id="sac" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#A85D28"/></marker>
+<marker id="sas" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#10708A"/></marker></defs>
+<g font-family="Archivo,sans-serif" font-size="11.5">
+<!-- CLOSED -->
+<rect x="380" y="14" width="140" height="34" rx="4" fill="#ECF1F3" stroke="currentColor" stroke-width="1.4"/><text x="450" y="36" text-anchor="middle" fill="currentColor" font-weight="600">CLOSED</text>
+<!-- LISTEN / SYN-SENT -->
+<rect x="150" y="90" width="140" height="34" rx="4" fill="#ECF1F3" stroke="currentColor" stroke-width="1.4"/><text x="220" y="112" text-anchor="middle" fill="currentColor" font-weight="600">LISTEN</text>
+<rect x="610" y="90" width="140" height="34" rx="4" fill="#F2E3D6" stroke="#A85D28" stroke-width="1.4"/><text x="680" y="112" text-anchor="middle" fill="currentColor" font-weight="600">SYN-SENT</text>
+<line x1="420" y1="48" x2="270" y2="88" stroke="currentColor" stroke-width="1.2" marker-end="url(#sa)"/><text x="300" y="60" fill="currentColor" opacity=".7" font-size="10.5">Listen()</text>
+<line x1="480" y1="48" x2="630" y2="88" stroke="#A85D28" stroke-width="1.2" marker-end="url(#sac)"/><text x="530" y="60" fill="#A85D28" font-size="10.5">Connect() → SYN</text>
+<!-- SYN-RECEIVED -->
+<rect x="380" y="166" width="140" height="34" rx="4" fill="#ECF1F3" stroke="currentColor" stroke-width="1.4"/><text x="450" y="188" text-anchor="middle" fill="currentColor" font-weight="600">SYN-RECEIVED</text>
+<line x1="240" y1="124" x2="400" y2="164" stroke="currentColor" stroke-width="1.2" marker-end="url(#sa)"/><text x="245" y="150" fill="currentColor" opacity=".7" font-size="10.5">SYN in → SYN-ACK</text>
+<line x1="640" y1="124" x2="520" y2="166" stroke="#A85D28" stroke-width="1.2" marker-end="url(#sac)" stroke-dasharray="4 3"/><text x="585" y="152" fill="#A85D28" font-size="10.5" opacity=".8">SYN in (simultaneous)</text>
+<!-- ESTABLISHED -->
+<rect x="380" y="242" width="140" height="34" rx="4" fill="#DDEFE4" stroke="#24714A" stroke-width="1.6"/><text x="450" y="264" text-anchor="middle" fill="currentColor" font-weight="600">ESTABLISHED</text>
+<line x1="450" y1="200" x2="450" y2="240" stroke="currentColor" stroke-width="1.2" marker-end="url(#sa)"/><text x="458" y="224" fill="currentColor" opacity=".7" font-size="10.5">ACK in</text>
+<line x1="680" y1="124" x2="530" y2="250" stroke="#A85D28" stroke-width="1.2" marker-end="url(#sac)"/><text x="620" y="200" fill="#A85D28" font-size="10.5">SYN-ACK in → ACK</text>
+<!-- passive close -->
+<rect x="80" y="318" width="140" height="34" rx="4" fill="#ECF1F3" stroke="currentColor" stroke-width="1.4"/><text x="150" y="340" text-anchor="middle" fill="currentColor" font-weight="600">CLOSE-WAIT</text>
+<rect x="80" y="386" width="140" height="34" rx="4" fill="#ECF1F3" stroke="currentColor" stroke-width="1.4"/><text x="150" y="408" text-anchor="middle" fill="currentColor" font-weight="600">LAST-ACK</text>
+<line x1="380" y1="262" x2="200" y2="318" stroke="currentColor" stroke-width="1.2" marker-end="url(#sa)"/><text x="230" y="292" fill="currentColor" opacity=".7" font-size="10.5">FIN in → ACK</text>
+<line x1="150" y1="352" x2="150" y2="384" stroke="currentColor" stroke-width="1.2" marker-end="url(#sa)"/><text x="158" y="372" fill="currentColor" opacity=".7" font-size="10.5">Close() → FIN</text>
+<path d="M 80 400 Q 30 400 30 60 Q 30 30 378 30" fill="none" stroke="currentColor" stroke-width="1.2" marker-end="url(#sa)" opacity=".6"/><text x="36" y="230" fill="currentColor" opacity=".6" font-size="10.5" transform="rotate(-90 36 230)">ACK of FIN in</text>
+<!-- active close -->
+<rect x="640" y="318" width="140" height="34" rx="4" fill="#DCEDF2" stroke="#10708A" stroke-width="1.4"/><text x="710" y="340" text-anchor="middle" fill="currentColor" font-weight="600">FIN-WAIT-1</text>
+<rect x="640" y="386" width="140" height="34" rx="4" fill="#DCEDF2" stroke="#10708A" stroke-width="1.4"/><text x="710" y="408" text-anchor="middle" fill="currentColor" font-weight="600">FIN-WAIT-2</text>
+<rect x="400" y="386" width="120" height="34" rx="4" fill="#DCEDF2" stroke="#10708A" stroke-width="1.4"/><text x="460" y="408" text-anchor="middle" fill="currentColor" font-weight="600">CLOSING</text>
+<rect x="400" y="318" width="120" height="34" rx="4" fill="#DCEDF2" stroke="#10708A" stroke-width="1.6"/><text x="460" y="340" text-anchor="middle" fill="currentColor" font-weight="600">TIME-WAIT</text>
+<line x1="520" y1="262" x2="660" y2="318" stroke="#10708A" stroke-width="1.2" marker-end="url(#sas)"/><text x="565" y="292" fill="#10708A" font-size="10.5">Close() → FIN</text>
+<line x1="710" y1="352" x2="710" y2="384" stroke="#10708A" stroke-width="1.2" marker-end="url(#sas)"/><text x="718" y="372" fill="#10708A" font-size="10.5">ACK in</text>
+<line x1="640" y1="402" x2="522" y2="402" stroke="#10708A" stroke-width="1.2" marker-end="url(#sas)"/><text x="540" y="396" fill="#10708A" font-size="10.5">FIN in → ACK</text>
+<line x1="640" y1="335" x2="522" y2="335" stroke="#10708A" stroke-width="1.2" marker-end="url(#sas)"/><text x="525" y="312" fill="#10708A" font-size="10.5">FIN+ACK in → ACK</text>
+<line x1="460" y1="384" x2="460" y2="354" stroke="#10708A" stroke-width="1.2" marker-end="url(#sas)"/><text x="466" y="372" fill="#10708A" font-size="10.5">ACK in</text>
+<path d="M 640 398 Q 600 380 560 360 L 522 345" fill="none" stroke="#10708A" stroke-width="1.2" marker-end="url(#sas)"/>
+<path d="M 400 330 Q 340 300 340 60 Q 340 34 378 34" fill="none" stroke="#10708A" stroke-width="1.2" marker-end="url(#sas)"/><text x="346" y="170" fill="#10708A" font-size="10.5" transform="rotate(-90 346 170)">2·MSL elapsed</text>
+</g>
+</svg>

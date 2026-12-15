@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "S32K344 Ethernet Stack: bare-metal TCP/IP for the FRDM-A-S32K344"
+abstract: >-
+  A bare-metal Ethernet and TCP/IP stack for the S32K344 microcontroller and
+  the FRDM-A-S32K344 board, written from scratch in C: DWC_EQOS MAC and
+  KSZ8091 PHY drivers, interrupt-driven receive, ARP, IPv4, ICMP, UDP, a DHCP
+  client and a full RFC 9293 TCP, with the test tools and records that prove it.
+authors:
+  - given-names: "Ashish kumar"
+    family-names: "Verma"
+    alias: "ashishverma2614"
+repository-code: "https://github.com/ashishverma2614/s32k344-ethernet-stack"
+license: MIT
+version: "1.0.0"
+keywords:
+  - S32K344
+  - FRDM-A-S32K344
+  - Ethernet
+  - TCP/IP
+  - bare metal
+  - embedded
+  - DWC_EQOS
+  - KSZ8091
+  - RMII
+  - DHCP
+  - TCP

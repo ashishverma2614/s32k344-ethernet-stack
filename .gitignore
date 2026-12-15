@@ -1,0 +1,43 @@
+# Build output: terminal build, S32 Design Studio configurations, PC tests
+/build/
+/Debug_FLASH/
+/Release_FLASH/
+/Debug_RAM/
+/Release_RAM/
+/host/build/
+*.o
+*.d
+*.elf
+*.map
+*.hex
+*.bin
+*.srec
+*.args
+*.siz
+*.lst
+
+# Generated API reference (rebuild with documentation/generate_docs.*)
+/documentation/html/
+
+# Captures and reports written by running the test tools locally.
+# The records kept on purpose live in doc/ and are not matched here.
+/*.pcap
+/*.pcapng
+/tools/*.pcap
+/tools/*.pcapng
+/deaf*.txt
+
+# Python
+__pycache__/
+*.pyc
+
+# IDE workspace metadata and editors
+.metadata/
+.vscode/
+*.swp
+*~
+
+# Operating systems
+Thumbs.db
+Desktop.ini
+.DS_Store

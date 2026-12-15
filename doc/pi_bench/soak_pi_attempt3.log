@@ -1,0 +1,397 @@
+=== round 1 01:26:20
+board: ip=192.168.7.50 mask=255.255.255.0 gw=192.168.7.1 dhcp=4 fb=0 server=192.168.7.1 lease=3600 left=2229 t1=1580 disc=2 req
+== L1 echo sizes
+L1   PASS  15 sizes, 1..8192
+== L2 bulk 256 KB
+L2   PASS  0.94 s, 546 KB/s both ways, rtx=0 frtx=0 dupt=0 oooh=0 mrxd=0
+== L5 two clients
+L5   PASS  2 x 64 KB in 0.35 / 0.73 s
+== L4 board as client
+L4   PASS  connect -> ok, hello b'HELLO FROM S32K344', echo b'ping from pi', EOF True
+== L3 board closes first (Linux peer)
+L3   PASS  EOF=True, FIN-WAIT-2 while held=6, TIME-WAIT after our FIN=10, still after close=10, RSTs from Linux=0
+== L7 flood: 300 connections
+L7   PASS  0.1 s: served=1 refused=299 unresolved=0; board busy=299 acc=1; echo afterwards True
+== L8 drop 1/20 out
+L8   PASS  1.0 s rtx=0 frtx=15 bko=0 dupr=83 dupt=0 oooh=0 ooom=0 dtx=15 drx=0 ab=0 mrxd=8
+== L9 drop 1/20 in
+L9   PASS  4.2 s rtx=0 frtx=0 bko=0 dupr=0 dupt=64 oooh=25 ooom=25 dtx=0 drx=21 ab=0 mrxd=0
+== L10 drop 1/5 both
+L10  PASS  56.7 s rtx=17 frtx=5 bko=17 dupr=28 dupt=17 oooh=10 ooom=10 dtx=19 drx=31 ab=0 mrxd=0
+== L11 drop the SYN-ACK
+L11  PASS  connected=True after 2.1 s synr=2 rtx=1 dtx=3 
+== L12 drop our FIN
+L12  PASS  LAST-ACK during loss=True, rtx=2 cc=1 ab=0, freed=True
+== L13 GET /
+L13  PASS  status=200 type=text/html; charset=utf-8 length=3928
+== L14 GET /nothing
+L14  PASS  status=404
+== L15 100 sequential
+L15  PASS  100 of 100 in 1.2 s; blocks 0 0
+== L16 8 at once
+L16  PASS  0.0 s: 200=2 other=['[Errno 111] Connection refused', '[Errno 111] Connection refused', '[Errno 111] Connection refused', '[Errno 111] Connection refused', '[Errno 111] Connection refused', '[Errno 111] Connection refused'] unresolved=0, afterwards 200
+== L17 silence then garbage
+L17  PASS  b'HTTP/1.0 408 Request Timeout\r' after 3.0 s; b'HTTP/1.0 400 Bad Request\r'
+N5   PASS  bad checksums from the board: 0; RSTs from the board: 305; segments tshark calls retransmissions from the board: 37 (the injected-loss cases account for them)
+capture: /tmp/soak_round.pcap failures: []
+=== round 2 01:28:48
+board: ip=192.168.7.50 mask=255.255.255.0 gw=192.168.7.1 dhcp=4 fb=0 server=192.168.7.1 lease=3600 left=2080 t1=1580 disc=2 req
+== L1 echo sizes
+L1   PASS  15 sizes, 1..8192
+== L2 bulk 256 KB
+L2   PASS  0.94 s, 546 KB/s both ways, rtx=0 frtx=0 dupt=0 oooh=0 mrxd=0
+== L5 two clients
+L5   PASS  2 x 64 KB in 0.32 / 0.72 s
+== L4 board as client
+L4   PASS  connect -> ok, hello b'HELLO FROM S32K344', echo b'ping from pi', EOF True
+== L3 board closes first (Linux peer)
+L3   PASS  EOF=True, FIN-WAIT-2 while held=6, TIME-WAIT after our FIN=10, still after close=10, RSTs from Linux=0
+== L7 flood: 300 connections
+L7   PASS  0.1 s: served=1 refused=299 unresolved=0; board busy=299 acc=1; echo afterwards True
+== L8 drop 1/20 out
+L8   PASS  2.1 s rtx=1 frtx=15 bko=1 dupr=86 dupt=0 oooh=0 ooom=0 dtx=16 drx=0 ab=0 mrxd=8
+== L9 drop 1/20 in
+L9   PASS  4.2 s rtx=0 frtx=0 bko=0 dupr=0 dupt=64 oooh=25 ooom=25 dtx=0 drx=21 ab=0 mrxd=0
+== L10 drop 1/5 both
+L10  PASS  56.7 s rtx=17 frtx=5 bko=17 dupr=28 dupt=17 oooh=10 ooom=10 dtx=19 drx=31 ab=0 mrxd=0
+== L11 drop the SYN-ACK
+L11  PASS  connected=True after 2.0 s synr=2 rtx=1 dtx=3 
+== L12 drop our FIN
+L12  PASS  LAST-ACK during loss=True, rtx=2 cc=1 ab=0, freed=True
+== L13 GET /
+L13  PASS  status=200 type=text/html; charset=utf-8 length=3932
+== L14 GET /nothing
+L14  PASS  status=404
+== L15 100 sequential
+L15  PASS  100 of 100 in 1.2 s; blocks 0 0
+== L16 8 at once
+L16  PASS  0.0 s: 200=2 other=['[Errno 111] Connection refused', '[Errno 111] Connection refused', '[Errno 111] Connection refused', '[Errno 111] Connection refused', '[Errno 111] Connection refused', '[Errno 111] Connection refused'] unresolved=0, afterwards 200
+== L17 silence then garbage
+L17  PASS  b'HTTP/1.0 408 Request Timeout\r' after 3.0 s; b'HTTP/1.0 400 Bad Request\r'
+N5   PASS  bad checksums from the board: 0; RSTs from the board: 305; segments tshark calls retransmissions from the board: 37 (the injected-loss cases account for them)
+capture: /tmp/soak_round.pcap failures: []
+=== round 3 01:32:11
+board: ip=192.168.7.50 mask=255.255.255.0 gw=192.168.7.1 dhcp=4 fb=0 server=192.168.7.1 lease=3600 left=3455 t1=1662 disc=2 req
+== L1 echo sizes
+L1   PASS  15 sizes, 1..8192
+== L2 bulk 256 KB
+L2   PASS  0.94 s, 546 KB/s both ways, rtx=0 frtx=0 dupt=0 oooh=0 mrxd=0
+== L5 two clients
+L5   PASS  2 x 64 KB in 0.34 / 0.73 s
+== L4 board as client
+L4   PASS  connect -> ok, hello b'HELLO FROM S32K344', echo b'ping from pi', EOF True
+== L3 board closes first (Linux peer)
+L3   PASS  EOF=True, FIN-WAIT-2 while held=6, TIME-WAIT after our FIN=10, still after close=10, RSTs from Linux=0
+== L7 flood: 300 connections
+L7   PASS  0.1 s: served=1 refused=299 unresolved=0; board busy=299 acc=1; echo afterwards True
+== L8 drop 1/20 out
+L8   PASS  1.0 s rtx=0 frtx=15 bko=0 dupr=83 dupt=0 oooh=0 ooom=0 dtx=15 drx=0 ab=0 mrxd=8
+== L9 drop 1/20 in
+L9   PASS  4.2 s rtx=0 frtx=0 bko=0 dupr=0 dupt=64 oooh=25 ooom=25 dtx=0 drx=21 ab=0 mrxd=0
+== L10 drop 1/5 both
+L10  PASS  56.7 s rtx=17 frtx=5 bko=17 dupr=28 dupt=17 oooh=10 ooom=10 dtx=19 drx=31 ab=0 mrxd=0
+== L11 drop the SYN-ACK
+L11  PASS  connected=True after 2.0 s synr=2 rtx=1 dtx=3 
+== L12 drop our FIN
+L12  PASS  LAST-ACK during loss=True, rtx=2 cc=1 ab=0, freed=True
+== L13 GET /
+L13  PASS  status=200 type=text/html; charset=utf-8 length=3938
+== L14 GET /nothing
+L14  PASS  status=404
+== L15 100 sequential
+L15  PASS  100 of 100 in 1.2 s; blocks 0 0
+== L16 8 at once
+L16  PASS  0.0 s: 200=2 other=['[Errno 111] Connection refused', '[Errno 111] Connection refused', '[Errno 111] Connection refused', '[Errno 111] Connection refused', '[Errno 111] Connection refused', '[Errno 111] Connection refused'] unresolved=0, afterwards 200
+== L17 silence then garbage
+L17  PASS  b'HTTP/1.0 408 Request Timeout\r' after 3.0 s; b'HTTP/1.0 400 Bad Request\r'
+N5   PASS  bad checksums from the board: 0; RSTs from the board: 305; segments tshark calls retransmissions from the board: 37 (the injected-loss cases account for them)
+capture: /tmp/soak_round.pcap failures: []
+=== round 4 01:35:34
+board: ip=192.168.7.50 mask=255.255.255.0 gw=192.168.7.1 dhcp=4 fb=0 server=192.168.7.1 lease=3600 left=3250 t1=1662 disc=2 req
+== L1 echo sizes
+L1   PASS  15 sizes, 1..8192
+== L2 bulk 256 KB
+L2   PASS  0.94 s, 546 KB/s both ways, rtx=0 frtx=0 dupt=0 oooh=0 mrxd=0
+== L5 two clients
+L5   PASS  2 x 64 KB in 0.34 / 0.74 s
+== L4 board as client
+L4   PASS  connect -> ok, hello b'HELLO FROM S32K344', echo b'ping from pi', EOF True
+== L3 board closes first (Linux peer)
+L3   PASS  EOF=True, FIN-WAIT-2 while held=6, TIME-WAIT after our FIN=10, still after close=10, RSTs from Linux=0
+== L7 flood: 300 connections
+L7   PASS  0.2 s: served=1 refused=299 unresolved=0; board busy=299 acc=1; echo afterwards True
+== L8 drop 1/20 out
+L8   PASS  1.0 s rtx=0 frtx=16 bko=0 dupr=90 dupt=0 oooh=0 ooom=0 dtx=16 drx=0 ab=0 mrxd=8
+== L9 drop 1/20 in
+L9   PASS  5.3 s rtx=0 frtx=0 bko=0 dupr=0 dupt=88 oooh=37 ooom=37 dtx=0 drx=21 ab=0 mrxd=0
+== L10 drop 1/5 both
+L10  PASS  56.9 s rtx=17 frtx=5 bko=17 dupr=28 dupt=17 oooh=10 ooom=10 dtx=19 drx=31 ab=0 mrxd=0
+== L11 drop the SYN-ACK
+L11  PASS  connected=True after 2.1 s synr=2 rtx=1 dtx=3 
+== L12 drop our FIN
+L12  PASS  LAST-ACK during loss=True, rtx=2 cc=1 ab=0, freed=True
+== L13 GET /
+L13  PASS  status=200 type=text/html; charset=utf-8 length=3938
+== L14 GET /nothing
+L14  PASS  status=404
+== L15 100 sequential
+L15  PASS  100 of 100 in 1.2 s; blocks 0 0
+== L16 8 at once
+L16  PASS  0.0 s: 200=2 other=['[Errno 111] Connection refused', '[Errno 111] Connection refused', '[Errno 111] Connection refused', '[Errno 111] Connection refused', '[Errno 111] Connection refused', '[Errno 111] Connection refused'] unresolved=0, afterwards 200
+== L17 silence then garbage
+L17  PASS  b'HTTP/1.0 408 Request Timeout\r' after 3.0 s; b'HTTP/1.0 400 Bad Request\r'
+N5   PASS  bad checksums from the board: 0; RSTs from the board: 305; segments tshark calls retransmissions from the board: 37 (the injected-loss cases account for them)
+capture: /tmp/soak_round.pcap failures: []
+=== round 5 01:38:58
+board: ip=192.168.7.50 mask=255.255.255.0 gw=192.168.7.1 dhcp=4 fb=0 server=192.168.7.1 lease=3600 left=3045 t1=1662 disc=2 req
+== L1 echo sizes
+L1   PASS  15 sizes, 1..8192
+== L2 bulk 256 KB
+L2   PASS  0.94 s, 546 KB/s both ways, rtx=0 frtx=0 dupt=0 oooh=0 mrxd=0
+== L5 two clients
+L5   PASS  2 x 64 KB in 0.35 / 0.74 s
+== L4 board as client
+L4   PASS  connect -> ok, hello b'HELLO FROM S32K344', echo b'ping from pi', EOF True
+== L3 board closes first (Linux peer)
+L3   PASS  EOF=True, FIN-WAIT-2 while held=6, TIME-WAIT after our FIN=10, still after close=10, RSTs from Linux=0
+== L7 flood: 300 connections
+L7   PASS  0.2 s: served=1 refused=299 unresolved=0; board busy=299 acc=1; echo afterwards True
+== L8 drop 1/20 out
+L8   PASS  1.0 s rtx=0 frtx=15 bko=0 dupr=83 dupt=0 oooh=0 ooom=0 dtx=15 drx=0 ab=0 mrxd=8
+== L9 drop 1/20 in
+L9   PASS  4.2 s rtx=0 frtx=0 bko=0 dupr=0 dupt=64 oooh=25 ooom=25 dtx=0 drx=21 ab=0 mrxd=0
+== L10 drop 1/5 both
+L10  PASS  56.7 s rtx=17 frtx=5 bko=17 dupr=28 dupt=17 oooh=10 ooom=10 dtx=19 drx=31 ab=0 mrxd=0
+== L11 drop the SYN-ACK
+L11  PASS  connected=True after 2.0 s synr=2 rtx=1 dtx=3 
+== L12 drop our FIN
+L12  PASS  LAST-ACK during loss=True, rtx=2 cc=1 ab=0, freed=True
+== L13 GET /
+L13  PASS  status=200 type=text/html; charset=utf-8 length=3938
+== L14 GET /nothing
+L14  PASS  status=404
+== L15 100 sequential
+L15  PASS  100 of 100 in 1.2 s; blocks 0 0
+== L16 8 at once
+L16  PASS  0.0 s: 200=2 other=['[Errno 111] Connection refused', '[Errno 111] Connection refused', '[Errno 111] Connection refused', '[Errno 111] Connection refused', '[Errno 111] Connection refused', '[Errno 111] Connection refused'] unresolved=0, afterwards 200
+== L17 silence then garbage
+L17  PASS  b'HTTP/1.0 408 Request Timeout\r' after 3.0 s; b'HTTP/1.0 400 Bad Request\r'
+N5   PASS  bad checksums from the board: 0; RSTs from the board: 305; segments tshark calls retransmissions from the board: 37 (the injected-loss cases account for them)
+capture: /tmp/soak_round.pcap failures: []
+=== round 6 01:42:22
+board: ip=192.168.7.50 mask=255.255.255.0 gw=192.168.7.1 dhcp=4 fb=0 server=192.168.7.1 lease=3600 left=2840 t1=1662 disc=2 req
+== L1 echo sizes
+L1   PASS  15 sizes, 1..8192
+== L2 bulk 256 KB
+L2   PASS  0.94 s, 547 KB/s both ways, rtx=0 frtx=0 dupt=0 oooh=0 mrxd=0
+== L5 two clients
+L5   PASS  2 x 64 KB in 0.35 / 0.74 s
+== L4 board as client
+L4   PASS  connect -> ok, hello b'HELLO FROM S32K344', echo b'ping from pi', EOF True
+== L3 board closes first (Linux peer)
+L3   PASS  EOF=True, FIN-WAIT-2 while held=6, TIME-WAIT after our FIN=10, still after close=10, RSTs from Linux=0
+== L7 flood: 300 connections
+L7   PASS  0.2 s: served=1 refused=299 unresolved=0; board busy=299 acc=1; echo afterwards True
+== L8 drop 1/20 out
+L8   PASS  2.2 s rtx=1 frtx=15 bko=1 dupr=86 dupt=0 oooh=0 ooom=0 dtx=16 drx=0 ab=0 mrxd=8
+== L9 drop 1/20 in
+L9   PASS  4.2 s rtx=0 frtx=0 bko=0 dupr=0 dupt=64 oooh=25 ooom=25 dtx=0 drx=21 ab=0 mrxd=0
+== L10 drop 1/5 both
+L10  PASS  56.7 s rtx=17 frtx=5 bko=17 dupr=28 dupt=17 oooh=10 ooom=10 dtx=19 drx=31 ab=0 mrxd=0
+== L11 drop the SYN-ACK
+L11  PASS  connected=True after 2.0 s synr=2 rtx=1 dtx=3 
+== L12 drop our FIN
+L12  PASS  LAST-ACK during loss=True, rtx=2 cc=1 ab=0, freed=True
+== L13 GET /
+L13  PASS  status=200 type=text/html; charset=utf-8 length=3938
+== L14 GET /nothing
+L14  PASS  status=404
+== L15 100 sequential
+L15  PASS  100 of 100 in 1.3 s; blocks 0 0
+== L16 8 at once
+L16  PASS  0.0 s: 200=2 other=['[Errno 111] Connection refused', '[Errno 111] Connection refused', '[Errno 111] Connection refused', '[Errno 111] Connection refused', '[Errno 111] Connection refused', '[Errno 111] Connection refused'] unresolved=0, afterwards 200
+== L17 silence then garbage
+L17  PASS  b'HTTP/1.0 408 Request Timeout\r' after 3.0 s; b'HTTP/1.0 400 Bad Request\r'
+N5   PASS  bad checksums from the board: 0; RSTs from the board: 305; segments tshark calls retransmissions from the board: 37 (the injected-loss cases account for them)
+capture: /tmp/soak_round.pcap failures: []
+=== round 7 01:45:46
+board: ip=192.168.7.50 mask=255.255.255.0 gw=192.168.7.1 dhcp=4 fb=0 server=192.168.7.1 lease=3600 left=2635 t1=1662 disc=2 req
+== L1 echo sizes
+L1   PASS  15 sizes, 1..8192
+== L2 bulk 256 KB
+L2   PASS  0.94 s, 546 KB/s both ways, rtx=0 frtx=0 dupt=0 oooh=0 mrxd=0
+== L5 two clients
+L5   PASS  2 x 64 KB in 0.34 / 0.74 s
+== L4 board as client
+L4   PASS  connect -> ok, hello b'HELLO FROM S32K344', echo b'ping from pi', EOF True
+== L3 board closes first (Linux peer)
+L3   PASS  EOF=True, FIN-WAIT-2 while held=6, TIME-WAIT after our FIN=10, still after close=10, RSTs from Linux=0
+== L7 flood: 300 connections
+L7   PASS  0.1 s: served=1 refused=299 unresolved=0; board busy=299 acc=1; echo afterwards True
+== L8 drop 1/20 out
+L8   PASS  1.0 s rtx=0 frtx=15 bko=0 dupr=83 dupt=0 oooh=0 ooom=0 dtx=15 drx=0 ab=0 mrxd=8
+== L9 drop 1/20 in
+L9   PASS  4.2 s rtx=0 frtx=0 bko=0 dupr=0 dupt=64 oooh=25 ooom=25 dtx=0 drx=21 ab=0 mrxd=0
+== L10 drop 1/5 both
+L10  PASS  56.8 s rtx=17 frtx=5 bko=17 dupr=28 dupt=17 oooh=10 ooom=10 dtx=19 drx=31 ab=0 mrxd=0
+== L11 drop the SYN-ACK
+L11  PASS  connected=True after 2.0 s synr=2 rtx=1 dtx=3 
+== L12 drop our FIN
+L12  PASS  LAST-ACK during loss=True, rtx=2 cc=1 ab=0, freed=True
+== L13 GET /
+L13  PASS  status=200 type=text/html; charset=utf-8 length=3938
+== L14 GET /nothing
+L14  PASS  status=404
+== L15 100 sequential
+L15  PASS  100 of 100 in 1.3 s; blocks 0 0
+== L16 8 at once
+L16  PASS  0.0 s: 200=2 other=['[Errno 111] Connection refused', '[Errno 111] Connection refused', '[Errno 111] Connection refused', '[Errno 111] Connection refused', '[Errno 111] Connection refused', '[Errno 111] Connection refused'] unresolved=0, afterwards 200
+== L17 silence then garbage
+L17  PASS  b'HTTP/1.0 408 Request Timeout\r' after 3.0 s; b'HTTP/1.0 400 Bad Request\r'
+N5   PASS  bad checksums from the board: 0; RSTs from the board: 305; segments tshark calls retransmissions from the board: 37 (the injected-loss cases account for them)
+capture: /tmp/soak_round.pcap failures: []
+=== round 8 01:49:10
+board: ip=192.168.7.50 mask=255.255.255.0 gw=192.168.7.1 dhcp=4 fb=0 server=192.168.7.1 lease=3600 left=2429 t1=1662 disc=2 req
+== L1 echo sizes
+L1   PASS  15 sizes, 1..8192
+== L2 bulk 256 KB
+L2   PASS  0.94 s, 546 KB/s both ways, rtx=0 frtx=0 dupt=0 oooh=0 mrxd=0
+== L5 two clients
+L5   PASS  2 x 64 KB in 0.35 / 0.76 s
+== L4 board as client
+L4   PASS  connect -> ok, hello b'HELLO FROM S32K344', echo b'ping from pi', EOF True
+== L3 board closes first (Linux peer)
+L3   PASS  EOF=True, FIN-WAIT-2 while held=6, TIME-WAIT after our FIN=10, still after close=10, RSTs from Linux=0
+== L7 flood: 300 connections
+L7   PASS  0.2 s: served=1 refused=299 unresolved=0; board busy=299 acc=1; echo afterwards True
+== L8 drop 1/20 out
+L8   PASS  1.0 s rtx=0 frtx=15 bko=0 dupr=83 dupt=0 oooh=0 ooom=0 dtx=15 drx=0 ab=0 mrxd=8
+== L9 drop 1/20 in
+L9   PASS  2.7 s rtx=0 frtx=0 bko=0 dupr=0 dupt=62 oooh=23 ooom=23 dtx=0 drx=21 ab=0 mrxd=0
+== L10 drop 1/5 both
+L10  PASS  56.8 s rtx=17 frtx=5 bko=17 dupr=28 dupt=17 oooh=10 ooom=10 dtx=19 drx=31 ab=0 mrxd=0
+== L11 drop the SYN-ACK
+L11  PASS  connected=True after 2.0 s synr=2 rtx=1 dtx=3 
+== L12 drop our FIN
+L12  PASS  LAST-ACK during loss=True, rtx=2 cc=1 ab=0, freed=True
+== L13 GET /
+L13  PASS  status=200 type=text/html; charset=utf-8 length=3938
+== L14 GET /nothing
+L14  PASS  status=404
+== L15 100 sequential
+L15  PASS  100 of 100 in 1.2 s; blocks 0 0
+== L16 8 at once
+L16  PASS  0.0 s: 200=2 other=['[Errno 111] Connection refused', '[Errno 111] Connection refused', '[Errno 111] Connection refused', '[Errno 111] Connection refused', '[Errno 111] Connection refused', '[Errno 111] Connection refused'] unresolved=0, afterwards 200
+== L17 silence then garbage
+L17  PASS  b'HTTP/1.0 408 Request Timeout\r' after 3.0 s; b'HTTP/1.0 400 Bad Request\r'
+N5   PASS  bad checksums from the board: 0; RSTs from the board: 305; segments tshark calls retransmissions from the board: 37 (the injected-loss cases account for them)
+capture: /tmp/soak_round.pcap failures: []
+=== round 9 01:52:30
+board: ip=192.168.7.50 mask=255.255.255.0 gw=192.168.7.1 dhcp=4 fb=0 server=192.168.7.1 lease=3600 left=2228 t1=1662 disc=2 req
+== L1 echo sizes
+L1   PASS  15 sizes, 1..8192
+== L2 bulk 256 KB
+L2   PASS  0.94 s, 546 KB/s both ways, rtx=0 frtx=0 dupt=0 oooh=0 mrxd=0
+== L5 two clients
+L5   PASS  2 x 64 KB in 0.34 / 0.75 s
+== L4 board as client
+L4   PASS  connect -> ok, hello b'HELLO FROM S32K344', echo b'ping from pi', EOF True
+== L3 board closes first (Linux peer)
+L3   PASS  EOF=True, FIN-WAIT-2 while held=6, TIME-WAIT after our FIN=10, still after close=10, RSTs from Linux=0
+== L7 flood: 300 connections
+L7   PASS  0.2 s: served=1 refused=299 unresolved=0; board busy=299 acc=1; echo afterwards True
+== L8 drop 1/20 out
+L8   PASS  1.0 s rtx=0 frtx=15 bko=0 dupr=82 dupt=0 oooh=0 ooom=0 dtx=15 drx=0 ab=0 mrxd=9
+== L9 drop 1/20 in
+L9   PASS  4.2 s rtx=0 frtx=0 bko=0 dupr=0 dupt=64 oooh=25 ooom=25 dtx=0 drx=21 ab=0 mrxd=0
+== L10 drop 1/5 both
+L10  PASS  56.8 s rtx=17 frtx=5 bko=17 dupr=28 dupt=17 oooh=10 ooom=10 dtx=19 drx=31 ab=0 mrxd=0
+== L11 drop the SYN-ACK
+L11  PASS  connected=True after 2.0 s synr=2 rtx=1 dtx=3 
+== L12 drop our FIN
+L12  PASS  LAST-ACK during loss=True, rtx=2 cc=1 ab=0, freed=True
+== L13 GET /
+L13  PASS  status=200 type=text/html; charset=utf-8 length=3938
+== L14 GET /nothing
+L14  PASS  status=404
+== L15 100 sequential
+L15  PASS  100 of 100 in 1.2 s; blocks 0 0
+== L16 8 at once
+L16  PASS  0.0 s: 200=2 other=['[Errno 111] Connection refused', '[Errno 111] Connection refused', '[Errno 111] Connection refused', '[Errno 111] Connection refused', '[Errno 111] Connection refused', '[Errno 111] Connection refused'] unresolved=0, afterwards 200
+== L17 silence then garbage
+L17  PASS  b'HTTP/1.0 408 Request Timeout\r' after 3.0 s; b'HTTP/1.0 400 Bad Request\r'
+N5   PASS  bad checksums from the board: 0; RSTs from the board: 305; segments tshark calls retransmissions from the board: 37 (the injected-loss cases account for them)
+capture: /tmp/soak_round.pcap failures: []
+=== round 10 01:55:54
+board: ip=192.168.7.50 mask=255.255.255.0 gw=192.168.7.1 dhcp=4 fb=0 server=192.168.7.1 lease=3600 left=2024 t1=1662 disc=2 req
+== L1 echo sizes
+L1   PASS  15 sizes, 1..8192
+== L2 bulk 256 KB
+L2   PASS  0.94 s, 546 KB/s both ways, rtx=0 frtx=0 dupt=0 oooh=0 mrxd=0
+== L5 two clients
+L5   PASS  2 x 64 KB in 0.76 / 0.37 s
+== L4 board as client
+L4   PASS  connect -> ok, hello b'HELLO FROM S32K344', echo b'ping from pi', EOF True
+== L3 board closes first (Linux peer)
+L3   PASS  EOF=True, FIN-WAIT-2 while held=6, TIME-WAIT after our FIN=10, still after close=10, RSTs from Linux=0
+== L7 flood: 300 connections
+L7   PASS  0.2 s: served=1 refused=299 unresolved=0; board busy=299 acc=1; echo afterwards True
+== L8 drop 1/20 out
+L8   PASS  1.0 s rtx=0 frtx=15 bko=0 dupr=83 dupt=0 oooh=0 ooom=0 dtx=15 drx=0 ab=0 mrxd=8
+== L9 drop 1/20 in
+L9   PASS  4.1 s rtx=0 frtx=0 bko=0 dupr=0 dupt=74 oooh=32 ooom=32 dtx=0 drx=21 ab=0 mrxd=0
+== L10 drop 1/5 both
+L10  PASS  56.8 s rtx=17 frtx=5 bko=17 dupr=28 dupt=17 oooh=10 ooom=10 dtx=19 drx=31 ab=0 mrxd=0
+== L11 drop the SYN-ACK
+L11  PASS  connected=True after 2.0 s synr=2 rtx=1 dtx=3 
+== L12 drop our FIN
+L12  PASS  LAST-ACK during loss=True, rtx=2 cc=1 ab=0, freed=True
+== L13 GET /
+L13  PASS  status=200 type=text/html; charset=utf-8 length=3938
+== L14 GET /nothing
+L14  PASS  status=404
+== L15 100 sequential
+L15  PASS  100 of 100 in 1.2 s; blocks 0 0
+== L16 8 at once
+L16  PASS  0.0 s: 200=2 other=['[Errno 111] Connection refused', '[Errno 111] Connection refused', '[Errno 111] Connection refused', '[Errno 111] Connection refused', '[Errno 111] Connection refused', '[Errno 111] Connection refused'] unresolved=0, afterwards 200
+== L17 silence then garbage
+L17  PASS  b'HTTP/1.0 408 Request Timeout\r' after 3.0 s; b'HTTP/1.0 400 Bad Request\r'
+N5   PASS  bad checksums from the board: 0; RSTs from the board: 305; segments tshark calls retransmissions from the board: 37 (the injected-loss cases account for them)
+capture: /tmp/soak_round.pcap failures: []
+=== round 11 01:59:17
+board: ip=192.168.7.50 mask=255.255.255.0 gw=192.168.7.1 dhcp=4 fb=0 server=192.168.7.1 lease=3600 left=3481 t1=1637 disc=2 req
+== L1 echo sizes
+L1   PASS  15 sizes, 1..8192
+== L2 bulk 256 KB
+L2   PASS  0.94 s, 546 KB/s both ways, rtx=0 frtx=0 dupt=0 oooh=0 mrxd=0
+== L5 two clients
+L5   PASS  2 x 64 KB in 0.35 / 0.75 s
+== L4 board as client
+L4   PASS  connect -> ok, hello b'HELLO FROM S32K344', echo b'ping from pi', EOF True
+== L3 board closes first (Linux peer)
+L3   PASS  EOF=True, FIN-WAIT-2 while held=6, TIME-WAIT after our FIN=10, still after close=10, RSTs from Linux=0
+== L7 flood: 300 connections
+L7   FAIL  3.1 s: served=1 refused=298 unresolved=1; board busy=298 acc=1; echo afterwards True
+== L8 drop 1/20 out
+L8   PASS  1.0 s rtx=0 frtx=16 bko=0 dupr=90 dupt=0 oooh=0 ooom=0 dtx=16 drx=0 ab=0 mrxd=8
+== L9 drop 1/20 in
+L9   PASS  4.2 s rtx=0 frtx=0 bko=0 dupr=0 dupt=64 oooh=25 ooom=25 dtx=0 drx=21 ab=0 mrxd=0
+== L10 drop 1/5 both
+L10  PASS  56.7 s rtx=17 frtx=5 bko=17 dupr=28 dupt=17 oooh=10 ooom=10 dtx=19 drx=31 ab=0 mrxd=0
+== L11 drop the SYN-ACK
+L11  PASS  connected=True after 2.0 s synr=2 rtx=1 dtx=3 
+== L12 drop our FIN
+L12  PASS  LAST-ACK during loss=True, rtx=2 cc=1 ab=0, freed=True
+== L13 GET /
+L13  PASS  status=200 type=text/html; charset=utf-8 length=3938
+== L14 GET /nothing
+L14  PASS  status=404
+== L15 100 sequential
+L15  PASS  100 of 100 in 1.2 s; blocks 0 0
+== L16 8 at once
+L16  PASS  0.0 s: 200=2 other=['[Errno 111] Connection refused', '[Errno 111] Connection refused', '[Errno 111] Connection refused', '[Errno 111] Connection refused', '[Errno 111] Connection refused', '[Errno 111] Connection refused'] unresolved=0, afterwards 200
+== L17 silence then garbage
+L17  PASS  b'HTTP/1.0 408 Request Timeout\r' after 3.0 s; b'HTTP/1.0 400 Bad Request\r'
+N5   PASS  bad checksums from the board: 0; RSTs from the board: 305; segments tshark calls retransmissions from the board: 37 (the injected-loss cases account for them)
+capture: /tmp/soak_round.pcap failures: ['L7']
+=== FAILED in round 11

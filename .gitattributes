@@ -1,0 +1,15 @@
+# Store text with LF line endings and let each checkout use its own.
+* text=auto
+
+# Shell and Python scripts must keep LF, or Git Bash and Linux refuse them.
+*.sh     text eol=lf
+*.py     text eol=lf
+*.gdb    text eol=lf
+
+# Windows batch files need CRLF.
+*.bat    text eol=crlf
+
+# Binary records.
+*.pcap   binary
+*.pcapng binary
+*.png    binary

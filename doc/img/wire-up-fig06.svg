@@ -1,0 +1,25 @@
+<!-- SPDX-License-Identifier: MIT. Copyright (c) 2026 Ashish kumar Verma. -->
+<svg viewBox="0 0 760 250" role="img" aria-label="Applying the netmask 255.255.0.0 to 169.254.100.50 and 169.254.158.209 yields the same network, 169.254.0.0, so the two are on the same wire." xmlns="http://www.w3.org/2000/svg" width="760" height="250" color="#16212A" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<rect x="0" y="0" width="100%" height="100%" rx="10" fill="#FFFFFF"/>
+          <text x="10" y="24" font-family="IBM Plex Mono, monospace" font-size="10" fill="currentColor" opacity=".55">YOUR BOARD</text>
+          <text x="10" y="48" font-family="IBM Plex Mono, monospace" font-size="15" fill="currentColor">169 . 254 . 100 .  50</text>
+          <text x="10" y="72" font-family="IBM Plex Mono, monospace" font-size="15" fill="currentColor" opacity=".55">255 . 255 .   0 .   0</text>
+          <line x1="10" y1="82" x2="270" y2="82" stroke="currentColor" stroke-width="1.2"/>
+          <text x="10" y="104" font-family="IBM Plex Mono, monospace" font-size="15" fill="#10708A">169 . 254 .   0 .   0</text>
+          <text x="10" y="122" font-family="Archivo, sans-serif" font-size="11" fill="currentColor" opacity=".55">AND, byte by byte</text>
+
+          <text x="420" y="24" font-family="IBM Plex Mono, monospace" font-size="10" fill="currentColor" opacity=".55">YOUR LAPTOP</text>
+          <text x="420" y="48" font-family="IBM Plex Mono, monospace" font-size="15" fill="currentColor">169 . 254 . 158 . 209</text>
+          <text x="420" y="72" font-family="IBM Plex Mono, monospace" font-size="15" fill="currentColor" opacity=".55">255 . 255 .   0 .   0</text>
+          <line x1="420" y1="82" x2="680" y2="82" stroke="currentColor" stroke-width="1.2"/>
+          <text x="420" y="104" font-family="IBM Plex Mono, monospace" font-size="15" fill="#10708A">169 . 254 .   0 .   0</text>
+
+          <rect x="180" y="146" width="400" height="52" rx="5" fill="#DCEDF2" stroke="#10708A" stroke-width="1.6"/>
+          <text x="380" y="170" font-family="Archivo, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#10708A">Same network</text>
+          <text x="380" y="188" font-family="Archivo, sans-serif" font-size="12" text-anchor="middle" fill="currentColor" opacity=".75">so send it straight there &#8212; no router involved</text>
+
+          <line x1="140" y1="112" x2="230" y2="142" stroke="#10708A" stroke-width="1.3"/>
+          <line x1="550" y1="112" x2="470" y2="142" stroke="#10708A" stroke-width="1.3"/>
+
+          <text x="10" y="230" font-family="Archivo, sans-serif" font-size="12" fill="currentColor" opacity=".65">If the two results differed, the packet would go to a router instead &#8212; and your board has none configured, so it refuses.</text>
+        </svg>

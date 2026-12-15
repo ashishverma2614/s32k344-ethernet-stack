@@ -1,0 +1,46 @@
+<!-- SPDX-License-Identifier: MIT. Copyright (c) 2026 Ashish kumar Verma. -->
+<svg viewBox="0 0 760 300" role="img" aria-label="A four-entry receive descriptor ring. Two descriptors are owned by the DMA and empty, two hold received frames owned by the CPU." xmlns="http://www.w3.org/2000/svg" width="760" height="300" color="#16212A" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<rect x="0" y="0" width="100%" height="100%" rx="10" fill="#FFFFFF"/>
+          <defs>
+            <marker id="ar3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+              <path d="M 0 0 L 10 5 L 0 10 z" fill="#10708A"/>
+            </marker>
+            <marker id="ar3c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+              <path d="M 0 0 L 10 5 L 0 10 z" fill="#A85D28"/>
+            </marker>
+          </defs>
+
+          <!-- ring of 4 -->
+          <g>
+            <rect x="300" y="30"  width="150" height="52" rx="4" fill="#F2E3D6" stroke="#A85D28" stroke-width="1.6"/>
+            <text x="375" y="52" font-family="IBM Plex Mono, monospace" font-size="11" text-anchor="middle" fill="#A85D28">DESC 0</text>
+            <text x="375" y="70" font-family="Archivo, sans-serif" font-size="11.5" text-anchor="middle" fill="currentColor">frame waiting</text>
+
+            <rect x="490" y="110" width="150" height="52" rx="4" fill="#F2E3D6" stroke="#A85D28" stroke-width="1.6"/>
+            <text x="565" y="132" font-family="IBM Plex Mono, monospace" font-size="11" text-anchor="middle" fill="#A85D28">DESC 1</text>
+            <text x="565" y="150" font-family="Archivo, sans-serif" font-size="11.5" text-anchor="middle" fill="currentColor">frame waiting</text>
+
+            <rect x="300" y="190" width="150" height="52" rx="4" fill="none" stroke="#10708A" stroke-width="1.6" stroke-dasharray="5 3"/>
+            <text x="375" y="212" font-family="IBM Plex Mono, monospace" font-size="11" text-anchor="middle" fill="#10708A">DESC 2</text>
+            <text x="375" y="230" font-family="Archivo, sans-serif" font-size="11.5" text-anchor="middle" fill="currentColor" opacity=".7">empty, armed</text>
+
+            <rect x="110" y="110" width="150" height="52" rx="4" fill="none" stroke="#10708A" stroke-width="1.6" stroke-dasharray="5 3"/>
+            <text x="185" y="132" font-family="IBM Plex Mono, monospace" font-size="11" text-anchor="middle" fill="#10708A">DESC 3</text>
+            <text x="185" y="150" font-family="Archivo, sans-serif" font-size="11.5" text-anchor="middle" fill="currentColor" opacity=".7">empty, armed</text>
+          </g>
+
+          <!-- circular arrows -->
+          <path d="M 452 56 Q 500 62 512 106" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".4"/>
+          <path d="M 545 164 Q 500 200 452 212" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".4"/>
+          <path d="M 298 216 Q 240 200 218 164" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".4"/>
+          <path d="M 208 106 Q 240 62 298 56" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".4"/>
+
+          <text x="375" y="140" font-family="Archivo, sans-serif" font-size="12" text-anchor="middle" fill="currentColor" opacity=".45">4 descriptors</text>
+          <text x="375" y="158" font-family="Archivo, sans-serif" font-size="12" text-anchor="middle" fill="currentColor" opacity=".45">round and round</text>
+
+          <!-- legend -->
+          <rect x="10" y="258" width="16" height="14" rx="2" fill="#F2E3D6" stroke="#A85D28" stroke-width="1.4"/>
+          <text x="34" y="270" font-family="Archivo, sans-serif" font-size="12" fill="currentColor">OWN = 0 &#8212; yours. Read it, then hand it back.</text>
+          <rect x="400" y="258" width="16" height="14" rx="2" fill="none" stroke="#10708A" stroke-width="1.4" stroke-dasharray="4 2"/>
+          <text x="424" y="270" font-family="Archivo, sans-serif" font-size="12" fill="currentColor">OWN = 1 &#8212; the DMA&#8217;s. Do not touch.</text>
+        </svg>

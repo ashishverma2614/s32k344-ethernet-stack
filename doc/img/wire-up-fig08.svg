@@ -1,0 +1,40 @@
+<!-- SPDX-License-Identifier: MIT. Copyright (c) 2026 Ashish kumar Verma. -->
+<svg viewBox="0 0 760 300" role="img" aria-label="The UDP header is eight bytes; the checksum additionally covers a twelve-byte pseudo-header of IP addresses, protocol and length that is never transmitted." xmlns="http://www.w3.org/2000/svg" width="760" height="300" color="#16212A" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<rect x="0" y="0" width="100%" height="100%" rx="10" fill="#FFFFFF"/>
+          <!-- real header -->
+          <text x="10" y="22" font-family="IBM Plex Mono, monospace" font-size="10" fill="currentColor" opacity=".55">SENT ON THE WIRE &#8212; 8 BYTES</text>
+          <rect x="10"  y="32" width="175" height="44" rx="3" fill="#ECF1F3" stroke="currentColor" stroke-width="1.5"/>
+          <rect x="185" y="32" width="175" height="44" rx="3" fill="#ECF1F3" stroke="currentColor" stroke-width="1.5"/>
+          <rect x="360" y="32" width="175" height="44" rx="3" fill="#ECF1F3" stroke="currentColor" stroke-width="1.5"/>
+          <rect x="535" y="32" width="175" height="44" rx="3" fill="#F2E3D6" stroke="#A85D28" stroke-width="1.5"/>
+          <text x="97"  y="52" font-family="Archivo, sans-serif" font-size="12" text-anchor="middle" fill="currentColor">Source port</text>
+          <text x="272" y="52" font-family="Archivo, sans-serif" font-size="12" text-anchor="middle" fill="currentColor">Dest port</text>
+          <text x="447" y="52" font-family="Archivo, sans-serif" font-size="12" text-anchor="middle" fill="currentColor">Length</text>
+          <text x="622" y="52" font-family="Archivo, sans-serif" font-size="12" text-anchor="middle" fill="#A85D28">Checksum</text>
+          <text x="97"  y="68" font-family="IBM Plex Mono, monospace" font-size="10" text-anchor="middle" fill="currentColor" opacity=".6">2 bytes</text>
+          <text x="272" y="68" font-family="IBM Plex Mono, monospace" font-size="10" text-anchor="middle" fill="currentColor" opacity=".6">2 bytes</text>
+          <text x="447" y="68" font-family="IBM Plex Mono, monospace" font-size="10" text-anchor="middle" fill="currentColor" opacity=".6">header + data</text>
+          <text x="622" y="68" font-family="IBM Plex Mono, monospace" font-size="10" text-anchor="middle" fill="#A85D28" opacity=".8">2 bytes</text>
+
+          <!-- pseudo header -->
+          <text x="10" y="128" font-family="IBM Plex Mono, monospace" font-size="10" fill="#10708A">SUMMED BUT NEVER SENT &#8212; THE PSEUDO-HEADER, 12 BYTES</text>
+          <rect x="10"  y="138" width="175" height="44" rx="3" fill="#DCEDF2" stroke="#10708A" stroke-width="1.5" stroke-dasharray="5 3"/>
+          <rect x="185" y="138" width="175" height="44" rx="3" fill="#DCEDF2" stroke="#10708A" stroke-width="1.5" stroke-dasharray="5 3"/>
+          <rect x="360" y="138" width="110" height="44" rx="3" fill="#DCEDF2" stroke="#10708A" stroke-width="1.5" stroke-dasharray="5 3"/>
+          <rect x="470" y="138" width="110" height="44" rx="3" fill="#DCEDF2" stroke="#10708A" stroke-width="1.5" stroke-dasharray="5 3"/>
+          <text x="97"  y="158" font-family="Archivo, sans-serif" font-size="12" text-anchor="middle" fill="currentColor">Source IP</text>
+          <text x="272" y="158" font-family="Archivo, sans-serif" font-size="12" text-anchor="middle" fill="currentColor">Dest IP</text>
+          <text x="415" y="158" font-family="Archivo, sans-serif" font-size="12" text-anchor="middle" fill="currentColor">Protocol</text>
+          <text x="525" y="158" font-family="Archivo, sans-serif" font-size="12" text-anchor="middle" fill="currentColor">Length</text>
+          <text x="97"  y="174" font-family="IBM Plex Mono, monospace" font-size="10" text-anchor="middle" fill="currentColor" opacity=".6">4 bytes</text>
+          <text x="272" y="174" font-family="IBM Plex Mono, monospace" font-size="10" text-anchor="middle" fill="currentColor" opacity=".6">4 bytes</text>
+          <text x="415" y="174" font-family="IBM Plex Mono, monospace" font-size="10" text-anchor="middle" fill="currentColor" opacity=".6">17 = UDP</text>
+          <text x="525" y="174" font-family="IBM Plex Mono, monospace" font-size="10" text-anchor="middle" fill="currentColor" opacity=".6">again</text>
+
+          <path d="M 622 80 Q 622 108 300 134" fill="none" stroke="#A85D28" stroke-width="1.4"/>
+          <text x="600" y="112" font-family="Archivo, sans-serif" font-size="11.5" fill="#A85D28">the checksum covers both</text>
+
+          <rect x="10" y="216" width="700" height="62" rx="5" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".45"/>
+          <text x="26" y="240" font-family="Archivo, sans-serif" font-size="13" font-weight="600" fill="currentColor">Why borrow fields you already sent?</text>
+          <text x="26" y="262" font-family="Archivo, sans-serif" font-size="12.5" fill="currentColor" opacity=".78">Because the UDP header carries no addresses. Without the pseudo-header, a datagram misdelivered to the wrong host would still checksum perfectly.</text>
+        </svg>

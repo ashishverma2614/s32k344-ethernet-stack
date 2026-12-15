@@ -1,0 +1,89 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Ashish kumar Verma
+#
+# Build the firmware and run the protocol self tests on every push and pull
+# request. When a tag such as v1.0.0 is pushed, publish a GitHub release with
+# the ready-to-flash .hex and the .elf attached.
+
+name: Build
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  firmware:
+    name: Firmware (arm-none-eabi-gcc)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install the Arm GNU toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gcc-arm-none-eabi libnewlib-arm-none-eabi
+          arm-none-eabi-gcc --version | head -1
+
+      - name: Build
+        run: sh build.sh
+
+      - name: Keep the images
+        uses: actions/upload-artifact@v4
+        with:
+          name: firmware
+          path: |
+            build/Ethernet_FRDM_S32k344_Learning.elf
+            build/Ethernet_FRDM_S32k344_Learning.hex
+            build/Ethernet_FRDM_S32k344_Learning.map
+          if-no-files-found: error
+
+  selftest:
+    name: Protocol self tests on the PC
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install a 32-bit capable compiler
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gcc-multilib
+
+      # -m32 gives int, long and pointers the same 32-bit width they have
+      # on the Cortex-M7, so the arithmetic under test is the board's.
+      - name: Build and run the UDP, TCP and DHCP self tests
+        run: HOST_CC=gcc HOST_CFLAGS=-m32 sh host/build_host.sh
+
+  release:
+    name: Publish the release
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [firmware, selftest]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: firmware
+          path: firmware
+
+      - name: Create the release with the firmware attached
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd firmware
+          mv Ethernet_FRDM_S32k344_Learning.hex "s32k344-ethernet-stack-${GITHUB_REF_NAME}.hex"
+          mv Ethernet_FRDM_S32k344_Learning.elf "s32k344-ethernet-stack-${GITHUB_REF_NAME}.elf"
+          gh release create "$GITHUB_REF_NAME" \
+            "s32k344-ethernet-stack-${GITHUB_REF_NAME}.hex" \
+            "s32k344-ethernet-stack-${GITHUB_REF_NAME}.elf" \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "$GITHUB_REF_NAME" \
+            --notes "Firmware for the FRDM-A-S32K344, built from this tag by the Build workflow. Flash the .hex with S32 Design Studio or the P&E tools; the .elf carries debug symbols. See the README's quick start and CHANGELOG.md."

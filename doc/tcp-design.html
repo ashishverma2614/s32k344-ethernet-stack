@@ -1,0 +1,333 @@
+<!-- SPDX-License-Identifier: MIT. Copyright (c) 2026 Ashish kumar Verma. Released under the MIT license. -->
+<meta charset="utf-8">
+<title>Full TCP Design</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Design of a from-scratch TCP for the S32K344: RFC 9293 state machine, RFC 6298 retransmission timing, RFC 5681 congestion control, windows, and the verification criteria and results.">
+<meta name="author" content="Ashish kumar Verma">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Full TCP Design">
+<meta property="og:description" content="Design of a from-scratch TCP for the S32K344: RFC 9293 state machine, RFC 6298 retransmission timing, RFC 5681 congestion control, windows, and the verification criteria and results.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+:root{--ground:#F4F7F8;--surface:#FFFFFF;--surface-2:#ECF1F3;--ink:#16212A;--ink-soft:#556A75;--ink-faint:#8598A3;--rule:#D8E1E5;--rule-strong:#B9C7CE;--copper:#A85D28;--copper-soft:#F2E3D6;--signal:#10708A;--signal-soft:#DCEDF2;--pass:#24714A;--pass-soft:#DDEFE4;--drop:#A33A3A;--drop-soft:#F5E0E0;--shadow:0 1px 2px rgba(22,33,42,.06),0 8px 24px -12px rgba(22,33,42,.18)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ground:#0C1317;--surface:#131E24;--surface-2:#182630;--ink:#E3EBEF;--ink-soft:#9AACB6;--ink-faint:#6C818C;--rule:#24343D;--rule-strong:#3A4E59;--copper:#DB9257;--copper-soft:#33241A;--signal:#56C2DD;--signal-soft:#102A33;--pass:#63C994;--pass-soft:#12301F;--drop:#E38686;--drop-soft:#3A1A1A;--shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px -12px rgba(0,0,0,.6)}}
+:root[data-theme="dark"]{--ground:#0C1317;--surface:#131E24;--surface-2:#182630;--ink:#E3EBEF;--ink-soft:#9AACB6;--ink-faint:#6C818C;--rule:#24343D;--rule-strong:#3A4E59;--copper:#DB9257;--copper-soft:#33241A;--signal:#56C2DD;--signal-soft:#102A33;--pass:#63C994;--pass-soft:#12301F;--drop:#E38686;--drop-soft:#3A1A1A;--shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px -12px rgba(0,0,0,.6)}
+*{box-sizing:border-box}
+body{background:var(--ground);color:var(--ink);font-family:"Source Serif 4",Georgia,serif;font-size:16.5px;line-height:1.65;-webkit-font-smoothing:antialiased}
+.wrap{max-width:980px;margin:0 auto;padding:0 28px 80px}
+header{padding:52px 0 36px;border-bottom:1px solid var(--rule)}
+.eyebrow{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--copper);margin-bottom:14px}
+h1{font-family:Archivo,sans-serif;font-weight:700;font-size:clamp(32px,4.8vw,48px);line-height:1.06;letter-spacing:-.025em;margin:0 0 14px;text-wrap:balance}
+.stand{font-size:19px;color:var(--ink-soft);max-width:62ch;margin:0}
+h2{font-family:Archivo,sans-serif;font-weight:700;font-size:26px;letter-spacing:-.02em;margin:52px 0 6px;text-wrap:balance}
+h3{font-family:Archivo,sans-serif;font-weight:600;font-size:18px;margin:32px 0 8px}
+p{margin:0 0 15px;max-width:70ch}
+code,.m{font-family:"IBM Plex Mono",monospace;font-size:.87em;background:var(--surface-2);padding:.1em .3em;border-radius:3px}
+.num{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--copper);letter-spacing:.08em;display:block;margin-bottom:2px}
+.key{font-family:Archivo,sans-serif;font-weight:600;font-size:19px;line-height:1.4;padding-left:16px;border-left:3px solid var(--signal);margin:26px 0;max-width:60ch;text-wrap:balance}
+figure{margin:28px 0}
+figure .frame{background:var(--surface);border:1px solid var(--rule);border-radius:6px;padding:20px 18px 14px;overflow-x:auto;box-shadow:var(--shadow)}
+figure svg{display:block;max-width:100%;height:auto;color:var(--ink)}
+figcaption{margin-top:10px;font-size:14px;color:var(--ink-soft);max-width:66ch}
+figcaption b{color:var(--ink);font-weight:600}
+.tbl{overflow-x:auto;margin:22px 0}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px 12px 8px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-family:Archivo,sans-serif;font-weight:600;font-size:11.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-faint);border-bottom:1px solid var(--rule-strong)}
+td.m,th.m{font-family:"IBM Plex Mono",monospace;font-size:13px}
+tbody tr:last-child td{border-bottom:0}
+.tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;padding:2px 7px;border-radius:3px;font-weight:600}
+.t-must{background:var(--drop-soft);color:var(--drop)}
+.t-should{background:var(--copper-soft);color:var(--copper)}
+.t-out{background:var(--surface-2);color:var(--ink-faint)}
+.t-neg{background:var(--signal-soft);color:var(--signal)}
+.box{margin:22px 0;padding:16px 18px 14px;background:var(--copper-soft);border-left:3px solid var(--copper);border-radius:0 5px 5px 0}
+.box .lbl{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--copper);display:block;margin-bottom:6px}
+.box p:last-child{margin-bottom:0}
+.box p{font-size:15.5px}
+ul,ol{margin:0 0 15px;padding-left:1.1em;max-width:70ch}
+li{margin-bottom:6px}
+.phase{display:grid;grid-template-columns:52px 1fr;gap:14px;padding:16px 0;border-bottom:1px solid var(--rule)}
+.phase:last-child{border-bottom:0}
+.phase .pn{font-family:"IBM Plex Mono",monospace;font-size:13px;font-weight:600;color:var(--copper);padding-top:3px}
+.phase h4{font-family:Archivo,sans-serif;font-weight:600;font-size:16px;margin:0 0 4px}
+.phase p{font-size:15px;margin:0 0 6px}
+.phase .gate{font-size:14px;color:var(--ink-soft)}
+.phase .gate b{color:var(--pass);font-weight:600}
+</style>
+
+<div class="wrap">
+<header>
+  <div class="eyebrow">Design &amp; verification plan</div>
+  <h1>Full TCP for the S32K344</h1>
+  <p class="stand">What gets built, in what order, and — written down before any of it is written — how each part is proven, and what would make it fail.</p>
+</header>
+
+<h2><span class="num">01</span>Scope, stated as MUSTs</h2>
+<p>"Full TCP" is not one thing. This is the set this implementation commits to, each item tagged by what happens if it is wrong, and the items it deliberately leaves out named alongside so their absence is a decision and not an omission.</p>
+
+<div class="tbl"><table>
+<thead><tr><th>Capability</th><th>Authority</th><th></th><th>Why it is in or out</th></tr></thead>
+<tbody>
+<tr><td>All eleven states, active and passive open, active and passive close, TIME-WAIT</td><td class="m">RFC 9293 §3.3, §3.6</td><td><span class="tag t-must">must</span></td><td>The spike had six. A station that can only be connected to is half a TCP.</td></tr>
+<tr><td>Retransmission with adaptive RTO, Karn's rule, exponential backoff, give-up after N</td><td class="m">RFC 6298</td><td><span class="tag t-must">must</span></td><td>The thing the spike structurally could not do. The entire reason for owned buffers.</td></tr>
+<tr><td>Sliding send window bounded by min(cwnd, peer window)</td><td class="m">RFC 9293 §3.8</td><td><span class="tag t-must">must</span></td><td>More than one segment in flight, or throughput is one RTT per segment.</td></tr>
+<tr><td>Receiver window = free space in the receive ring; window updates</td><td class="m">RFC 9293 §3.8.6</td><td><span class="tag t-must">must</span></td><td>Real flow control. The spike advertised a constant and hoped.</td></tr>
+<tr><td>Zero-window probing (persist timer)</td><td class="m">RFC 9293 §3.8.6.1</td><td><span class="tag t-must">must</span></td><td>Without it a peer that closes its window and then reopens it silently deadlocks the sender.</td></tr>
+<tr><td>Slow start, congestion avoidance, fast retransmit, fast recovery</td><td class="m">RFC 5681</td><td><span class="tag t-must">must</span></td><td>A sender without congestion control is a network hazard, and fast retransmit is most of loss recovery in practice.</td></tr>
+<tr><td>One out-of-order segment held for reassembly</td><td class="m">RFC 9293 §3.10.7.4</td><td><span class="tag t-must">must</span></td><td>Covers the single-loss case, which is nearly all of them. A second non-contiguous segment is dropped and retransmitted — legal, just slower.</td></tr>
+<tr><td>MSS option, sent and parsed</td><td class="m">RFC 9293 §3.7.1</td><td><span class="tag t-must">must</span></td><td>MUST-14. Also what lets segments be 1460 bytes instead of 536.</td></tr>
+<tr><td>Nagle's algorithm, per-connection switchable</td><td class="m">RFC 896, RFC 9293 §3.7.4</td><td><span class="tag t-should">should</span></td><td>SHLD-7. On by default, because that is what peers expect.</td></tr>
+<tr><td>Multiple simultaneous connections, fixed pool</td><td class="m">—</td><td><span class="tag t-must">must</span></td><td>Configurable count. Static, like everything else here.</td></tr>
+<tr><td>Delayed ACK</td><td class="m">RFC 9293 §3.8.6.3</td><td><span class="tag t-out">out</span></td><td>SHLD-18, not a MUST. Every data segment is acknowledged at once — permitted, and it removes the Nagle-vs-delayed-ACK stall from our side entirely.</td></tr>
+<tr><td>Window scaling, SACK, timestamps / PAWS</td><td class="m">RFC 7323, RFC 2018</td><td><span class="tag t-out">out</span></td><td>All degrade cleanly when unanswered. Windows here never exceed 64 KB, and sequence wrap at 100 Mbit/s takes minutes, not milliseconds.</td></tr>
+<tr><td>Urgent pointer</td><td class="m">RFC 9293 §3.8.5</td><td><span class="tag t-out">out</span></td><td>MUST-30/31 on paper; unused by any modern application. Documented deviation.</td></tr>
+<tr><td>Unpredictable ISNs</td><td class="m">RFC 6528</td><td><span class="tag t-out">out</span></td><td>No entropy source on this board. Uniqueness across MSL (MUST-8) is met; secrecy is not. Same honest note as the spike.</td></tr>
+<tr><td>Keepalive</td><td class="m">RFC 9293 §3.8.4</td><td><span class="tag t-out">out</span></td><td>MAY. An idle connection stays up indefinitely, which is what the RFC prefers.</td></tr>
+</tbody></table></div>
+
+<h2><span class="num">02</span>The architecture change: owned buffers</h2>
+<p>Every prior layer borrows. A callback gets a pointer into the live DMA descriptor and it dies on return; a transmit buffer is lent by the MAC and handed to the DMA with no way back. TCP cannot live on that: a retransmission is by definition a second look at data already sent, and reassembly is holding data the application has not been given yet.</p>
+<p>So each connection owns two byte rings, statically allocated from a pool sized by the connection count. No per-segment allocation, no linked lists, no fragmentation — the classic BSD arrangement, and the reason it is classic is that its memory use is known at link time.</p>
+
+<figure>
+<div class="frame">
+<svg viewBox="0 0 900 330" role="img" aria-label="A connection's send ring holds bytes from SND.UNA through queued-but-unsent data; segments are cut from it and retransmission re-reads from SND.UNA. The receive ring holds in-order bytes awaiting the application, and its free space is the advertised window.">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker>
+<marker id="ahc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--copper)"/></marker>
+<marker id="ahs" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--signal)"/></marker></defs>
+
+<text x="10" y="22" font-family="IBM Plex Mono,monospace" font-size="10.5" fill="currentColor" opacity=".6">SEND RING — owned by the connection, 2 KB</text>
+<rect x="10" y="32" width="230" height="40" rx="3" fill="var(--copper-soft)" stroke="var(--copper)" stroke-width="1.5"/>
+<rect x="240" y="32" width="200" height="40" rx="3" fill="var(--surface-2)" stroke="var(--copper)" stroke-width="1.5"/>
+<rect x="440" y="32" width="200" height="40" rx="3" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="125" y="50" font-family="Archivo,sans-serif" font-size="12" text-anchor="middle" fill="currentColor">sent, unacknowledged</text>
+<text x="125" y="64" font-family="IBM Plex Mono,monospace" font-size="10" text-anchor="middle" fill="var(--copper)">kept for retransmit</text>
+<text x="340" y="50" font-family="Archivo,sans-serif" font-size="12" text-anchor="middle" fill="currentColor">queued, not yet sent</text>
+<text x="340" y="64" font-family="IBM Plex Mono,monospace" font-size="10" text-anchor="middle" fill="currentColor" opacity=".6">waiting for window</text>
+<text x="540" y="55" font-family="Archivo,sans-serif" font-size="12" text-anchor="middle" fill="currentColor" opacity=".5">free</text>
+<line x1="10" y1="80" x2="10" y2="96" stroke="var(--copper)" stroke-width="1.5"/>
+<text x="10" y="110" font-family="IBM Plex Mono,monospace" font-size="10.5" fill="var(--copper)">SND.UNA</text>
+<line x1="240" y1="80" x2="240" y2="96" stroke="currentColor" stroke-width="1.5"/>
+<text x="240" y="110" font-family="IBM Plex Mono,monospace" font-size="10.5" fill="currentColor">SND.NXT</text>
+<line x1="440" y1="80" x2="440" y2="96" stroke="currentColor" stroke-width="1.2" opacity=".6"/>
+<text x="440" y="110" font-family="IBM Plex Mono,monospace" font-size="10.5" fill="currentColor" opacity=".7">write head</text>
+<path d="M 30 130 Q 30 172 60 172 L 120 172" fill="none" stroke="var(--copper)" stroke-width="1.4" marker-end="url(#ahc)"/>
+<text x="128" y="176" font-family="Archivo,sans-serif" font-size="11.5" fill="var(--copper)">RTO fires → rebuild one segment from SND.UNA and send it again</text>
+<path d="M 250 130 Q 250 150 280 150 L 340 150" fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#ah)"/>
+<text x="348" y="154" font-family="Archivo,sans-serif" font-size="11.5" fill="currentColor" opacity=".8">output: cut segments here, up to min(cwnd, peer window)</text>
+<text x="10" y="200" font-family="Archivo,sans-serif" font-size="11.5" fill="currentColor" opacity=".7">ACK arrives for A → discard everything before A; SND.UNA = A; space returns to the application</text>
+
+<text x="10" y="222" font-family="IBM Plex Mono,monospace" font-size="10.5" fill="currentColor" opacity=".6">RECEIVE RING — 2 KB, plus one out-of-order segment slot</text>
+<rect x="10" y="232" width="260" height="40" rx="3" fill="var(--signal-soft)" stroke="var(--signal)" stroke-width="1.5"/>
+<rect x="270" y="232" width="370" height="40" rx="3" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="140" y="250" font-family="Archivo,sans-serif" font-size="12" text-anchor="middle" fill="currentColor">in order, not yet read by the application</text>
+<text x="140" y="264" font-family="IBM Plex Mono,monospace" font-size="10" text-anchor="middle" fill="var(--signal)">Eth_Tcp_Recv() drains from here</text>
+<text x="455" y="250" font-family="Archivo,sans-serif" font-size="12" text-anchor="middle" fill="currentColor">free space</text>
+<text x="455" y="264" font-family="IBM Plex Mono,monospace" font-size="10.5" text-anchor="middle" fill="var(--signal)">= the window we advertise</text>
+<rect x="680" y="232" width="200" height="40" rx="3" fill="var(--surface-2)" stroke="currentColor" stroke-width="1.2"/>
+<text x="780" y="250" font-family="Archivo,sans-serif" font-size="12" text-anchor="middle" fill="currentColor">one OOO segment</text>
+<text x="780" y="264" font-family="IBM Plex Mono,monospace" font-size="10" text-anchor="middle" fill="currentColor" opacity=".6">seq + len, MSS bytes</text>
+<path d="M 700 280 Q 700 300 670 300 L 300 300" fill="none" stroke="var(--signal)" stroke-width="1.4" marker-end="url(#ahs)"/>
+<text x="10" y="304" font-family="Archivo,sans-serif" font-size="11.5" fill="var(--signal)">gap fills → OOO segment appended, one ACK for both</text>
+</svg>
+</div>
+<figcaption>The send ring is the retransmission queue: nothing is copied per segment, and "retransmit" is a second read of the same bytes. The receive ring's free space is the window — <b>the number in the header is measured, not chosen.</b></figcaption>
+</figure>
+
+<p>Memory per connection at the defaults: 2 KB send + 2 KB receive + one MSS out-of-order slot + the control block, about 5.7 KB. Two connections is under 12 KB of a 512 KB part.</p>
+
+<h3>The interface follows from the buffers</h3>
+<p>The spike pushed data into a callback because it had nowhere to keep it. With a receive ring the natural interface is a pull: the application is <em>told</em> data is available and <em>reads</em> what it wants, when it wants. The window then means exactly what it says.</p>
+
+<div class="tbl"><table>
+<thead><tr><th class="m">Function</th><th>Does</th></tr></thead>
+<tbody>
+<tr><td class="m">Eth_Tcp_Listen(port, cb)</td><td>Accept on a port. New connections arrive as <span class="m">ACCEPTED</span> events with a connection handle.</td></tr>
+<tr><td class="m">Eth_Tcp_Connect(ip, port, cb, &amp;conn)</td><td>Active open. <span class="m">CONNECTED</span> or <span class="m">CONNECT_FAILED</span> follows.</td></tr>
+<tr><td class="m">Eth_Tcp_Send(conn, data, len, &amp;queued)</td><td>Copy into the send ring; may queue fewer than asked. <span class="m">SENT</span> fires when space frees.</td></tr>
+<tr><td class="m">Eth_Tcp_Recv(conn, buf, len, &amp;got)</td><td>Drain the receive ring. <span class="m">DATA</span> fires when there is something to drain.</td></tr>
+<tr><td class="m">Eth_Tcp_Close(conn)</td><td>Active close: FIN after queued data. Legal from ESTABLISHED. <span class="m">CLOSED</span> when TIME-WAIT expires.</td></tr>
+<tr><td class="m">Eth_Tcp_Abort(conn)</td><td>RST now, block freed now.</td></tr>
+<tr><td class="m">Eth_Tcp_SetNoDelay(conn, bool)</td><td>Nagle off for request/response traffic.</td></tr>
+</tbody></table></div>
+
+<h2><span class="num">03</span>The state machine, complete</h2>
+
+<figure>
+<div class="frame">
+<svg viewBox="0 0 900 430" role="img" aria-label="All eleven TCP states with transitions: LISTEN and SYN-SENT leading to SYN-RECEIVED and ESTABLISHED; passive close through CLOSE-WAIT and LAST-ACK; active close through FIN-WAIT-1, FIN-WAIT-2 or CLOSING, into TIME-WAIT, then CLOSED.">
+<defs><marker id="sa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker>
+<marker id="sac" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--copper)"/></marker>
+<marker id="sas" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--signal)"/></marker></defs>
+<g font-family="Archivo,sans-serif" font-size="11.5">
+<!-- CLOSED -->
+<rect x="380" y="14" width="140" height="34" rx="4" fill="var(--surface-2)" stroke="currentColor" stroke-width="1.4"/><text x="450" y="36" text-anchor="middle" fill="currentColor" font-weight="600">CLOSED</text>
+<!-- LISTEN / SYN-SENT -->
+<rect x="150" y="90" width="140" height="34" rx="4" fill="var(--surface-2)" stroke="currentColor" stroke-width="1.4"/><text x="220" y="112" text-anchor="middle" fill="currentColor" font-weight="600">LISTEN</text>
+<rect x="610" y="90" width="140" height="34" rx="4" fill="var(--copper-soft)" stroke="var(--copper)" stroke-width="1.4"/><text x="680" y="112" text-anchor="middle" fill="currentColor" font-weight="600">SYN-SENT</text>
+<line x1="420" y1="48" x2="270" y2="88" stroke="currentColor" stroke-width="1.2" marker-end="url(#sa)"/><text x="300" y="60" fill="currentColor" opacity=".7" font-size="10.5">Listen()</text>
+<line x1="480" y1="48" x2="630" y2="88" stroke="var(--copper)" stroke-width="1.2" marker-end="url(#sac)"/><text x="530" y="60" fill="var(--copper)" font-size="10.5">Connect() → SYN</text>
+<!-- SYN-RECEIVED -->
+<rect x="380" y="166" width="140" height="34" rx="4" fill="var(--surface-2)" stroke="currentColor" stroke-width="1.4"/><text x="450" y="188" text-anchor="middle" fill="currentColor" font-weight="600">SYN-RECEIVED</text>
+<line x1="240" y1="124" x2="400" y2="164" stroke="currentColor" stroke-width="1.2" marker-end="url(#sa)"/><text x="245" y="150" fill="currentColor" opacity=".7" font-size="10.5">SYN in → SYN-ACK</text>
+<line x1="640" y1="124" x2="520" y2="166" stroke="var(--copper)" stroke-width="1.2" marker-end="url(#sac)" stroke-dasharray="4 3"/><text x="585" y="152" fill="var(--copper)" font-size="10.5" opacity=".8">SYN in (simultaneous)</text>
+<!-- ESTABLISHED -->
+<rect x="380" y="242" width="140" height="34" rx="4" fill="var(--pass-soft)" stroke="var(--pass)" stroke-width="1.6"/><text x="450" y="264" text-anchor="middle" fill="currentColor" font-weight="600">ESTABLISHED</text>
+<line x1="450" y1="200" x2="450" y2="240" stroke="currentColor" stroke-width="1.2" marker-end="url(#sa)"/><text x="458" y="224" fill="currentColor" opacity=".7" font-size="10.5">ACK in</text>
+<line x1="680" y1="124" x2="530" y2="250" stroke="var(--copper)" stroke-width="1.2" marker-end="url(#sac)"/><text x="620" y="200" fill="var(--copper)" font-size="10.5">SYN-ACK in → ACK</text>
+<!-- passive close -->
+<rect x="80" y="318" width="140" height="34" rx="4" fill="var(--surface-2)" stroke="currentColor" stroke-width="1.4"/><text x="150" y="340" text-anchor="middle" fill="currentColor" font-weight="600">CLOSE-WAIT</text>
+<rect x="80" y="386" width="140" height="34" rx="4" fill="var(--surface-2)" stroke="currentColor" stroke-width="1.4"/><text x="150" y="408" text-anchor="middle" fill="currentColor" font-weight="600">LAST-ACK</text>
+<line x1="380" y1="262" x2="200" y2="318" stroke="currentColor" stroke-width="1.2" marker-end="url(#sa)"/><text x="230" y="292" fill="currentColor" opacity=".7" font-size="10.5">FIN in → ACK</text>
+<line x1="150" y1="352" x2="150" y2="384" stroke="currentColor" stroke-width="1.2" marker-end="url(#sa)"/><text x="158" y="372" fill="currentColor" opacity=".7" font-size="10.5">Close() → FIN</text>
+<path d="M 80 400 Q 30 400 30 60 Q 30 30 378 30" fill="none" stroke="currentColor" stroke-width="1.2" marker-end="url(#sa)" opacity=".6"/><text x="36" y="230" fill="currentColor" opacity=".6" font-size="10.5" transform="rotate(-90 36 230)">ACK of FIN in</text>
+<!-- active close -->
+<rect x="640" y="318" width="140" height="34" rx="4" fill="var(--signal-soft)" stroke="var(--signal)" stroke-width="1.4"/><text x="710" y="340" text-anchor="middle" fill="currentColor" font-weight="600">FIN-WAIT-1</text>
+<rect x="640" y="386" width="140" height="34" rx="4" fill="var(--signal-soft)" stroke="var(--signal)" stroke-width="1.4"/><text x="710" y="408" text-anchor="middle" fill="currentColor" font-weight="600">FIN-WAIT-2</text>
+<rect x="400" y="386" width="120" height="34" rx="4" fill="var(--signal-soft)" stroke="var(--signal)" stroke-width="1.4"/><text x="460" y="408" text-anchor="middle" fill="currentColor" font-weight="600">CLOSING</text>
+<rect x="400" y="318" width="120" height="34" rx="4" fill="var(--signal-soft)" stroke="var(--signal)" stroke-width="1.6"/><text x="460" y="340" text-anchor="middle" fill="currentColor" font-weight="600">TIME-WAIT</text>
+<line x1="520" y1="262" x2="660" y2="318" stroke="var(--signal)" stroke-width="1.2" marker-end="url(#sas)"/><text x="565" y="292" fill="var(--signal)" font-size="10.5">Close() → FIN</text>
+<line x1="710" y1="352" x2="710" y2="384" stroke="var(--signal)" stroke-width="1.2" marker-end="url(#sas)"/><text x="718" y="372" fill="var(--signal)" font-size="10.5">ACK in</text>
+<line x1="640" y1="402" x2="522" y2="402" stroke="var(--signal)" stroke-width="1.2" marker-end="url(#sas)"/><text x="540" y="396" fill="var(--signal)" font-size="10.5">FIN in → ACK</text>
+<line x1="640" y1="335" x2="522" y2="335" stroke="var(--signal)" stroke-width="1.2" marker-end="url(#sas)"/><text x="525" y="312" fill="var(--signal)" font-size="10.5">FIN+ACK in → ACK</text>
+<line x1="460" y1="384" x2="460" y2="354" stroke="var(--signal)" stroke-width="1.2" marker-end="url(#sas)"/><text x="466" y="372" fill="var(--signal)" font-size="10.5">ACK in</text>
+<path d="M 640 398 Q 600 380 560 360 L 522 345" fill="none" stroke="var(--signal)" stroke-width="1.2" marker-end="url(#sas)"/>
+<path d="M 400 330 Q 340 300 340 60 Q 340 34 378 34" fill="none" stroke="var(--signal)" stroke-width="1.2" marker-end="url(#sas)"/><text x="346" y="170" fill="var(--signal)" font-size="10.5" transform="rotate(-90 346 170)">2·MSL elapsed</text>
+</g>
+</svg>
+</div>
+<figcaption>Copper is what the spike could not do (open a connection); blue is what it could not do (close one first). <b>TIME-WAIT is the price of closing first</b> — the block is held 2·MSL so a late duplicate cannot corrupt a new connection on the same four-tuple.</figcaption>
+</figure>
+
+<h2><span class="num">04</span>Verification criteria — written before the code</h2>
+<p>Three tiers, and a rule for each: a test must be able to fail, and the thing it measures must be outside the thing it tests wherever that is possible.</p>
+
+<h3>Tier A — conformance, on the board, no cable</h3>
+<p>The spike's self test grows from 18 cases to the set below. The emitter stays in capture mode so every segment the stack <em>would</em> send is inspected; the test clock is injectable so timers can be driven without waiting. Each case asserts state, counters, and the captured segment.</p>
+
+<div class="tbl"><table>
+<thead><tr><th class="m">#</th><th>Case</th><th>Passes when</th><th>A bug looks like</th></tr></thead>
+<tbody>
+<tr><td class="m">A1</td><td>Active open</td><td>SYN out with MSS 1460; SYN-ACK in → ESTABLISHED, ACK out, <span class="m">CONNECTED</span></td><td>No MSS option; ACK ≠ IRS+1</td></tr>
+<tr><td class="m">A2</td><td>Active close, peer ACKs then FINs</td><td>FIN-WAIT-1 → FIN-WAIT-2 → TIME-WAIT; clock +2·MSL → CLOSED</td><td>Block freed before 2·MSL</td></tr>
+<tr><td class="m">A3</td><td>Simultaneous close</td><td>FIN in during FIN-WAIT-1 → CLOSING → TIME-WAIT</td><td>Lands in CLOSE-WAIT</td></tr>
+<tr><td class="m">A4</td><td>Retransmit on RTO</td><td>Send, no ACK, clock +RTO → identical segment re-emitted, RTO doubled</td><td>Different SEQ, or no second emission</td></tr>
+<tr><td class="m">A5</td><td>Give up</td><td>SYN retried N times with no answer → <span class="m">CONNECT_FAILED</span>, block freed (no RST: there is no connection to reset)</td><td>Retries for ever</td></tr>
+<tr><td class="m">A6</td><td>RTO arithmetic</td><td>Fed R = 100, 200, 2000 ms: scaled SRTT/RTTVAR and RTO equal the hand-computed RFC 6298 values (800/200/1000, 900/250, 2788/2076/2424)</td><td>Any of them differs</td></tr>
+<tr><td class="m">A7</td><td>Karn</td><td>ACK of a retransmitted segment produces no RTT sample</td><td>SRTT moves</td></tr>
+<tr><td class="m">A8</td><td>Sliding window</td><td>Queue 3·MSS with cwnd ≥ 3·MSS → three segments in flight before any ACK</td><td>One segment, then wait</td></tr>
+<tr><td class="m">A9</td><td>Partial ACK</td><td>ACK covering 1½ segments frees exactly that many ring bytes</td><td>Off-by-segment</td></tr>
+<tr><td class="m">A10</td><td>Receiver window</td><td>Fill ring without Recv → advertised window reaches 0; Recv → window-update ACK out</td><td>Window advertised past the ring</td></tr>
+<tr><td class="m">A11</td><td>Persist</td><td>Peer window 0 with data queued: clock +persist → 1-byte probe out; window opens → data flows</td><td>Silence for ever</td></tr>
+<tr><td class="m">A12</td><td>Out of order</td><td>Segment 2 before 1 → held, dup ACK out whose window is smaller by the held length; 1 arrives → both delivered, ACK = end of 2</td><td>Segment 2 lost, delivered twice, or its space promised to new data</td></tr>
+<tr><td class="m">A13</td><td>Fast retransmit</td><td>3 dup ACKs → immediate retransmit of SND.UNA, cwnd = ssthresh + 3·MSS</td><td>Waits for RTO</td></tr>
+<tr><td class="m">A14</td><td>Slow start → avoidance</td><td>cwnd doubles per RTT to ssthresh, then grows ≈1 MSS per RTT</td><td>Linear from the start, or unbounded</td></tr>
+<tr><td class="m">A15</td><td>Nagle</td><td>Small write with data unacked → held; ACK → flushed. NoDelay → sent at once</td><td>Small segments stream out regardless</td></tr>
+<tr><td class="m">A16</td><td>MSS negotiation</td><td>Peer SYN with MSS 1000 → our segments ≤ 1000; none → 536</td><td>Segments larger than the peer said</td></tr>
+<tr><td class="m">A17</td><td>Two connections</td><td>Interleaved segments to two blocks stay independent</td><td>Cross-talk</td></tr>
+<tr><td class="m">A18</td><td>Pool exhausted</td><td>SYN with every block busy → RST out, listener untouched</td><td>Existing connection clobbered</td></tr>
+<tr><td class="m">A19</td><td>TIME-WAIT absorbs a duplicate FIN</td><td>Re-ACK, timer restarted, state unchanged</td><td>Block freed early</td></tr>
+<tr><td class="m">A20</td><td>Sequence wrap</td><td>ISN = 2³²−100, transfer 300 bytes across the wrap, all correct</td><td>Data after the wrap rejected</td></tr>
+<tr><td class="m">A21</td><td>Spike regression</td><td>Handshake with MSS option and verified checksum; bad checksum and bad data offset dropped silently; stray ACK in LISTEN gets <span class="m">&lt;SEQ=SEG.ACK&gt;&lt;CTL=RST&gt;</span></td><td>—</td></tr>
+<tr><td class="m">A22</td><td>RST validation (RFC 5961 §3.2) <span class="tag t-neg">added during B3</span></td><td>RST inside the window but not at RCV.NXT → challenge ACK, connection lives; RST at RCV.NXT → <span class="m">ABORTED</span></td><td>Any in-window RST kills the connection</td></tr>
+<tr><td class="m">A23</td><td>RST in TIME-WAIT (RFC 1337) <span class="tag t-neg">added during B3</span></td><td>Ignored; block stays until 2·MSL</td><td>TIME-WAIT assassinated</td></tr>
+</tbody></table></div>
+
+<h3>Tier B — interoperability, against Windows on the cable</h3>
+<div class="tbl"><table>
+<thead><tr><th class="m">#</th><th>Case</th><th>Passes when</th></tr></thead>
+<tbody>
+<tr><td class="m">B1</td><td>Echo, 1 to 8192 bytes</td><td>Byte-exact. Now multi-segment with a real window.</td></tr>
+<tr><td class="m">B2</td><td>Bulk, 256 KB each way</td><td>Byte-exact, throughput recorded, zero retransmits on a clean cable.</td></tr>
+<tr><td class="m">B3</td><td>Board closes first</td><td>Windows sees a clean EOF; board sits in FIN-WAIT-2 while the host holds its side, reaches TIME-WAIT on the host's FIN, ignores the RSTs Windows adds, and frees on schedule.</td></tr>
+<tr><td class="m">B4</td><td>Board as client</td><td>Triggered over UDP, the board connects to a PowerShell listener, sends, receives, closes.</td></tr>
+<tr><td class="m">B5</td><td>Two clients at once</td><td>Both byte-exact, neither starved.</td></tr>
+<tr><td class="m">B6</td><td>Idle 90 s, then data</td><td>Still connected — no spurious abort. (The spike aborted at 30 s; a TCP must not.)</td></tr>
+<tr><td class="m">B7</td><td>SYN flood, 300 connections in 10 s</td><td>Every one either serves or refuses; the pool is never wedged afterwards.</td></tr>
+</tbody></table></div>
+
+<h3>Tier C — under loss, the part no clean cable can show</h3>
+<div class="box"><span class="lbl">The problem, and the answer</span>
+<p>Every retransmission path runs only when a segment is lost. This bench loses nothing, and there is no loss injector on the laptop. So the board injects its own: a test hook, off in the shipped configuration, that <b>silently discards every Nth segment</b> in either direction. The other end is a real Windows stack. That is a genuine loss test with a genuine peer — the board's RTO, fast retransmit and reassembly are exercised against an implementation that has been doing this for thirty years.</p>
+</div>
+
+<div class="tbl"><table>
+<thead><tr><th class="m">#</th><th>Case</th><th>Passes when</th></tr></thead>
+<tbody>
+<tr><td class="m">C1</td><td>Drop 1 in 20 outbound, 256 KB transfer</td><td>Byte-exact at the far end; <span class="m">retransmits</span> &gt; 0; completes.</td></tr>
+<tr><td class="m">C2</td><td>Drop 1 in 20 inbound, 256 KB transfer</td><td>Byte-exact on the board; <span class="m">dupAcksSent</span> and <span class="m">oooHeld</span> &gt; 0.</td></tr>
+<tr><td class="m">C3</td><td>Drop 1 in 5 both ways</td><td>Still completes; RTO backs off and recovers; no abort.</td></tr>
+<tr><td class="m">C4</td><td>Drop the SYN-ACK</td><td>Client's SYN retransmit completes the handshake.</td></tr>
+<tr><td class="m">C5</td><td>Drop our FIN</td><td>Retransmitted on RTO; close completes.</td></tr>
+</tbody></table></div>
+
+<h3>Negative controls</h3>
+<p>Three, one per tier, each a single deliberate defect that must make its tier fail. If a tier still passes with the defect in place, that tier's oracle is broken and its results are void.</p>
+<ul>
+<li><span class="tag t-neg">A</span> Delete the RTO doubling → A4 fails on the second expiry.</li>
+<li><span class="tag t-neg">B</span> Advertise a constant window regardless of ring space → A10 and A12 fail. <em>Predicted to fail B2 as well; it did not</em> — see the outcome below.</li>
+<li><span class="tag t-neg">C</span> Disable retransmission entirely → C1 stalls and aborts. If it completes, loss is not being injected.</li>
+</ul>
+
+<h3>Static, always</h3>
+<p>Zero warnings under <span class="m">-Wall -Wextra -Wconversion -Wshadow</span> in both trees; cppcheck exit 0; Doxygen 0 warnings; every configuration combination builds or explains why it cannot; <span class="m">.text</span> compared before and after any comment-only change.</p>
+
+<h2><span class="num">05</span>Build order — each phase ends on hardware</h2>
+<div class="phase"><div class="pn">P1</div><div><h4>Owned buffers and the pool</h4><p>Rings, the connection table, the pull API. Retrofit the spike's passive path onto it. Nothing new on the wire yet.</p><p class="gate">Gate: <b>B1</b> as before, <b>A21</b> — the spike's own tests still pass on the new plumbing.</p></div></div>
+<div class="phase"><div class="pn">P2</div><div><h4>Retransmission</h4><p>RTO estimator, Karn, backoff, give-up. The loss injector. A window bigger than one segment so retransmission has something to do.</p><p class="gate">Gate: <b>A4–A9</b>, <b>C1</b>, negative control C.</p></div></div>
+<div class="phase"><div class="pn">P3</div><div><h4>Every state</h4><p>Active open, active close, CLOSING, TIME-WAIT, simultaneous open. The UDP-triggered client for the wire test.</p><p class="gate">Gate: <b>A1–A3</b>, <b>A19</b>, <b>B3–B4</b>, <b>C4–C5</b>.</p></div></div>
+<div class="phase"><div class="pn">P4</div><div><h4>Windows and congestion</h4><p>Receiver window from the ring, persist, out-of-order slot, fast retransmit and recovery, slow start, Nagle, MSS option.</p><p class="gate">Gate: <b>A10–A16</b>, <b>B2</b>, <b>C2–C3</b>, negative control B.</p></div></div>
+<div class="phase"><div class="pn">P5</div><div><h4>Concurrency and endurance</h4><p>Multiple connections, pool exhaustion, the flood, the long idle.</p><p class="gate">Gate: <b>A17–A18</b>, <b>A20</b>, <b>B5–B7</b>.</p></div></div>
+
+<p class="key">Nothing is reported as done until its gate has run on the board. The self test runs on every boot; the wire tests are a script; the loss tests need one UDP command to arm the injector.</p>
+
+<h2><span class="num">06</span>Outcome — what ran, and what it changed</h2>
+<p>Everything below ran on the FRDM-A-S32K344 against Windows 10 over the cable, on 10 September 2026, with the firmware whose <span class="m">.text</span> is the one shipped. Counters are the board's own, read over the UDP control port; the host side is PowerShell <span class="m">TcpClient</span> and byte comparison with <span class="m">SequenceEqual</span>.</p>
+
+<div class="tbl"><table>
+<thead><tr><th class="m">Tier</th><th>Result</th><th>Numbers worth keeping</th></tr></thead>
+<tbody>
+<tr><td class="m">A</td><td><b>23 of 23 pass</b> on every boot</td><td>Cases A1–A23 as tabled above, in the order the file runs them. <span class="m">tcpSelfTestCase = 0</span>.</td></tr>
+<tr><td class="m">B1</td><td>pass</td><td>15 sizes from 1 to 8192, byte-exact; 8192 bytes round trip in 28 ms.</td></tr>
+<tr><td class="m">B2</td><td>pass</td><td>256 KB each way in 0.93 s: 549 KB/s aggregate; retransmits 0, duplicate ACKs 0, MAC drops 0.</td></tr>
+<tr><td class="m">B3</td><td>pass</td><td>FIN-WAIT-2 during the half-close, TIME-WAIT after the host's FIN, both of Windows' subsequent RSTs ignored, <span class="m">timeWaitExpired</span> incremented at 2·MSL = 60 s.</td></tr>
+<tr><td class="m">B4</td><td>pass</td><td>Board connects to a PowerShell listener within 5 ms of the UDP trigger, greets, echoes, closes on the host's FIN.</td></tr>
+<tr><td class="m">B5</td><td>pass</td><td>Two clients, 64 KB each, interleaved, both byte-exact, 1.9 s.</td></tr>
+<tr><td class="m">B6</td><td>pass</td><td>90 s idle, then 3000 bytes echoed; no abort, RTO still 1000 ms.</td></tr>
+<tr><td class="m">B7</td><td>pass</td><td>300 connections in 10 batches: 20 served, 280 refused, 0 unresolved; 1400 SYNs answered with RST because Windows re-sends a refused SYN four more times; a third connection with both blocks held is refused in 2 s; both held connections and a fresh one still echo.</td></tr>
+<tr><td class="m">C1</td><td>pass</td><td>1 in 20 outbound dropped, 256 KB: 16 losses, all repaired by fast retransmit, 0 RTO expiries, 0.95 s.</td></tr>
+<tr><td class="m">C2</td><td>pass</td><td>1 in 20 inbound dropped, 256 KB: 64 duplicate ACKs sent, 17 segments held out of order, 4.5 s.</td></tr>
+<tr><td class="m">C3</td><td>pass</td><td>1 in 5 both ways, 64 KB: 15 RTO retransmissions with 15 backoffs, 5 fast retransmits, no abort, 52 s.</td></tr>
+<tr><td class="m">C4</td><td>pass</td><td>SYN-ACK dropped: handshake completes in 3.0 s after the host's second SYN and our own RTO retransmission.</td></tr>
+<tr><td class="m">C5</td><td>pass</td><td>Our FIN dropped twice: LAST-ACK held, FIN retransmitted on RTO, clean close counted, block freed.</td></tr>
+<tr><td class="m">NC-A</td><td>discriminates</td><td>Without RTO doubling, Tier A fails at case 4.</td></tr>
+<tr><td class="m">NC-B</td><td>discriminates in A, <b>not in B</b></td><td>With a constant window, Tier A fails at case 12. B2 still passed byte-exact with zero ring-full discards, because the echo application drains the ring as fast as the wire fills it — the window is only ever over-promised when the application is slower than the network. A wire test of the window needs a deliberately slow reader; the self test is the oracle that holds.</td></tr>
+<tr><td class="m">NC-C</td><td>discriminates</td><td>With retransmission disabled, Tier A fails at case 4 and C1 stalls: 17 duplicate ACKs from the host, nothing resent, the host resets the connection after 20 s.</td></tr>
+</tbody></table></div>
+
+<h3>What the tests changed in the code</h3>
+<p>Each of these is a defect the plan above did not foresee and a test found. They are listed because they are the point of writing the criteria first.</p>
+<ul>
+<li><b>A8 could not queue three segments.</b> The design put 2 KB rings on each connection; three 1460-byte segments need more than that, and a ring of one segment would have made every transfer stop-and-wait. The rings are 8 KB each.</li>
+<li><b>The zero-window probe advanced SND.NXT.</b> A peer that discards the probe octet would then have seen a one-octet hole. BSD solves this with SND.MAX; so does this stack now: the probe is recorded in SND.MAX only, acceptability is judged against SND.MAX, and SND.NXT is pulled up if the peer takes the octet.</li>
+<li><b>A FIN could not enter a zero window.</b> A bare FIN is how the peer learns nothing more is coming; it now goes regardless of the window, as BSD does.</li>
+<li><b>A 0 ms RTT sample looked like no sample.</b> On a 1 kHz tick a LAN round trip is often 0; the estimator now carries a validity flag.</li>
+<li><b>Every small <span class="m">Recv</span> sent a window update.</b> Now only when the window was closed or has grown by min(MSS, buffer/2), RFC 9293 §3.8.6.2.2; smaller changes ride the next data ACK.</li>
+<li><b>B3 found two RFCs missing.</b> Windows, closing a socket in CLOSE-WAIT, puts a RST on the wire as well as its FIN — sometimes one sequence number past the FIN, sometimes exactly at RCV.NXT. The first must be answered with a challenge ACK (RFC 5961 §3.2), and the RSTs that follow in TIME-WAIT must be ignored (RFC 1337). Both are implemented and are cases A22 and A23.</li>
+<li><b>C3 found the window promising the out-of-order slot's space.</b> A segment held aside is not in the ring until the gap closes; the window advertised while it is held is now smaller by its length (asserted in A12).</li>
+<li><b>The MAC dropped 300 frames per 256 KB on a clean cable.</b> The receive descriptor ring was four entries; Windows sends six back-to-back at 125 µs each. It is sixteen now (transmit: eight), and the drop counter is zero on the same transfer. This, not TCP, was the throughput ceiling the spike had seen as <span class="m">rxTrimmed</span>.</li>
+<li><b>The S32DS project's stack was 4 KB.</b> A segment in, its DATA callback, the echo's Send, Output and Emit nest two segment-sized locals; both linker scripts now reserve 16 KB.</li>
+</ul>
+
+<h3>What the host does that the RFC does not say</h3>
+<ul>
+<li>A refused SYN is re-sent by Windows every 500 ms, four more times, before <span class="m">ConnectionRefused</span> is reported — about 2 s. A test that waits 400 ms for a refusal will call it a timeout.</li>
+<li><span class="m">TcpClient.Close()</span> from CLOSE-WAIT emits FIN and RST; <span class="m">Shutdown(Send)</span> emits only the FIN. B3 uses the latter first so that the path under test is deterministic, then closes fully to exercise RFC 1337 on the wire.</li>
+<li>With a pool of two and MSL 30 s, B3 cannot run twice within a minute: the block is legitimately in TIME-WAIT.</li>
+</ul>
+
+<p style="margin-top:2.5em;opacity:.7;font-size:.9em">Copyright (c) 2026 Ashish kumar Verma. Released under the MIT license.</p>
+</div>

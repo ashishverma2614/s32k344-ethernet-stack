@@ -1,0 +1,1353 @@
+21:13:07 soak start: board=169.254.158.50 minutes=60; ab=1 txf=0 mrxd=4432
+21:13:08 cycle 1 ok in 1536 ms; rtx+frtx=4 ab=1 txf=0 mrxd=4441 (loss-phase drops so far 9) blocks st=0 st=0
+21:13:10 cycle 2 ok in 1335 ms; rtx+frtx=4 ab=1 txf=0 mrxd=4450 (loss-phase drops so far 18) blocks st=0 st=0
+21:13:11 cycle 3 ok in 1348 ms; rtx+frtx=4 ab=1 txf=0 mrxd=4459 (loss-phase drops so far 27) blocks st=0 st=0
+21:13:12 cycle 4 ok in 1354 ms; rtx+frtx=4 ab=1 txf=0 mrxd=4468 (loss-phase drops so far 36) blocks st=0 st=0
+21:13:14 cycle 5 ok in 1325 ms; rtx+frtx=4 ab=1 txf=0 mrxd=4477 (loss-phase drops so far 45) blocks st=0 st=0
+21:13:15 cycle 6 ok in 1346 ms; rtx+frtx=4 ab=1 txf=0 mrxd=4486 (loss-phase drops so far 54) blocks st=0 st=0
+21:13:16 cycle 7 ok in 1345 ms; rtx+frtx=4 ab=1 txf=0 mrxd=4495 (loss-phase drops so far 63) blocks st=0 st=0
+21:13:18 cycle 8 ok in 1328 ms; rtx+frtx=4 ab=1 txf=0 mrxd=4504 (loss-phase drops so far 72) blocks st=0 st=0
+21:13:19 cycle 9 ok in 1310 ms; rtx+frtx=4 ab=1 txf=0 mrxd=4513 (loss-phase drops so far 81) blocks st=0 st=0
+21:13:20 cycle 10 ok in 1327 ms; rtx+frtx=4 ab=1 txf=0 mrxd=4522 (loss-phase drops so far 90) blocks st=0 st=0
+21:13:22 cycle 11 ok in 1360 ms; rtx+frtx=4 ab=1 txf=0 mrxd=4531 (loss-phase drops so far 99) blocks st=0 st=0
+21:13:23 cycle 12 ok in 1352 ms; rtx+frtx=4 ab=1 txf=0 mrxd=4540 (loss-phase drops so far 108) blocks st=0 st=0
+21:13:25 cycle 13 ok in 1464 ms; rtx+frtx=4 ab=1 txf=0 mrxd=4549 (loss-phase drops so far 117) blocks st=0 st=0
+21:13:26 cycle 14 ok in 1312 ms; rtx+frtx=4 ab=1 txf=0 mrxd=4558 (loss-phase drops so far 126) blocks st=0 st=0
+21:13:27 cycle 15 ok in 1342 ms; rtx+frtx=4 ab=1 txf=0 mrxd=4567 (loss-phase drops so far 135) blocks st=0 st=0
+21:13:29 cycle 16 ok in 1348 ms; rtx+frtx=4 ab=1 txf=0 mrxd=4576 (loss-phase drops so far 144) blocks st=0 st=0
+21:13:30 cycle 17 ok in 1311 ms; rtx+frtx=4 ab=1 txf=0 mrxd=4585 (loss-phase drops so far 153) blocks st=0 st=0
+21:13:31 cycle 18 ok in 1327 ms; rtx+frtx=4 ab=1 txf=0 mrxd=4594 (loss-phase drops so far 162) blocks st=0 st=0
+21:13:33 cycle 19 ok in 1341 ms; rtx+frtx=4 ab=1 txf=0 mrxd=4603 (loss-phase drops so far 171) blocks st=0 st=0
+21:13:34 cycle 20 ok in 1334 ms; rtx+frtx=4 ab=1 txf=0 mrxd=4612 (loss-phase drops so far 180) blocks st=0 st=0
+21:13:35 cycle 21 ok in 1330 ms; rtx+frtx=4 ab=1 txf=0 mrxd=4621 (loss-phase drops so far 189) blocks st=0 st=0
+21:13:37 cycle 22 ok in 1322 ms; rtx+frtx=4 ab=1 txf=0 mrxd=4630 (loss-phase drops so far 198) blocks st=0 st=0
+21:13:38 cycle 23 ok in 1326 ms; rtx+frtx=4 ab=1 txf=0 mrxd=4639 (loss-phase drops so far 207) blocks st=0 st=0
+21:13:39 cycle 24 ok in 1303 ms; rtx+frtx=4 ab=1 txf=0 mrxd=4648 (loss-phase drops so far 216) blocks st=0 st=0
+21:13:41 cycle 25 ok in 1317 ms; rtx+frtx=4 ab=1 txf=0 mrxd=4657 (loss-phase drops so far 225) blocks st=0 st=0
+21:13:42 cycle 26 ok in 1319 ms; rtx+frtx=4 ab=1 txf=0 mrxd=4666 (loss-phase drops so far 234) blocks st=0 st=0
+21:13:43 cycle 27 ok in 1339 ms; rtx+frtx=4 ab=1 txf=0 mrxd=4675 (loss-phase drops so far 243) blocks st=0 st=0
+21:13:45 cycle 28 ok in 1336 ms; rtx+frtx=4 ab=1 txf=0 mrxd=4684 (loss-phase drops so far 252) blocks st=0 st=0
+21:13:46 cycle 29 ok in 1324 ms; rtx+frtx=4 ab=1 txf=0 mrxd=4693 (loss-phase drops so far 261) blocks st=0 st=0
+21:13:47 cycle 30 ok in 1323 ms; rtx+frtx=4 ab=1 txf=0 mrxd=4702 (loss-phase drops so far 270) blocks st=0 st=0
+21:13:49 cycle 31 ok in 1321 ms; rtx+frtx=4 ab=1 txf=0 mrxd=4711 (loss-phase drops so far 279) blocks st=0 st=0
+21:13:50 cycle 32 ok in 1324 ms; rtx+frtx=4 ab=1 txf=0 mrxd=4720 (loss-phase drops so far 288) blocks st=0 st=0
+21:13:51 cycle 33 ok in 1350 ms; rtx+frtx=4 ab=1 txf=0 mrxd=4729 (loss-phase drops so far 297) blocks st=0 st=0
+21:13:53 cycle 34 ok in 1315 ms; rtx+frtx=4 ab=1 txf=0 mrxd=4738 (loss-phase drops so far 306) blocks st=0 st=0
+21:13:54 cycle 35 ok in 1397 ms; rtx+frtx=4 ab=1 txf=0 mrxd=4747 (loss-phase drops so far 315) blocks st=0 st=0
+21:13:55 cycle 36 ok in 1328 ms; rtx+frtx=4 ab=1 txf=0 mrxd=4756 (loss-phase drops so far 324) blocks st=0 st=0
+21:13:57 cycle 37 ok in 1350 ms; rtx+frtx=4 ab=1 txf=0 mrxd=4765 (loss-phase drops so far 333) blocks st=0 st=0
+21:13:58 cycle 38 ok in 1335 ms; rtx+frtx=4 ab=1 txf=0 mrxd=4774 (loss-phase drops so far 342) blocks st=0 st=0
+21:13:59 cycle 39 ok in 1347 ms; rtx+frtx=4 ab=1 txf=0 mrxd=4783 (loss-phase drops so far 351) blocks st=0 st=0
+21:14:01 cycle 40 ok in 1317 ms; rtx+frtx=4 ab=1 txf=0 mrxd=4792 (loss-phase drops so far 360) blocks st=0 st=0
+21:14:02 cycle 41 ok in 1362 ms; rtx+frtx=4 ab=1 txf=0 mrxd=4802 (loss-phase drops so far 370) blocks st=0 st=0
+21:14:03 cycle 42 ok in 1337 ms; rtx+frtx=4 ab=1 txf=0 mrxd=4811 (loss-phase drops so far 379) blocks st=0 st=0
+21:14:05 cycle 43 ok in 1369 ms; rtx+frtx=4 ab=1 txf=0 mrxd=4820 (loss-phase drops so far 388) blocks st=0 st=0
+21:14:06 cycle 44 ok in 1363 ms; rtx+frtx=4 ab=1 txf=0 mrxd=4829 (loss-phase drops so far 397) blocks st=0 st=0
+21:14:08 cycle 45 ok in 1413 ms; rtx+frtx=4 ab=1 txf=0 mrxd=4838 (loss-phase drops so far 406) blocks st=0 st=0
+21:14:09 cycle 46 ok in 1323 ms; rtx+frtx=4 ab=1 txf=0 mrxd=4847 (loss-phase drops so far 415) blocks st=0 st=0
+21:14:10 cycle 47 ok in 1453 ms; rtx+frtx=4 ab=1 txf=0 mrxd=4856 (loss-phase drops so far 424) blocks st=0 st=0
+21:14:12 cycle 48 ok in 1324 ms; rtx+frtx=4 ab=1 txf=0 mrxd=4865 (loss-phase drops so far 433) blocks st=0 st=0
+21:14:13 cycle 49 ok in 1299 ms; rtx+frtx=4 ab=1 txf=0 mrxd=4874 (loss-phase drops so far 442) blocks st=0 st=0
+21:14:14 cycle 50 ok in 1321 ms; rtx+frtx=4 ab=1 txf=0 mrxd=4883 (loss-phase drops so far 451) blocks st=0 st=0
+21:14:16 cycle 51 ok in 1328 ms; rtx+frtx=4 ab=1 txf=0 mrxd=4892 (loss-phase drops so far 460) blocks st=0 st=0
+21:14:17 cycle 52 ok in 1329 ms; rtx+frtx=4 ab=1 txf=0 mrxd=4901 (loss-phase drops so far 469) blocks st=0 st=0
+21:14:18 cycle 53 ok in 1334 ms; rtx+frtx=4 ab=1 txf=0 mrxd=4910 (loss-phase drops so far 478) blocks st=0 st=0
+21:14:20 cycle 54 ok in 1314 ms; rtx+frtx=4 ab=1 txf=0 mrxd=4919 (loss-phase drops so far 487) blocks st=0 st=0
+21:14:21 cycle 55 ok in 1344 ms; rtx+frtx=4 ab=1 txf=0 mrxd=4928 (loss-phase drops so far 496) blocks st=0 st=0
+21:14:22 cycle 56 ok in 1357 ms; rtx+frtx=4 ab=1 txf=0 mrxd=4937 (loss-phase drops so far 505) blocks st=0 st=0
+21:14:24 cycle 57 ok in 1333 ms; rtx+frtx=4 ab=1 txf=0 mrxd=4946 (loss-phase drops so far 514) blocks st=0 st=0
+21:14:25 cycle 58 ok in 1337 ms; rtx+frtx=4 ab=1 txf=0 mrxd=4955 (loss-phase drops so far 523) blocks st=0 st=0
+21:14:26 cycle 59 ok in 1307 ms; rtx+frtx=4 ab=1 txf=0 mrxd=4964 (loss-phase drops so far 532) blocks st=0 st=0
+21:14:28 cycle 60 ok in 1313 ms; rtx+frtx=4 ab=1 txf=0 mrxd=4973 (loss-phase drops so far 541) blocks st=0 st=0
+21:14:29 cycle 61 ok in 1347 ms; rtx+frtx=4 ab=1 txf=0 mrxd=4982 (loss-phase drops so far 550) blocks st=0 st=0
+21:14:30 cycle 62 ok in 1354 ms; rtx+frtx=4 ab=1 txf=0 mrxd=4991 (loss-phase drops so far 559) blocks st=0 st=0
+21:14:32 cycle 63 ok in 1361 ms; rtx+frtx=4 ab=1 txf=0 mrxd=5000 (loss-phase drops so far 568) blocks st=0 st=0
+21:14:33 cycle 64 ok in 1340 ms; rtx+frtx=4 ab=1 txf=0 mrxd=5009 (loss-phase drops so far 577) blocks st=0 st=0
+21:14:35 cycle 65 ok in 1376 ms; rtx+frtx=4 ab=1 txf=0 mrxd=5018 (loss-phase drops so far 586) blocks st=0 st=0
+21:14:36 cycle 66 ok in 1344 ms; rtx+frtx=4 ab=1 txf=0 mrxd=5027 (loss-phase drops so far 595) blocks st=0 st=0
+21:14:37 cycle 67 ok in 1358 ms; rtx+frtx=4 ab=1 txf=0 mrxd=5036 (loss-phase drops so far 604) blocks st=0 st=0
+21:14:39 cycle 68 ok in 1386 ms; rtx+frtx=4 ab=1 txf=0 mrxd=5045 (loss-phase drops so far 613) blocks st=0 st=0
+21:14:40 cycle 69 ok in 1373 ms; rtx+frtx=4 ab=1 txf=0 mrxd=5054 (loss-phase drops so far 622) blocks st=0 st=0
+21:14:41 cycle 70 ok in 1354 ms; rtx+frtx=4 ab=1 txf=0 mrxd=5063 (loss-phase drops so far 631) blocks st=0 st=0
+21:14:43 cycle 71 ok in 1334 ms; rtx+frtx=4 ab=1 txf=0 mrxd=5072 (loss-phase drops so far 640) blocks st=0 st=0
+21:14:44 cycle 72 ok in 1325 ms; rtx+frtx=4 ab=1 txf=0 mrxd=5081 (loss-phase drops so far 649) blocks st=0 st=0
+21:14:46 cycle 73 ok in 1349 ms; rtx+frtx=4 ab=1 txf=0 mrxd=5090 (loss-phase drops so far 658) blocks st=0 st=0
+21:14:47 cycle 74 ok in 1315 ms; rtx+frtx=4 ab=1 txf=0 mrxd=5099 (loss-phase drops so far 667) blocks st=0 st=0
+21:14:48 cycle 75 ok in 1426 ms; rtx+frtx=4 ab=1 txf=0 mrxd=5108 (loss-phase drops so far 676) blocks st=0 st=0
+21:14:50 cycle 76 ok in 1340 ms; rtx+frtx=4 ab=1 txf=0 mrxd=5117 (loss-phase drops so far 685) blocks st=0 st=0
+21:14:51 cycle 77 ok in 1344 ms; rtx+frtx=4 ab=1 txf=0 mrxd=5126 (loss-phase drops so far 694) blocks st=0 st=0
+21:14:52 cycle 78 ok in 1380 ms; rtx+frtx=4 ab=1 txf=0 mrxd=5135 (loss-phase drops so far 703) blocks st=0 st=0
+21:14:54 cycle 79 ok in 1366 ms; rtx+frtx=4 ab=1 txf=0 mrxd=5144 (loss-phase drops so far 712) blocks st=0 st=0
+21:14:55 cycle 80 ok in 1353 ms; rtx+frtx=4 ab=1 txf=0 mrxd=5153 (loss-phase drops so far 721) blocks st=0 st=0
+21:14:56 cycle 81 ok in 1348 ms; rtx+frtx=4 ab=1 txf=0 mrxd=5162 (loss-phase drops so far 730) blocks st=0 st=0
+21:14:58 cycle 82 ok in 1363 ms; rtx+frtx=4 ab=1 txf=0 mrxd=5171 (loss-phase drops so far 739) blocks st=0 st=0
+21:14:59 cycle 83 ok in 1355 ms; rtx+frtx=4 ab=1 txf=0 mrxd=5180 (loss-phase drops so far 748) blocks st=0 st=0
+21:15:01 cycle 84 ok in 1352 ms; rtx+frtx=4 ab=1 txf=0 mrxd=5189 (loss-phase drops so far 757) blocks st=0 st=0
+21:15:02 cycle 85 ok in 1313 ms; rtx+frtx=4 ab=1 txf=0 mrxd=5198 (loss-phase drops so far 766) blocks st=0 st=0
+21:15:03 cycle 86 ok in 1319 ms; rtx+frtx=4 ab=1 txf=0 mrxd=5207 (loss-phase drops so far 775) blocks st=0 st=0
+21:15:05 cycle 87 ok in 1385 ms; rtx+frtx=4 ab=1 txf=0 mrxd=5216 (loss-phase drops so far 784) blocks st=0 st=0
+21:15:06 cycle 88 ok in 1340 ms; rtx+frtx=4 ab=1 txf=0 mrxd=5225 (loss-phase drops so far 793) blocks st=0 st=0
+21:15:07 cycle 89 ok in 1361 ms; rtx+frtx=4 ab=1 txf=0 mrxd=5234 (loss-phase drops so far 802) blocks st=0 st=0
+21:15:09 cycle 90 ok in 1335 ms; rtx+frtx=4 ab=1 txf=0 mrxd=5243 (loss-phase drops so far 811) blocks st=0 st=0
+21:15:10 cycle 91 ok in 1380 ms; rtx+frtx=4 ab=1 txf=0 mrxd=5252 (loss-phase drops so far 820) blocks st=0 st=0
+21:15:11 cycle 92 ok in 1340 ms; rtx+frtx=4 ab=1 txf=0 mrxd=5261 (loss-phase drops so far 829) blocks st=0 st=0
+21:15:13 cycle 93 ok in 1388 ms; rtx+frtx=4 ab=1 txf=0 mrxd=5270 (loss-phase drops so far 838) blocks st=0 st=0
+21:15:14 cycle 94 ok in 1324 ms; rtx+frtx=4 ab=1 txf=0 mrxd=5279 (loss-phase drops so far 847) blocks st=0 st=0
+21:15:15 cycle 95 ok in 1317 ms; rtx+frtx=4 ab=1 txf=0 mrxd=5288 (loss-phase drops so far 856) blocks st=0 st=0
+21:15:17 cycle 96 ok in 1309 ms; rtx+frtx=4 ab=1 txf=0 mrxd=5297 (loss-phase drops so far 865) blocks st=0 st=0
+21:15:18 cycle 97 ok in 1305 ms; rtx+frtx=4 ab=1 txf=0 mrxd=5306 (loss-phase drops so far 874) blocks st=0 st=0
+21:15:19 cycle 98 ok in 1308 ms; rtx+frtx=4 ab=1 txf=0 mrxd=5315 (loss-phase drops so far 883) blocks st=0 st=0
+21:15:21 cycle 99 ok in 1327 ms; rtx+frtx=4 ab=1 txf=0 mrxd=5325 (loss-phase drops so far 893) blocks st=0 st=0
+21:15:22 cycle 100 ok in 1318 ms; rtx+frtx=4 ab=1 txf=0 mrxd=5334 (loss-phase drops so far 902) blocks st=0 st=0
+21:15:23 cycle 101 ok in 1326 ms; rtx+frtx=4 ab=1 txf=0 mrxd=5343 (loss-phase drops so far 911) blocks st=0 st=0
+21:15:25 cycle 102 ok in 1319 ms; rtx+frtx=4 ab=1 txf=0 mrxd=5352 (loss-phase drops so far 920) blocks st=0 st=0
+21:15:26 cycle 103 ok in 1324 ms; rtx+frtx=4 ab=1 txf=0 mrxd=5361 (loss-phase drops so far 929) blocks st=0 st=0
+21:15:27 cycle 104 ok in 1321 ms; rtx+frtx=4 ab=1 txf=0 mrxd=5370 (loss-phase drops so far 938) blocks st=0 st=0
+21:15:29 cycle 105 ok in 1324 ms; rtx+frtx=4 ab=1 txf=0 mrxd=5379 (loss-phase drops so far 947) blocks st=0 st=0
+21:15:30 cycle 106 ok in 1329 ms; rtx+frtx=4 ab=1 txf=0 mrxd=5388 (loss-phase drops so far 956) blocks st=0 st=0
+21:15:31 cycle 107 ok in 1346 ms; rtx+frtx=4 ab=1 txf=0 mrxd=5397 (loss-phase drops so far 965) blocks st=0 st=0
+21:15:33 cycle 108 ok in 1327 ms; rtx+frtx=4 ab=1 txf=0 mrxd=5406 (loss-phase drops so far 974) blocks st=0 st=0
+21:15:34 cycle 109 ok in 1319 ms; rtx+frtx=4 ab=1 txf=0 mrxd=5415 (loss-phase drops so far 983) blocks st=0 st=0
+21:15:35 cycle 110 ok in 1316 ms; rtx+frtx=4 ab=1 txf=0 mrxd=5424 (loss-phase drops so far 992) blocks st=0 st=0
+21:15:37 cycle 111 ok in 1402 ms; rtx+frtx=4 ab=1 txf=0 mrxd=5433 (loss-phase drops so far 1001) blocks st=0 st=0
+21:15:38 cycle 112 ok in 1333 ms; rtx+frtx=4 ab=1 txf=0 mrxd=5442 (loss-phase drops so far 1010) blocks st=0 st=0
+21:15:40 cycle 113 ok in 1363 ms; rtx+frtx=4 ab=1 txf=0 mrxd=5451 (loss-phase drops so far 1019) blocks st=0 st=0
+21:15:41 cycle 114 ok in 1337 ms; rtx+frtx=4 ab=1 txf=0 mrxd=5460 (loss-phase drops so far 1028) blocks st=0 st=0
+21:15:42 cycle 115 ok in 1344 ms; rtx+frtx=4 ab=1 txf=0 mrxd=5469 (loss-phase drops so far 1037) blocks st=0 st=0
+21:15:44 cycle 116 ok in 1629 ms; rtx+frtx=4 ab=1 txf=0 mrxd=5478 (loss-phase drops so far 1046) blocks st=0 st=0
+21:15:45 cycle 117 ok in 1354 ms; rtx+frtx=4 ab=1 txf=0 mrxd=5487 (loss-phase drops so far 1055) blocks st=0 st=0
+21:15:47 cycle 118 ok in 1378 ms; rtx+frtx=4 ab=1 txf=0 mrxd=5496 (loss-phase drops so far 1064) blocks st=0 st=0
+21:15:48 cycle 119 ok in 1385 ms; rtx+frtx=4 ab=1 txf=0 mrxd=5505 (loss-phase drops so far 1073) blocks st=0 st=0
+21:15:49 cycle 120 ok in 1354 ms; rtx+frtx=4 ab=1 txf=0 mrxd=5514 (loss-phase drops so far 1082) blocks st=0 st=0
+21:15:51 cycle 121 ok in 1364 ms; rtx+frtx=4 ab=1 txf=0 mrxd=5523 (loss-phase drops so far 1091) blocks st=0 st=0
+21:15:52 cycle 122 ok in 1359 ms; rtx+frtx=4 ab=1 txf=0 mrxd=5532 (loss-phase drops so far 1100) blocks st=0 st=0
+21:15:54 cycle 123 ok in 1349 ms; rtx+frtx=4 ab=1 txf=0 mrxd=5541 (loss-phase drops so far 1109) blocks st=0 st=0
+21:15:55 cycle 124 ok in 1333 ms; rtx+frtx=4 ab=1 txf=0 mrxd=5550 (loss-phase drops so far 1118) blocks st=0 st=0
+21:15:56 cycle 125 ok in 1331 ms; rtx+frtx=4 ab=1 txf=0 mrxd=5559 (loss-phase drops so far 1127) blocks st=0 st=0
+21:15:58 cycle 126 ok in 1333 ms; rtx+frtx=4 ab=1 txf=0 mrxd=5568 (loss-phase drops so far 1136) blocks st=0 st=0
+21:15:59 cycle 127 ok in 1353 ms; rtx+frtx=4 ab=1 txf=0 mrxd=5577 (loss-phase drops so far 1145) blocks st=0 st=0
+21:16:00 cycle 128 ok in 1346 ms; rtx+frtx=4 ab=1 txf=0 mrxd=5586 (loss-phase drops so far 1154) blocks st=0 st=0
+21:16:03 cycle 129 ok in 2509 ms; rtx+frtx=5 ab=1 txf=0 mrxd=5595 (loss-phase drops so far 1163) blocks st=0 st=0
+21:16:04 cycle 130 ok in 1330 ms; rtx+frtx=4 ab=1 txf=0 mrxd=5604 (loss-phase drops so far 1172) blocks st=0 st=0
+21:16:05 cycle 131 ok in 1330 ms; rtx+frtx=4 ab=1 txf=0 mrxd=5613 (loss-phase drops so far 1181) blocks st=0 st=0
+21:16:07 cycle 132 ok in 1347 ms; rtx+frtx=4 ab=1 txf=0 mrxd=5622 (loss-phase drops so far 1190) blocks st=0 st=0
+21:16:08 cycle 133 ok in 1309 ms; rtx+frtx=4 ab=1 txf=0 mrxd=5631 (loss-phase drops so far 1199) blocks st=0 st=0
+21:16:09 cycle 134 ok in 1338 ms; rtx+frtx=4 ab=1 txf=0 mrxd=5640 (loss-phase drops so far 1208) blocks st=0 st=0
+21:16:11 cycle 135 ok in 1318 ms; rtx+frtx=4 ab=1 txf=0 mrxd=5649 (loss-phase drops so far 1217) blocks st=0 st=0
+21:16:12 cycle 136 ok in 1308 ms; rtx+frtx=4 ab=1 txf=0 mrxd=5658 (loss-phase drops so far 1226) blocks st=0 st=0
+21:16:13 cycle 137 ok in 1320 ms; rtx+frtx=4 ab=1 txf=0 mrxd=5667 (loss-phase drops so far 1235) blocks st=0 st=0
+21:16:15 cycle 138 ok in 1307 ms; rtx+frtx=4 ab=1 txf=0 mrxd=5676 (loss-phase drops so far 1244) blocks st=0 st=0
+21:16:16 cycle 139 ok in 1308 ms; rtx+frtx=4 ab=1 txf=0 mrxd=5685 (loss-phase drops so far 1253) blocks st=0 st=0
+21:16:17 cycle 140 ok in 1321 ms; rtx+frtx=4 ab=1 txf=0 mrxd=5694 (loss-phase drops so far 1262) blocks st=0 st=0
+21:16:19 cycle 141 ok in 1338 ms; rtx+frtx=4 ab=1 txf=0 mrxd=5703 (loss-phase drops so far 1271) blocks st=0 st=0
+21:16:20 cycle 142 ok in 1318 ms; rtx+frtx=4 ab=1 txf=0 mrxd=5712 (loss-phase drops so far 1280) blocks st=0 st=0
+21:16:21 cycle 143 ok in 1325 ms; rtx+frtx=4 ab=1 txf=0 mrxd=5721 (loss-phase drops so far 1289) blocks st=0 st=0
+21:16:23 cycle 144 ok in 1334 ms; rtx+frtx=4 ab=1 txf=0 mrxd=5730 (loss-phase drops so far 1298) blocks st=0 st=0
+21:16:24 cycle 145 ok in 1325 ms; rtx+frtx=4 ab=1 txf=0 mrxd=5739 (loss-phase drops so far 1307) blocks st=0 st=0
+21:16:25 cycle 146 ok in 1317 ms; rtx+frtx=4 ab=1 txf=0 mrxd=5748 (loss-phase drops so far 1316) blocks st=0 st=0
+21:16:27 cycle 147 ok in 1335 ms; rtx+frtx=4 ab=1 txf=0 mrxd=5757 (loss-phase drops so far 1325) blocks st=0 st=0
+21:16:28 cycle 148 ok in 1323 ms; rtx+frtx=4 ab=1 txf=0 mrxd=5766 (loss-phase drops so far 1334) blocks st=0 st=0
+21:16:29 cycle 149 ok in 1318 ms; rtx+frtx=4 ab=1 txf=0 mrxd=5775 (loss-phase drops so far 1343) blocks st=0 st=0
+21:16:31 cycle 150 ok in 1321 ms; rtx+frtx=4 ab=1 txf=0 mrxd=5784 (loss-phase drops so far 1352) blocks st=0 st=0
+21:16:32 cycle 151 ok in 1320 ms; rtx+frtx=4 ab=1 txf=0 mrxd=5793 (loss-phase drops so far 1361) blocks st=0 st=0
+21:16:33 cycle 152 ok in 1306 ms; rtx+frtx=4 ab=1 txf=0 mrxd=5802 (loss-phase drops so far 1370) blocks st=0 st=0
+21:16:35 cycle 153 ok in 1324 ms; rtx+frtx=4 ab=1 txf=0 mrxd=5811 (loss-phase drops so far 1379) blocks st=0 st=0
+21:16:36 cycle 154 ok in 1339 ms; rtx+frtx=4 ab=1 txf=0 mrxd=5820 (loss-phase drops so far 1388) blocks st=0 st=0
+21:16:37 cycle 155 ok in 1336 ms; rtx+frtx=4 ab=1 txf=0 mrxd=5829 (loss-phase drops so far 1397) blocks st=0 st=0
+21:16:39 cycle 156 ok in 1319 ms; rtx+frtx=4 ab=1 txf=0 mrxd=5838 (loss-phase drops so far 1406) blocks st=0 st=0
+21:16:40 cycle 157 ok in 1323 ms; rtx+frtx=4 ab=1 txf=0 mrxd=5847 (loss-phase drops so far 1415) blocks st=0 st=0
+21:16:41 cycle 158 ok in 1320 ms; rtx+frtx=4 ab=1 txf=0 mrxd=5856 (loss-phase drops so far 1424) blocks st=0 st=0
+21:16:43 cycle 159 ok in 1347 ms; rtx+frtx=4 ab=1 txf=0 mrxd=5865 (loss-phase drops so far 1433) blocks st=0 st=0
+21:16:44 cycle 160 ok in 1324 ms; rtx+frtx=4 ab=1 txf=0 mrxd=5874 (loss-phase drops so far 1442) blocks st=0 st=0
+21:16:45 cycle 161 ok in 1318 ms; rtx+frtx=4 ab=1 txf=0 mrxd=5883 (loss-phase drops so far 1451) blocks st=0 st=0
+21:16:47 cycle 162 ok in 1338 ms; rtx+frtx=4 ab=1 txf=0 mrxd=5892 (loss-phase drops so far 1460) blocks st=0 st=0
+21:16:48 cycle 163 ok in 1307 ms; rtx+frtx=4 ab=1 txf=0 mrxd=5901 (loss-phase drops so far 1469) blocks st=0 st=0
+21:16:49 cycle 164 ok in 1307 ms; rtx+frtx=4 ab=1 txf=0 mrxd=5910 (loss-phase drops so far 1478) blocks st=0 st=0
+21:16:51 cycle 165 ok in 1307 ms; rtx+frtx=4 ab=1 txf=0 mrxd=5919 (loss-phase drops so far 1487) blocks st=0 st=0
+21:16:52 cycle 166 ok in 1319 ms; rtx+frtx=4 ab=1 txf=0 mrxd=5928 (loss-phase drops so far 1496) blocks st=0 st=0
+21:16:53 cycle 167 ok in 1324 ms; rtx+frtx=4 ab=1 txf=0 mrxd=5937 (loss-phase drops so far 1505) blocks st=0 st=0
+21:16:55 cycle 168 ok in 1332 ms; rtx+frtx=4 ab=1 txf=0 mrxd=5946 (loss-phase drops so far 1514) blocks st=0 st=0
+21:16:56 cycle 169 ok in 1336 ms; rtx+frtx=4 ab=1 txf=0 mrxd=5955 (loss-phase drops so far 1523) blocks st=0 st=0
+21:16:57 cycle 170 ok in 1319 ms; rtx+frtx=4 ab=1 txf=0 mrxd=5964 (loss-phase drops so far 1532) blocks st=0 st=0
+21:16:59 cycle 171 ok in 1337 ms; rtx+frtx=4 ab=1 txf=0 mrxd=5973 (loss-phase drops so far 1541) blocks st=0 st=0
+21:17:00 cycle 172 ok in 1333 ms; rtx+frtx=4 ab=1 txf=0 mrxd=5982 (loss-phase drops so far 1550) blocks st=0 st=0
+21:17:01 cycle 173 ok in 1312 ms; rtx+frtx=4 ab=1 txf=0 mrxd=5991 (loss-phase drops so far 1559) blocks st=0 st=0
+21:17:03 cycle 174 ok in 1330 ms; rtx+frtx=4 ab=1 txf=0 mrxd=6000 (loss-phase drops so far 1568) blocks st=0 st=0
+21:17:04 cycle 175 ok in 1327 ms; rtx+frtx=4 ab=1 txf=0 mrxd=6009 (loss-phase drops so far 1577) blocks st=0 st=0
+21:17:05 cycle 176 ok in 1311 ms; rtx+frtx=4 ab=1 txf=0 mrxd=6018 (loss-phase drops so far 1586) blocks st=0 st=0
+21:17:07 cycle 177 ok in 1319 ms; rtx+frtx=4 ab=1 txf=0 mrxd=6028 (loss-phase drops so far 1596) blocks st=0 st=0
+21:17:08 cycle 178 ok in 1314 ms; rtx+frtx=4 ab=1 txf=0 mrxd=6037 (loss-phase drops so far 1605) blocks st=0 st=0
+21:17:09 cycle 179 ok in 1322 ms; rtx+frtx=4 ab=1 txf=0 mrxd=6046 (loss-phase drops so far 1614) blocks st=0 st=0
+21:17:11 cycle 180 ok in 1307 ms; rtx+frtx=4 ab=1 txf=0 mrxd=6055 (loss-phase drops so far 1623) blocks st=0 st=0
+21:17:12 cycle 181 ok in 1350 ms; rtx+frtx=4 ab=1 txf=0 mrxd=6064 (loss-phase drops so far 1632) blocks st=0 st=0
+21:17:13 cycle 182 ok in 1350 ms; rtx+frtx=4 ab=1 txf=0 mrxd=6073 (loss-phase drops so far 1641) blocks st=0 st=0
+21:17:15 cycle 183 ok in 1330 ms; rtx+frtx=4 ab=1 txf=0 mrxd=6082 (loss-phase drops so far 1650) blocks st=0 st=0
+21:17:16 cycle 184 ok in 1322 ms; rtx+frtx=4 ab=1 txf=0 mrxd=6091 (loss-phase drops so far 1659) blocks st=0 st=0
+21:17:17 cycle 185 ok in 1343 ms; rtx+frtx=4 ab=1 txf=0 mrxd=6100 (loss-phase drops so far 1668) blocks st=0 st=0
+21:17:19 cycle 186 ok in 1323 ms; rtx+frtx=4 ab=1 txf=0 mrxd=6109 (loss-phase drops so far 1677) blocks st=0 st=0
+21:17:20 cycle 187 ok in 1335 ms; rtx+frtx=4 ab=1 txf=0 mrxd=6118 (loss-phase drops so far 1686) blocks st=0 st=0
+21:17:21 cycle 188 ok in 1329 ms; rtx+frtx=4 ab=1 txf=0 mrxd=6127 (loss-phase drops so far 1695) blocks st=0 st=0
+21:17:23 cycle 189 ok in 1315 ms; rtx+frtx=4 ab=1 txf=0 mrxd=6136 (loss-phase drops so far 1704) blocks st=0 st=0
+21:17:24 cycle 190 ok in 1351 ms; rtx+frtx=4 ab=1 txf=0 mrxd=6145 (loss-phase drops so far 1713) blocks st=0 st=0
+21:17:25 cycle 191 ok in 1311 ms; rtx+frtx=4 ab=1 txf=0 mrxd=6154 (loss-phase drops so far 1722) blocks st=0 st=0
+21:17:27 cycle 192 ok in 1335 ms; rtx+frtx=4 ab=1 txf=0 mrxd=6163 (loss-phase drops so far 1731) blocks st=0 st=0
+21:17:28 cycle 193 ok in 1311 ms; rtx+frtx=4 ab=1 txf=0 mrxd=6172 (loss-phase drops so far 1740) blocks st=0 st=0
+21:17:29 cycle 194 ok in 1330 ms; rtx+frtx=4 ab=1 txf=0 mrxd=6181 (loss-phase drops so far 1749) blocks st=0 st=0
+21:17:31 cycle 195 ok in 1331 ms; rtx+frtx=4 ab=1 txf=0 mrxd=6190 (loss-phase drops so far 1758) blocks st=0 st=0
+21:17:32 cycle 196 ok in 1328 ms; rtx+frtx=4 ab=1 txf=0 mrxd=6199 (loss-phase drops so far 1767) blocks st=0 st=0
+21:17:34 cycle 197 ok in 1341 ms; rtx+frtx=4 ab=1 txf=0 mrxd=6208 (loss-phase drops so far 1776) blocks st=0 st=0
+21:17:35 cycle 198 ok in 1319 ms; rtx+frtx=4 ab=1 txf=0 mrxd=6217 (loss-phase drops so far 1785) blocks st=0 st=0
+21:17:36 cycle 199 ok in 1339 ms; rtx+frtx=4 ab=1 txf=0 mrxd=6226 (loss-phase drops so far 1794) blocks st=0 st=0
+21:17:38 cycle 200 ok in 1351 ms; rtx+frtx=4 ab=1 txf=0 mrxd=6235 (loss-phase drops so far 1803) blocks st=0 st=0
+21:17:39 cycle 201 ok in 1329 ms; rtx+frtx=4 ab=1 txf=0 mrxd=6244 (loss-phase drops so far 1812) blocks st=0 st=0
+21:17:40 cycle 202 ok in 1339 ms; rtx+frtx=4 ab=1 txf=0 mrxd=6253 (loss-phase drops so far 1821) blocks st=0 st=0
+21:17:42 cycle 203 ok in 1322 ms; rtx+frtx=4 ab=1 txf=0 mrxd=6262 (loss-phase drops so far 1830) blocks st=0 st=0
+21:17:43 cycle 204 ok in 1307 ms; rtx+frtx=4 ab=1 txf=0 mrxd=6271 (loss-phase drops so far 1839) blocks st=0 st=0
+21:17:44 cycle 205 ok in 1309 ms; rtx+frtx=4 ab=1 txf=0 mrxd=6280 (loss-phase drops so far 1848) blocks st=0 st=0
+21:17:46 cycle 206 ok in 1322 ms; rtx+frtx=4 ab=1 txf=0 mrxd=6289 (loss-phase drops so far 1857) blocks st=0 st=0
+21:17:47 cycle 207 ok in 1352 ms; rtx+frtx=4 ab=1 txf=0 mrxd=6298 (loss-phase drops so far 1866) blocks st=0 st=0
+21:17:48 cycle 208 ok in 1314 ms; rtx+frtx=4 ab=1 txf=0 mrxd=6307 (loss-phase drops so far 1875) blocks st=0 st=0
+21:17:50 cycle 209 ok in 1329 ms; rtx+frtx=4 ab=1 txf=0 mrxd=6316 (loss-phase drops so far 1884) blocks st=0 st=0
+21:17:51 cycle 210 ok in 1314 ms; rtx+frtx=4 ab=1 txf=0 mrxd=6325 (loss-phase drops so far 1893) blocks st=0 st=0
+21:17:52 cycle 211 ok in 1338 ms; rtx+frtx=4 ab=1 txf=0 mrxd=6334 (loss-phase drops so far 1902) blocks st=0 st=0
+21:17:54 cycle 212 ok in 1331 ms; rtx+frtx=4 ab=1 txf=0 mrxd=6343 (loss-phase drops so far 1911) blocks st=0 st=0
+21:17:55 cycle 213 ok in 1334 ms; rtx+frtx=4 ab=1 txf=0 mrxd=6352 (loss-phase drops so far 1920) blocks st=0 st=0
+21:17:56 cycle 214 ok in 1349 ms; rtx+frtx=4 ab=1 txf=0 mrxd=6361 (loss-phase drops so far 1929) blocks st=0 st=0
+21:17:58 cycle 215 ok in 1317 ms; rtx+frtx=4 ab=1 txf=0 mrxd=6370 (loss-phase drops so far 1938) blocks st=0 st=0
+21:17:59 cycle 216 ok in 1320 ms; rtx+frtx=4 ab=1 txf=0 mrxd=6379 (loss-phase drops so far 1947) blocks st=0 st=0
+21:18:00 cycle 217 ok in 1323 ms; rtx+frtx=4 ab=1 txf=0 mrxd=6388 (loss-phase drops so far 1956) blocks st=0 st=0
+21:18:02 cycle 218 ok in 1316 ms; rtx+frtx=4 ab=1 txf=0 mrxd=6397 (loss-phase drops so far 1965) blocks st=0 st=0
+21:18:03 cycle 219 ok in 1344 ms; rtx+frtx=4 ab=1 txf=0 mrxd=6406 (loss-phase drops so far 1974) blocks st=0 st=0
+21:18:04 cycle 220 ok in 1319 ms; rtx+frtx=4 ab=1 txf=0 mrxd=6415 (loss-phase drops so far 1983) blocks st=0 st=0
+21:18:06 cycle 221 ok in 1334 ms; rtx+frtx=4 ab=1 txf=0 mrxd=6424 (loss-phase drops so far 1992) blocks st=0 st=0
+21:18:07 cycle 222 ok in 1322 ms; rtx+frtx=4 ab=1 txf=0 mrxd=6433 (loss-phase drops so far 2001) blocks st=0 st=0
+21:18:08 cycle 223 ok in 1321 ms; rtx+frtx=4 ab=1 txf=0 mrxd=6442 (loss-phase drops so far 2010) blocks st=0 st=0
+21:18:10 cycle 224 ok in 1316 ms; rtx+frtx=4 ab=1 txf=0 mrxd=6451 (loss-phase drops so far 2019) blocks st=0 st=0
+21:18:11 cycle 225 ok in 1331 ms; rtx+frtx=4 ab=1 txf=0 mrxd=6460 (loss-phase drops so far 2028) blocks st=0 st=0
+21:18:12 cycle 226 ok in 1348 ms; rtx+frtx=4 ab=1 txf=0 mrxd=6469 (loss-phase drops so far 2037) blocks st=0 st=0
+21:18:14 cycle 227 ok in 1329 ms; rtx+frtx=4 ab=1 txf=0 mrxd=6478 (loss-phase drops so far 2046) blocks st=0 st=0
+21:18:15 cycle 228 ok in 1329 ms; rtx+frtx=4 ab=1 txf=0 mrxd=6487 (loss-phase drops so far 2055) blocks st=0 st=0
+21:18:16 cycle 229 ok in 1317 ms; rtx+frtx=4 ab=1 txf=0 mrxd=6496 (loss-phase drops so far 2064) blocks st=0 st=0
+21:18:18 cycle 230 ok in 1359 ms; rtx+frtx=4 ab=1 txf=0 mrxd=6504 (loss-phase drops so far 2072) blocks st=0 st=0
+21:18:19 cycle 231 ok in 1320 ms; rtx+frtx=4 ab=1 txf=0 mrxd=6513 (loss-phase drops so far 2081) blocks st=0 st=0
+21:18:20 cycle 232 ok in 1301 ms; rtx+frtx=4 ab=1 txf=0 mrxd=6522 (loss-phase drops so far 2090) blocks st=0 st=0
+21:18:22 cycle 233 ok in 1307 ms; rtx+frtx=4 ab=1 txf=0 mrxd=6531 (loss-phase drops so far 2099) blocks st=0 st=0
+21:18:23 cycle 234 ok in 1336 ms; rtx+frtx=4 ab=1 txf=0 mrxd=6540 (loss-phase drops so far 2108) blocks st=0 st=0
+21:18:24 cycle 235 ok in 1355 ms; rtx+frtx=4 ab=1 txf=0 mrxd=6549 (loss-phase drops so far 2117) blocks st=0 st=0
+21:18:26 cycle 236 ok in 1335 ms; rtx+frtx=4 ab=1 txf=0 mrxd=6558 (loss-phase drops so far 2126) blocks st=0 st=0
+21:18:27 cycle 237 ok in 1327 ms; rtx+frtx=4 ab=1 txf=0 mrxd=6567 (loss-phase drops so far 2135) blocks st=0 st=0
+21:18:28 cycle 238 ok in 1350 ms; rtx+frtx=4 ab=1 txf=0 mrxd=6576 (loss-phase drops so far 2144) blocks st=0 st=0
+21:18:30 cycle 239 ok in 1337 ms; rtx+frtx=4 ab=1 txf=0 mrxd=6585 (loss-phase drops so far 2153) blocks st=0 st=0
+21:18:31 cycle 240 ok in 1367 ms; rtx+frtx=4 ab=1 txf=0 mrxd=6594 (loss-phase drops so far 2162) blocks st=0 st=0
+21:18:32 cycle 241 ok in 1363 ms; rtx+frtx=4 ab=1 txf=0 mrxd=6603 (loss-phase drops so far 2171) blocks st=0 st=0
+21:18:34 cycle 242 ok in 1346 ms; rtx+frtx=4 ab=1 txf=0 mrxd=6612 (loss-phase drops so far 2180) blocks st=0 st=0
+21:18:35 cycle 243 ok in 1317 ms; rtx+frtx=4 ab=1 txf=0 mrxd=6621 (loss-phase drops so far 2189) blocks st=0 st=0
+21:18:36 cycle 244 ok in 1306 ms; rtx+frtx=4 ab=1 txf=0 mrxd=6630 (loss-phase drops so far 2198) blocks st=0 st=0
+21:18:38 cycle 245 ok in 1336 ms; rtx+frtx=4 ab=1 txf=0 mrxd=6639 (loss-phase drops so far 2207) blocks st=0 st=0
+21:18:39 cycle 246 ok in 1306 ms; rtx+frtx=4 ab=1 txf=0 mrxd=6648 (loss-phase drops so far 2216) blocks st=0 st=0
+21:18:40 cycle 247 ok in 1364 ms; rtx+frtx=4 ab=1 txf=0 mrxd=6657 (loss-phase drops so far 2225) blocks st=0 st=0
+21:18:42 cycle 248 ok in 1340 ms; rtx+frtx=4 ab=1 txf=0 mrxd=6666 (loss-phase drops so far 2234) blocks st=0 st=0
+21:18:43 cycle 249 ok in 1359 ms; rtx+frtx=4 ab=1 txf=0 mrxd=6675 (loss-phase drops so far 2243) blocks st=0 st=0
+21:18:45 cycle 250 ok in 1333 ms; rtx+frtx=4 ab=1 txf=0 mrxd=6684 (loss-phase drops so far 2252) blocks st=0 st=0
+21:18:46 cycle 251 ok in 1355 ms; rtx+frtx=4 ab=1 txf=0 mrxd=6693 (loss-phase drops so far 2261) blocks st=0 st=0
+21:18:47 cycle 252 ok in 1336 ms; rtx+frtx=4 ab=1 txf=0 mrxd=6702 (loss-phase drops so far 2270) blocks st=0 st=0
+21:18:49 cycle 253 ok in 1347 ms; rtx+frtx=4 ab=1 txf=0 mrxd=6711 (loss-phase drops so far 2279) blocks st=0 st=0
+21:18:50 cycle 254 ok in 1338 ms; rtx+frtx=4 ab=1 txf=0 mrxd=6720 (loss-phase drops so far 2288) blocks st=0 st=0
+21:18:51 cycle 255 ok in 1325 ms; rtx+frtx=4 ab=1 txf=0 mrxd=6729 (loss-phase drops so far 2297) blocks st=0 st=0
+21:18:53 cycle 256 ok in 1353 ms; rtx+frtx=4 ab=1 txf=0 mrxd=6738 (loss-phase drops so far 2306) blocks st=0 st=0
+21:18:54 cycle 257 ok in 1330 ms; rtx+frtx=4 ab=1 txf=0 mrxd=6747 (loss-phase drops so far 2315) blocks st=0 st=0
+21:18:55 cycle 258 ok in 1328 ms; rtx+frtx=4 ab=1 txf=0 mrxd=6756 (loss-phase drops so far 2324) blocks st=0 st=0
+21:18:57 cycle 259 ok in 1309 ms; rtx+frtx=4 ab=1 txf=0 mrxd=6765 (loss-phase drops so far 2333) blocks st=0 st=0
+21:18:58 cycle 260 ok in 1376 ms; rtx+frtx=4 ab=1 txf=0 mrxd=6774 (loss-phase drops so far 2342) blocks st=0 st=0
+21:18:59 cycle 261 ok in 1365 ms; rtx+frtx=4 ab=1 txf=0 mrxd=6783 (loss-phase drops so far 2351) blocks st=0 st=0
+21:19:01 cycle 262 ok in 1340 ms; rtx+frtx=4 ab=1 txf=0 mrxd=6792 (loss-phase drops so far 2360) blocks st=0 st=0
+21:19:02 cycle 263 ok in 1326 ms; rtx+frtx=4 ab=1 txf=0 mrxd=6801 (loss-phase drops so far 2369) blocks st=0 st=0
+21:19:03 cycle 264 ok in 1320 ms; rtx+frtx=4 ab=1 txf=0 mrxd=6810 (loss-phase drops so far 2378) blocks st=0 st=0
+21:19:05 cycle 265 ok in 1329 ms; rtx+frtx=4 ab=1 txf=0 mrxd=6819 (loss-phase drops so far 2387) blocks st=0 st=0
+21:19:06 cycle 266 ok in 1343 ms; rtx+frtx=4 ab=1 txf=0 mrxd=6828 (loss-phase drops so far 2396) blocks st=0 st=0
+21:19:07 cycle 267 ok in 1340 ms; rtx+frtx=4 ab=1 txf=0 mrxd=6837 (loss-phase drops so far 2405) blocks st=0 st=0
+21:19:09 cycle 268 ok in 1340 ms; rtx+frtx=4 ab=1 txf=0 mrxd=6846 (loss-phase drops so far 2414) blocks st=0 st=0
+21:19:10 cycle 269 ok in 1333 ms; rtx+frtx=4 ab=1 txf=0 mrxd=6855 (loss-phase drops so far 2423) blocks st=0 st=0
+21:19:11 cycle 270 ok in 1312 ms; rtx+frtx=4 ab=1 txf=0 mrxd=6864 (loss-phase drops so far 2432) blocks st=0 st=0
+21:19:13 cycle 271 ok in 1319 ms; rtx+frtx=4 ab=1 txf=0 mrxd=6873 (loss-phase drops so far 2441) blocks st=0 st=0
+21:19:14 cycle 272 ok in 1358 ms; rtx+frtx=4 ab=1 txf=0 mrxd=6882 (loss-phase drops so far 2450) blocks st=0 st=0
+21:19:16 cycle 273 ok in 1356 ms; rtx+frtx=4 ab=1 txf=0 mrxd=6891 (loss-phase drops so far 2459) blocks st=0 st=0
+21:19:17 cycle 274 ok in 1333 ms; rtx+frtx=4 ab=1 txf=0 mrxd=6900 (loss-phase drops so far 2468) blocks st=0 st=0
+21:19:18 cycle 275 ok in 1358 ms; rtx+frtx=4 ab=1 txf=0 mrxd=6909 (loss-phase drops so far 2477) blocks st=0 st=0
+21:19:20 cycle 276 ok in 1348 ms; rtx+frtx=4 ab=1 txf=0 mrxd=6918 (loss-phase drops so far 2486) blocks st=0 st=0
+21:19:21 cycle 277 ok in 1339 ms; rtx+frtx=4 ab=1 txf=0 mrxd=6927 (loss-phase drops so far 2495) blocks st=0 st=0
+21:19:22 cycle 278 ok in 1356 ms; rtx+frtx=4 ab=1 txf=0 mrxd=6936 (loss-phase drops so far 2504) blocks st=0 st=0
+21:19:24 cycle 279 ok in 1344 ms; rtx+frtx=4 ab=1 txf=0 mrxd=6945 (loss-phase drops so far 2513) blocks st=0 st=0
+21:19:25 cycle 280 ok in 1330 ms; rtx+frtx=4 ab=1 txf=0 mrxd=6954 (loss-phase drops so far 2522) blocks st=0 st=0
+21:19:26 cycle 281 ok in 1308 ms; rtx+frtx=4 ab=1 txf=0 mrxd=6963 (loss-phase drops so far 2531) blocks st=0 st=0
+21:19:28 cycle 282 ok in 1326 ms; rtx+frtx=4 ab=1 txf=0 mrxd=6972 (loss-phase drops so far 2540) blocks st=0 st=0
+21:19:29 cycle 283 ok in 1333 ms; rtx+frtx=4 ab=1 txf=0 mrxd=6981 (loss-phase drops so far 2549) blocks st=0 st=0
+21:19:30 cycle 284 ok in 1325 ms; rtx+frtx=4 ab=1 txf=0 mrxd=6990 (loss-phase drops so far 2558) blocks st=0 st=0
+21:19:32 cycle 285 ok in 1343 ms; rtx+frtx=4 ab=1 txf=0 mrxd=6999 (loss-phase drops so far 2567) blocks st=0 st=0
+21:19:33 cycle 286 ok in 1323 ms; rtx+frtx=4 ab=1 txf=0 mrxd=7008 (loss-phase drops so far 2576) blocks st=0 st=0
+21:19:34 cycle 287 ok in 1338 ms; rtx+frtx=4 ab=1 txf=0 mrxd=7017 (loss-phase drops so far 2585) blocks st=0 st=0
+21:19:36 cycle 288 ok in 1329 ms; rtx+frtx=4 ab=1 txf=0 mrxd=7026 (loss-phase drops so far 2594) blocks st=0 st=0
+21:19:37 cycle 289 ok in 1347 ms; rtx+frtx=4 ab=1 txf=0 mrxd=7035 (loss-phase drops so far 2603) blocks st=0 st=0
+21:19:38 cycle 290 ok in 1350 ms; rtx+frtx=4 ab=1 txf=0 mrxd=7044 (loss-phase drops so far 2612) blocks st=0 st=0
+21:19:40 cycle 291 ok in 1331 ms; rtx+frtx=4 ab=1 txf=0 mrxd=7053 (loss-phase drops so far 2621) blocks st=0 st=0
+21:19:41 cycle 292 ok in 1347 ms; rtx+frtx=4 ab=1 txf=0 mrxd=7062 (loss-phase drops so far 2630) blocks st=0 st=0
+21:19:42 cycle 293 ok in 1328 ms; rtx+frtx=4 ab=1 txf=0 mrxd=7071 (loss-phase drops so far 2639) blocks st=0 st=0
+21:19:44 cycle 294 ok in 1321 ms; rtx+frtx=4 ab=1 txf=0 mrxd=7080 (loss-phase drops so far 2648) blocks st=0 st=0
+21:19:45 cycle 295 ok in 1342 ms; rtx+frtx=4 ab=1 txf=0 mrxd=7089 (loss-phase drops so far 2657) blocks st=0 st=0
+21:19:46 cycle 296 ok in 1347 ms; rtx+frtx=4 ab=1 txf=0 mrxd=7098 (loss-phase drops so far 2666) blocks st=0 st=0
+21:19:48 cycle 297 ok in 1325 ms; rtx+frtx=4 ab=1 txf=0 mrxd=7107 (loss-phase drops so far 2675) blocks st=0 st=0
+21:19:49 cycle 298 ok in 1328 ms; rtx+frtx=4 ab=1 txf=0 mrxd=7116 (loss-phase drops so far 2684) blocks st=0 st=0
+21:19:50 cycle 299 ok in 1310 ms; rtx+frtx=4 ab=1 txf=0 mrxd=7125 (loss-phase drops so far 2693) blocks st=0 st=0
+21:19:52 cycle 300 ok in 1335 ms; rtx+frtx=4 ab=1 txf=0 mrxd=7134 (loss-phase drops so far 2702) blocks st=0 st=0
+21:19:53 cycle 301 ok in 1321 ms; rtx+frtx=4 ab=1 txf=0 mrxd=7143 (loss-phase drops so far 2711) blocks st=0 st=0
+21:19:54 cycle 302 ok in 1319 ms; rtx+frtx=4 ab=1 txf=0 mrxd=7152 (loss-phase drops so far 2720) blocks st=0 st=0
+21:19:56 cycle 303 ok in 1332 ms; rtx+frtx=4 ab=1 txf=0 mrxd=7161 (loss-phase drops so far 2729) blocks st=0 st=0
+21:19:57 cycle 304 ok in 1318 ms; rtx+frtx=4 ab=1 txf=0 mrxd=7170 (loss-phase drops so far 2738) blocks st=0 st=0
+21:19:59 cycle 305 ok in 1365 ms; rtx+frtx=4 ab=1 txf=0 mrxd=7179 (loss-phase drops so far 2747) blocks st=0 st=0
+21:20:00 cycle 306 ok in 1362 ms; rtx+frtx=4 ab=1 txf=0 mrxd=7188 (loss-phase drops so far 2756) blocks st=0 st=0
+21:20:01 cycle 307 ok in 1354 ms; rtx+frtx=4 ab=1 txf=0 mrxd=7197 (loss-phase drops so far 2765) blocks st=0 st=0
+21:20:03 cycle 308 ok in 1361 ms; rtx+frtx=4 ab=1 txf=0 mrxd=7206 (loss-phase drops so far 2774) blocks st=0 st=0
+21:20:04 cycle 309 ok in 1363 ms; rtx+frtx=4 ab=1 txf=0 mrxd=7215 (loss-phase drops so far 2783) blocks st=0 st=0
+21:20:05 cycle 310 ok in 1338 ms; rtx+frtx=4 ab=1 txf=0 mrxd=7224 (loss-phase drops so far 2792) blocks st=0 st=0
+21:20:07 cycle 311 ok in 1325 ms; rtx+frtx=4 ab=1 txf=0 mrxd=7233 (loss-phase drops so far 2801) blocks st=0 st=0
+21:20:08 cycle 312 ok in 1353 ms; rtx+frtx=4 ab=1 txf=0 mrxd=7242 (loss-phase drops so far 2810) blocks st=0 st=0
+21:20:09 cycle 313 ok in 1330 ms; rtx+frtx=4 ab=1 txf=0 mrxd=7251 (loss-phase drops so far 2819) blocks st=0 st=0
+21:20:11 cycle 314 ok in 1310 ms; rtx+frtx=4 ab=1 txf=0 mrxd=7260 (loss-phase drops so far 2828) blocks st=0 st=0
+21:20:12 cycle 315 ok in 1349 ms; rtx+frtx=4 ab=1 txf=0 mrxd=7269 (loss-phase drops so far 2837) blocks st=0 st=0
+21:20:13 cycle 316 ok in 1339 ms; rtx+frtx=4 ab=1 txf=0 mrxd=7278 (loss-phase drops so far 2846) blocks st=0 st=0
+21:20:15 cycle 317 ok in 1348 ms; rtx+frtx=4 ab=1 txf=0 mrxd=7287 (loss-phase drops so far 2855) blocks st=0 st=0
+21:20:16 cycle 318 ok in 1379 ms; rtx+frtx=4 ab=1 txf=0 mrxd=7296 (loss-phase drops so far 2864) blocks st=0 st=0
+21:20:17 cycle 319 ok in 1329 ms; rtx+frtx=4 ab=1 txf=0 mrxd=7305 (loss-phase drops so far 2873) blocks st=0 st=0
+21:20:19 cycle 320 ok in 1324 ms; rtx+frtx=4 ab=1 txf=0 mrxd=7314 (loss-phase drops so far 2882) blocks st=0 st=0
+21:20:20 cycle 321 ok in 1370 ms; rtx+frtx=4 ab=1 txf=0 mrxd=7323 (loss-phase drops so far 2891) blocks st=0 st=0
+21:20:22 cycle 322 ok in 1333 ms; rtx+frtx=4 ab=1 txf=0 mrxd=7332 (loss-phase drops so far 2900) blocks st=0 st=0
+21:20:23 cycle 323 ok in 1334 ms; rtx+frtx=4 ab=1 txf=0 mrxd=7341 (loss-phase drops so far 2909) blocks st=0 st=0
+21:20:24 cycle 324 ok in 1320 ms; rtx+frtx=4 ab=1 txf=0 mrxd=7351 (loss-phase drops so far 2919) blocks st=0 st=0
+21:20:26 cycle 325 ok in 1317 ms; rtx+frtx=4 ab=1 txf=0 mrxd=7360 (loss-phase drops so far 2928) blocks st=0 st=0
+21:20:27 cycle 326 ok in 1310 ms; rtx+frtx=4 ab=1 txf=0 mrxd=7369 (loss-phase drops so far 2937) blocks st=0 st=0
+21:20:28 cycle 327 ok in 1354 ms; rtx+frtx=4 ab=1 txf=0 mrxd=7378 (loss-phase drops so far 2946) blocks st=0 st=0
+21:20:30 cycle 328 ok in 1369 ms; rtx+frtx=4 ab=1 txf=0 mrxd=7387 (loss-phase drops so far 2955) blocks st=0 st=0
+21:20:31 cycle 329 ok in 1338 ms; rtx+frtx=4 ab=1 txf=0 mrxd=7396 (loss-phase drops so far 2964) blocks st=0 st=0
+21:20:32 cycle 330 ok in 1352 ms; rtx+frtx=4 ab=1 txf=0 mrxd=7405 (loss-phase drops so far 2973) blocks st=0 st=0
+21:20:34 cycle 331 ok in 1352 ms; rtx+frtx=4 ab=1 txf=0 mrxd=7414 (loss-phase drops so far 2982) blocks st=0 st=0
+21:20:35 cycle 332 ok in 1350 ms; rtx+frtx=4 ab=1 txf=0 mrxd=7423 (loss-phase drops so far 2991) blocks st=0 st=0
+21:20:36 cycle 333 ok in 1361 ms; rtx+frtx=4 ab=1 txf=0 mrxd=7432 (loss-phase drops so far 3000) blocks st=0 st=0
+21:20:38 cycle 334 ok in 1350 ms; rtx+frtx=4 ab=1 txf=0 mrxd=7441 (loss-phase drops so far 3009) blocks st=0 st=0
+21:20:39 cycle 335 ok in 1379 ms; rtx+frtx=4 ab=1 txf=0 mrxd=7450 (loss-phase drops so far 3018) blocks st=0 st=0
+21:20:40 cycle 336 ok in 1335 ms; rtx+frtx=4 ab=1 txf=0 mrxd=7459 (loss-phase drops so far 3027) blocks st=0 st=0
+21:20:42 cycle 337 ok in 1305 ms; rtx+frtx=4 ab=1 txf=0 mrxd=7468 (loss-phase drops so far 3036) blocks st=0 st=0
+21:20:43 cycle 338 ok in 1322 ms; rtx+frtx=4 ab=1 txf=0 mrxd=7477 (loss-phase drops so far 3045) blocks st=0 st=0
+21:20:45 cycle 339 ok in 1329 ms; rtx+frtx=4 ab=1 txf=0 mrxd=7486 (loss-phase drops so far 3054) blocks st=0 st=0
+21:20:46 cycle 340 ok in 1345 ms; rtx+frtx=4 ab=1 txf=0 mrxd=7495 (loss-phase drops so far 3063) blocks st=0 st=0
+21:20:47 cycle 341 ok in 1330 ms; rtx+frtx=4 ab=1 txf=0 mrxd=7504 (loss-phase drops so far 3072) blocks st=0 st=0
+21:20:49 cycle 342 ok in 1322 ms; rtx+frtx=4 ab=1 txf=0 mrxd=7513 (loss-phase drops so far 3081) blocks st=0 st=0
+21:20:50 cycle 343 ok in 1351 ms; rtx+frtx=4 ab=1 txf=0 mrxd=7522 (loss-phase drops so far 3090) blocks st=0 st=0
+21:20:51 cycle 344 ok in 1363 ms; rtx+frtx=4 ab=1 txf=0 mrxd=7531 (loss-phase drops so far 3099) blocks st=0 st=0
+21:20:53 cycle 345 ok in 1339 ms; rtx+frtx=4 ab=1 txf=0 mrxd=7540 (loss-phase drops so far 3108) blocks st=0 st=0
+21:20:54 cycle 346 ok in 1327 ms; rtx+frtx=4 ab=1 txf=0 mrxd=7549 (loss-phase drops so far 3117) blocks st=0 st=0
+21:20:55 cycle 347 ok in 1328 ms; rtx+frtx=4 ab=1 txf=0 mrxd=7558 (loss-phase drops so far 3126) blocks st=0 st=0
+21:20:57 cycle 348 ok in 1316 ms; rtx+frtx=4 ab=1 txf=0 mrxd=7567 (loss-phase drops so far 3135) blocks st=0 st=0
+21:20:58 cycle 349 ok in 1324 ms; rtx+frtx=4 ab=1 txf=0 mrxd=7576 (loss-phase drops so far 3144) blocks st=0 st=0
+21:20:59 cycle 350 ok in 1318 ms; rtx+frtx=4 ab=1 txf=0 mrxd=7585 (loss-phase drops so far 3153) blocks st=0 st=0
+21:21:01 cycle 351 ok in 1340 ms; rtx+frtx=4 ab=1 txf=0 mrxd=7594 (loss-phase drops so far 3162) blocks st=0 st=0
+21:21:02 cycle 352 ok in 1341 ms; rtx+frtx=4 ab=1 txf=0 mrxd=7603 (loss-phase drops so far 3171) blocks st=0 st=0
+21:21:03 cycle 353 ok in 1408 ms; rtx+frtx=4 ab=1 txf=0 mrxd=7612 (loss-phase drops so far 3180) blocks st=0 st=0
+21:21:05 cycle 354 ok in 1318 ms; rtx+frtx=4 ab=1 txf=0 mrxd=7621 (loss-phase drops so far 3189) blocks st=0 st=0
+21:21:06 cycle 355 ok in 1344 ms; rtx+frtx=4 ab=1 txf=0 mrxd=7630 (loss-phase drops so far 3198) blocks st=0 st=0
+21:21:07 cycle 356 ok in 1317 ms; rtx+frtx=4 ab=1 txf=0 mrxd=7639 (loss-phase drops so far 3207) blocks st=0 st=0
+21:21:09 cycle 357 ok in 1379 ms; rtx+frtx=4 ab=1 txf=0 mrxd=7648 (loss-phase drops so far 3216) blocks st=0 st=0
+21:21:10 cycle 358 ok in 1334 ms; rtx+frtx=4 ab=1 txf=0 mrxd=7657 (loss-phase drops so far 3225) blocks st=0 st=0
+21:21:11 cycle 359 ok in 1333 ms; rtx+frtx=4 ab=1 txf=0 mrxd=7666 (loss-phase drops so far 3234) blocks st=0 st=0
+21:21:13 cycle 360 ok in 1342 ms; rtx+frtx=4 ab=1 txf=0 mrxd=7675 (loss-phase drops so far 3243) blocks st=0 st=0
+21:21:14 cycle 361 ok in 1347 ms; rtx+frtx=4 ab=1 txf=0 mrxd=7684 (loss-phase drops so far 3252) blocks st=0 st=0
+21:21:16 cycle 362 ok in 1327 ms; rtx+frtx=4 ab=1 txf=0 mrxd=7693 (loss-phase drops so far 3261) blocks st=0 st=0
+21:21:17 cycle 363 ok in 1358 ms; rtx+frtx=4 ab=1 txf=0 mrxd=7702 (loss-phase drops so far 3270) blocks st=0 st=0
+21:21:18 cycle 364 ok in 1344 ms; rtx+frtx=4 ab=1 txf=0 mrxd=7711 (loss-phase drops so far 3279) blocks st=0 st=0
+21:21:20 cycle 365 ok in 1383 ms; rtx+frtx=4 ab=1 txf=0 mrxd=7720 (loss-phase drops so far 3288) blocks st=0 st=0
+21:21:21 cycle 366 ok in 1319 ms; rtx+frtx=4 ab=1 txf=0 mrxd=7729 (loss-phase drops so far 3297) blocks st=0 st=0
+21:21:22 cycle 367 ok in 1335 ms; rtx+frtx=4 ab=1 txf=0 mrxd=7738 (loss-phase drops so far 3306) blocks st=0 st=0
+21:21:24 cycle 368 ok in 1315 ms; rtx+frtx=4 ab=1 txf=0 mrxd=7747 (loss-phase drops so far 3315) blocks st=0 st=0
+21:21:25 cycle 369 ok in 1331 ms; rtx+frtx=4 ab=1 txf=0 mrxd=7756 (loss-phase drops so far 3324) blocks st=0 st=0
+21:21:26 cycle 370 ok in 1362 ms; rtx+frtx=4 ab=1 txf=0 mrxd=7765 (loss-phase drops so far 3333) blocks st=0 st=0
+21:21:28 cycle 371 ok in 1354 ms; rtx+frtx=4 ab=1 txf=0 mrxd=7774 (loss-phase drops so far 3342) blocks st=0 st=0
+21:21:29 cycle 372 ok in 1339 ms; rtx+frtx=4 ab=1 txf=0 mrxd=7783 (loss-phase drops so far 3351) blocks st=0 st=0
+21:21:30 cycle 373 ok in 1335 ms; rtx+frtx=4 ab=1 txf=0 mrxd=7792 (loss-phase drops so far 3360) blocks st=0 st=0
+21:21:32 cycle 374 ok in 1322 ms; rtx+frtx=4 ab=1 txf=0 mrxd=7801 (loss-phase drops so far 3369) blocks st=0 st=0
+21:21:33 cycle 375 ok in 1387 ms; rtx+frtx=4 ab=1 txf=0 mrxd=7810 (loss-phase drops so far 3378) blocks st=0 st=0
+21:21:34 cycle 376 ok in 1339 ms; rtx+frtx=4 ab=1 txf=0 mrxd=7819 (loss-phase drops so far 3387) blocks st=0 st=0
+21:21:36 cycle 377 ok in 1362 ms; rtx+frtx=4 ab=1 txf=0 mrxd=7828 (loss-phase drops so far 3396) blocks st=0 st=0
+21:21:37 cycle 378 ok in 1325 ms; rtx+frtx=4 ab=1 txf=0 mrxd=7837 (loss-phase drops so far 3405) blocks st=0 st=0
+21:21:39 cycle 379 ok in 1338 ms; rtx+frtx=4 ab=1 txf=0 mrxd=7846 (loss-phase drops so far 3414) blocks st=0 st=0
+21:21:40 cycle 380 ok in 1324 ms; rtx+frtx=4 ab=1 txf=0 mrxd=7855 (loss-phase drops so far 3423) blocks st=0 st=0
+21:21:41 cycle 381 ok in 1384 ms; rtx+frtx=4 ab=1 txf=0 mrxd=7864 (loss-phase drops so far 3432) blocks st=0 st=0
+21:21:43 cycle 382 ok in 1346 ms; rtx+frtx=4 ab=1 txf=0 mrxd=7873 (loss-phase drops so far 3441) blocks st=0 st=0
+21:21:44 cycle 383 ok in 1357 ms; rtx+frtx=4 ab=1 txf=0 mrxd=7882 (loss-phase drops so far 3450) blocks st=0 st=0
+21:21:45 cycle 384 ok in 1342 ms; rtx+frtx=4 ab=1 txf=0 mrxd=7891 (loss-phase drops so far 3459) blocks st=0 st=0
+21:21:47 cycle 385 ok in 1349 ms; rtx+frtx=4 ab=1 txf=0 mrxd=7900 (loss-phase drops so far 3468) blocks st=0 st=0
+21:21:48 cycle 386 ok in 1349 ms; rtx+frtx=4 ab=1 txf=0 mrxd=7909 (loss-phase drops so far 3477) blocks st=0 st=0
+21:21:49 cycle 387 ok in 1370 ms; rtx+frtx=4 ab=1 txf=0 mrxd=7918 (loss-phase drops so far 3486) blocks st=0 st=0
+21:21:51 cycle 388 ok in 1483 ms; rtx+frtx=4 ab=1 txf=0 mrxd=7927 (loss-phase drops so far 3495) blocks st=0 st=0
+21:21:52 cycle 389 ok in 1364 ms; rtx+frtx=4 ab=1 txf=0 mrxd=7936 (loss-phase drops so far 3504) blocks st=0 st=0
+21:21:54 cycle 390 ok in 1337 ms; rtx+frtx=4 ab=1 txf=0 mrxd=7945 (loss-phase drops so far 3513) blocks st=0 st=0
+21:21:55 cycle 391 ok in 1324 ms; rtx+frtx=4 ab=1 txf=0 mrxd=7954 (loss-phase drops so far 3522) blocks st=0 st=0
+21:21:56 cycle 392 ok in 1330 ms; rtx+frtx=4 ab=1 txf=0 mrxd=7963 (loss-phase drops so far 3531) blocks st=0 st=0
+21:21:58 cycle 393 ok in 1384 ms; rtx+frtx=4 ab=1 txf=0 mrxd=7972 (loss-phase drops so far 3540) blocks st=0 st=0
+21:21:59 cycle 394 ok in 1362 ms; rtx+frtx=4 ab=1 txf=0 mrxd=7981 (loss-phase drops so far 3549) blocks st=0 st=0
+21:22:01 cycle 395 ok in 1630 ms; rtx+frtx=4 ab=1 txf=0 mrxd=7991 (loss-phase drops so far 3559) blocks st=0 st=0
+21:22:03 cycle 396 ok in 1945 ms; rtx+frtx=4 ab=1 txf=0 mrxd=8000 (loss-phase drops so far 3568) blocks st=0 st=0
+21:22:08 cycle 397 ok in 5018 ms; rtx+frtx=4 ab=1 txf=0 mrxd=8009 (loss-phase drops so far 3577) blocks st=0 st=0
+21:22:11 cycle 398 ok in 1912 ms; rtx+frtx=4 ab=1 txf=0 mrxd=8018 (loss-phase drops so far 3586) blocks st=0 st=0
+21:22:13 cycle 399 ok in 1498 ms; rtx+frtx=4 ab=1 txf=0 mrxd=8027 (loss-phase drops so far 3595) blocks st=0 st=0
+21:22:14 cycle 400 ok in 1367 ms; rtx+frtx=4 ab=1 txf=0 mrxd=8036 (loss-phase drops so far 3604) blocks st=0 st=0
+21:22:15 cycle 401 ok in 1397 ms; rtx+frtx=4 ab=1 txf=0 mrxd=8045 (loss-phase drops so far 3613) blocks st=0 st=0
+21:22:17 cycle 402 ok in 1368 ms; rtx+frtx=4 ab=1 txf=0 mrxd=8054 (loss-phase drops so far 3622) blocks st=0 st=0
+21:22:18 cycle 403 ok in 1391 ms; rtx+frtx=4 ab=1 txf=0 mrxd=8063 (loss-phase drops so far 3631) blocks st=0 st=0
+21:22:20 cycle 404 ok in 1365 ms; rtx+frtx=4 ab=1 txf=0 mrxd=8072 (loss-phase drops so far 3640) blocks st=0 st=0
+21:22:21 cycle 405 ok in 1398 ms; rtx+frtx=4 ab=1 txf=0 mrxd=8081 (loss-phase drops so far 3649) blocks st=0 st=0
+21:22:22 cycle 406 ok in 1386 ms; rtx+frtx=4 ab=1 txf=0 mrxd=8090 (loss-phase drops so far 3658) blocks st=0 st=0
+21:22:24 cycle 407 ok in 1335 ms; rtx+frtx=4 ab=1 txf=0 mrxd=8099 (loss-phase drops so far 3667) blocks st=0 st=0
+21:22:25 cycle 408 ok in 1367 ms; rtx+frtx=4 ab=1 txf=0 mrxd=8109 (loss-phase drops so far 3677) blocks st=0 st=0
+21:22:26 cycle 409 ok in 1386 ms; rtx+frtx=4 ab=1 txf=0 mrxd=8118 (loss-phase drops so far 3686) blocks st=0 st=0
+21:22:28 cycle 410 ok in 1389 ms; rtx+frtx=4 ab=1 txf=0 mrxd=8127 (loss-phase drops so far 3695) blocks st=0 st=0
+21:22:29 cycle 411 ok in 1387 ms; rtx+frtx=4 ab=1 txf=0 mrxd=8136 (loss-phase drops so far 3704) blocks st=0 st=0
+21:22:31 cycle 412 ok in 1357 ms; rtx+frtx=4 ab=1 txf=0 mrxd=8145 (loss-phase drops so far 3713) blocks st=0 st=0
+21:22:32 cycle 413 ok in 1374 ms; rtx+frtx=4 ab=1 txf=0 mrxd=8154 (loss-phase drops so far 3722) blocks st=0 st=0
+21:22:33 cycle 414 ok in 1386 ms; rtx+frtx=4 ab=1 txf=0 mrxd=8163 (loss-phase drops so far 3731) blocks st=0 st=0
+21:22:35 cycle 415 ok in 1369 ms; rtx+frtx=4 ab=1 txf=0 mrxd=8172 (loss-phase drops so far 3740) blocks st=0 st=0
+21:22:36 cycle 416 ok in 1373 ms; rtx+frtx=4 ab=1 txf=0 mrxd=8181 (loss-phase drops so far 3749) blocks st=0 st=0
+21:22:38 cycle 417 ok in 1392 ms; rtx+frtx=4 ab=1 txf=0 mrxd=8190 (loss-phase drops so far 3758) blocks st=0 st=0
+21:22:39 cycle 418 ok in 1374 ms; rtx+frtx=4 ab=1 txf=0 mrxd=8199 (loss-phase drops so far 3767) blocks st=0 st=0
+21:22:40 cycle 419 ok in 1363 ms; rtx+frtx=4 ab=1 txf=0 mrxd=8208 (loss-phase drops so far 3776) blocks st=0 st=0
+21:22:42 cycle 420 ok in 1417 ms; rtx+frtx=4 ab=1 txf=0 mrxd=8217 (loss-phase drops so far 3785) blocks st=0 st=0
+21:22:43 cycle 421 ok in 1372 ms; rtx+frtx=4 ab=1 txf=0 mrxd=8226 (loss-phase drops so far 3794) blocks st=0 st=0
+21:22:45 cycle 422 ok in 1397 ms; rtx+frtx=4 ab=1 txf=0 mrxd=8235 (loss-phase drops so far 3803) blocks st=0 st=0
+21:22:46 cycle 423 ok in 1336 ms; rtx+frtx=4 ab=1 txf=0 mrxd=8244 (loss-phase drops so far 3812) blocks st=0 st=0
+21:22:47 cycle 424 ok in 1337 ms; rtx+frtx=4 ab=1 txf=0 mrxd=8253 (loss-phase drops so far 3821) blocks st=0 st=0
+21:22:49 cycle 425 ok in 1380 ms; rtx+frtx=4 ab=1 txf=0 mrxd=8262 (loss-phase drops so far 3830) blocks st=0 st=0
+21:22:50 cycle 426 ok in 1336 ms; rtx+frtx=4 ab=1 txf=0 mrxd=8271 (loss-phase drops so far 3839) blocks st=0 st=0
+21:22:51 cycle 427 ok in 1410 ms; rtx+frtx=4 ab=1 txf=0 mrxd=8280 (loss-phase drops so far 3848) blocks st=0 st=0
+21:22:53 cycle 428 ok in 1365 ms; rtx+frtx=4 ab=1 txf=0 mrxd=8289 (loss-phase drops so far 3857) blocks st=0 st=0
+21:22:54 cycle 429 ok in 1344 ms; rtx+frtx=4 ab=1 txf=0 mrxd=8298 (loss-phase drops so far 3866) blocks st=0 st=0
+21:22:56 cycle 430 ok in 1398 ms; rtx+frtx=4 ab=1 txf=0 mrxd=8307 (loss-phase drops so far 3875) blocks st=0 st=0
+21:22:57 cycle 431 ok in 1342 ms; rtx+frtx=4 ab=1 txf=0 mrxd=8316 (loss-phase drops so far 3884) blocks st=0 st=0
+21:22:58 cycle 432 ok in 1388 ms; rtx+frtx=4 ab=1 txf=0 mrxd=8325 (loss-phase drops so far 3893) blocks st=0 st=0
+21:23:00 cycle 433 ok in 1337 ms; rtx+frtx=4 ab=1 txf=0 mrxd=8334 (loss-phase drops so far 3902) blocks st=0 st=0
+21:23:01 cycle 434 ok in 1388 ms; rtx+frtx=4 ab=1 txf=0 mrxd=8343 (loss-phase drops so far 3911) blocks st=0 st=0
+21:23:02 cycle 435 ok in 1351 ms; rtx+frtx=4 ab=1 txf=0 mrxd=8352 (loss-phase drops so far 3920) blocks st=0 st=0
+21:23:04 cycle 436 ok in 1347 ms; rtx+frtx=4 ab=1 txf=0 mrxd=8361 (loss-phase drops so far 3929) blocks st=0 st=0
+21:23:05 cycle 437 ok in 1351 ms; rtx+frtx=4 ab=1 txf=0 mrxd=8370 (loss-phase drops so far 3938) blocks st=0 st=0
+21:23:07 cycle 438 ok in 1355 ms; rtx+frtx=4 ab=1 txf=0 mrxd=8379 (loss-phase drops so far 3947) blocks st=0 st=0
+21:23:08 cycle 439 ok in 1335 ms; rtx+frtx=4 ab=1 txf=0 mrxd=8388 (loss-phase drops so far 3956) blocks st=0 st=0
+21:23:09 cycle 440 ok in 1400 ms; rtx+frtx=4 ab=1 txf=0 mrxd=8397 (loss-phase drops so far 3965) blocks st=0 st=0
+21:23:11 cycle 441 ok in 1335 ms; rtx+frtx=4 ab=1 txf=0 mrxd=8406 (loss-phase drops so far 3974) blocks st=0 st=0
+21:23:12 cycle 442 ok in 1400 ms; rtx+frtx=4 ab=1 txf=0 mrxd=8415 (loss-phase drops so far 3983) blocks st=0 st=0
+21:23:13 cycle 443 ok in 1325 ms; rtx+frtx=4 ab=1 txf=0 mrxd=8424 (loss-phase drops so far 3992) blocks st=0 st=0
+21:23:15 cycle 444 ok in 1334 ms; rtx+frtx=4 ab=1 txf=0 mrxd=8433 (loss-phase drops so far 4001) blocks st=0 st=0
+21:23:16 cycle 445 ok in 1343 ms; rtx+frtx=4 ab=1 txf=0 mrxd=8442 (loss-phase drops so far 4010) blocks st=0 st=0
+21:23:17 cycle 446 ok in 1373 ms; rtx+frtx=4 ab=1 txf=0 mrxd=8451 (loss-phase drops so far 4019) blocks st=0 st=0
+21:23:19 cycle 447 ok in 1385 ms; rtx+frtx=4 ab=1 txf=0 mrxd=8460 (loss-phase drops so far 4028) blocks st=0 st=0
+21:23:20 cycle 448 ok in 1333 ms; rtx+frtx=4 ab=1 txf=0 mrxd=8469 (loss-phase drops so far 4037) blocks st=0 st=0
+21:23:22 cycle 449 ok in 1366 ms; rtx+frtx=4 ab=1 txf=0 mrxd=8478 (loss-phase drops so far 4046) blocks st=0 st=0
+21:23:23 cycle 450 ok in 1342 ms; rtx+frtx=4 ab=1 txf=0 mrxd=8487 (loss-phase drops so far 4055) blocks st=0 st=0
+21:23:24 cycle 451 ok in 1367 ms; rtx+frtx=4 ab=1 txf=0 mrxd=8496 (loss-phase drops so far 4064) blocks st=0 st=0
+21:23:26 cycle 452 ok in 1383 ms; rtx+frtx=4 ab=1 txf=0 mrxd=8505 (loss-phase drops so far 4073) blocks st=0 st=0
+21:23:27 cycle 453 ok in 1360 ms; rtx+frtx=4 ab=1 txf=0 mrxd=8514 (loss-phase drops so far 4082) blocks st=0 st=0
+21:23:28 cycle 454 ok in 1334 ms; rtx+frtx=4 ab=1 txf=0 mrxd=8523 (loss-phase drops so far 4091) blocks st=0 st=0
+21:23:30 cycle 455 ok in 1316 ms; rtx+frtx=4 ab=1 txf=0 mrxd=8532 (loss-phase drops so far 4100) blocks st=0 st=0
+21:23:31 cycle 456 ok in 1332 ms; rtx+frtx=4 ab=1 txf=0 mrxd=8541 (loss-phase drops so far 4109) blocks st=0 st=0
+21:23:32 cycle 457 ok in 1322 ms; rtx+frtx=4 ab=1 txf=0 mrxd=8550 (loss-phase drops so far 4118) blocks st=0 st=0
+21:23:34 cycle 458 ok in 1360 ms; rtx+frtx=4 ab=1 txf=0 mrxd=8559 (loss-phase drops so far 4127) blocks st=0 st=0
+21:23:35 cycle 459 ok in 1346 ms; rtx+frtx=4 ab=1 txf=0 mrxd=8568 (loss-phase drops so far 4136) blocks st=0 st=0
+21:23:37 cycle 460 ok in 1364 ms; rtx+frtx=4 ab=1 txf=0 mrxd=8577 (loss-phase drops so far 4145) blocks st=0 st=0
+21:23:38 cycle 461 ok in 1335 ms; rtx+frtx=4 ab=1 txf=0 mrxd=8586 (loss-phase drops so far 4154) blocks st=0 st=0
+21:23:39 cycle 462 ok in 1383 ms; rtx+frtx=4 ab=1 txf=0 mrxd=8595 (loss-phase drops so far 4163) blocks st=0 st=0
+21:23:41 cycle 463 ok in 1370 ms; rtx+frtx=4 ab=1 txf=0 mrxd=8604 (loss-phase drops so far 4172) blocks st=0 st=0
+21:23:42 cycle 464 ok in 1395 ms; rtx+frtx=4 ab=1 txf=0 mrxd=8613 (loss-phase drops so far 4181) blocks st=0 st=0
+21:23:43 cycle 465 ok in 1366 ms; rtx+frtx=4 ab=1 txf=0 mrxd=8622 (loss-phase drops so far 4190) blocks st=0 st=0
+21:23:45 cycle 466 ok in 1354 ms; rtx+frtx=4 ab=1 txf=0 mrxd=8631 (loss-phase drops so far 4199) blocks st=0 st=0
+21:23:46 cycle 467 ok in 1350 ms; rtx+frtx=4 ab=1 txf=0 mrxd=8640 (loss-phase drops so far 4208) blocks st=0 st=0
+21:23:48 cycle 468 ok in 1374 ms; rtx+frtx=4 ab=1 txf=0 mrxd=8649 (loss-phase drops so far 4217) blocks st=0 st=0
+21:23:49 cycle 469 ok in 1361 ms; rtx+frtx=4 ab=1 txf=0 mrxd=8658 (loss-phase drops so far 4226) blocks st=0 st=0
+21:23:50 cycle 470 ok in 1344 ms; rtx+frtx=4 ab=1 txf=0 mrxd=8667 (loss-phase drops so far 4235) blocks st=0 st=0
+21:23:52 cycle 471 ok in 1344 ms; rtx+frtx=4 ab=1 txf=0 mrxd=8676 (loss-phase drops so far 4244) blocks st=0 st=0
+21:23:53 cycle 472 ok in 1368 ms; rtx+frtx=4 ab=1 txf=0 mrxd=8685 (loss-phase drops so far 4253) blocks st=0 st=0
+21:23:54 cycle 473 ok in 1371 ms; rtx+frtx=4 ab=1 txf=0 mrxd=8694 (loss-phase drops so far 4262) blocks st=0 st=0
+21:23:56 cycle 474 ok in 1344 ms; rtx+frtx=4 ab=1 txf=0 mrxd=8703 (loss-phase drops so far 4271) blocks st=0 st=0
+21:23:57 cycle 475 ok in 1360 ms; rtx+frtx=4 ab=1 txf=0 mrxd=8712 (loss-phase drops so far 4280) blocks st=0 st=0
+21:23:59 cycle 476 ok in 1420 ms; rtx+frtx=4 ab=1 txf=0 mrxd=8721 (loss-phase drops so far 4289) blocks st=0 st=0
+21:24:00 cycle 477 ok in 1365 ms; rtx+frtx=4 ab=1 txf=0 mrxd=8730 (loss-phase drops so far 4298) blocks st=0 st=0
+21:24:01 cycle 478 ok in 1375 ms; rtx+frtx=4 ab=1 txf=0 mrxd=8739 (loss-phase drops so far 4307) blocks st=0 st=0
+21:24:03 cycle 479 ok in 1375 ms; rtx+frtx=4 ab=1 txf=0 mrxd=8748 (loss-phase drops so far 4316) blocks st=0 st=0
+21:24:04 cycle 480 ok in 1333 ms; rtx+frtx=4 ab=1 txf=0 mrxd=8757 (loss-phase drops so far 4325) blocks st=0 st=0
+21:24:05 cycle 481 ok in 1332 ms; rtx+frtx=4 ab=1 txf=0 mrxd=8766 (loss-phase drops so far 4334) blocks st=0 st=0
+21:24:07 cycle 482 ok in 1377 ms; rtx+frtx=4 ab=1 txf=0 mrxd=8775 (loss-phase drops so far 4343) blocks st=0 st=0
+21:24:08 cycle 483 ok in 1376 ms; rtx+frtx=4 ab=1 txf=0 mrxd=8784 (loss-phase drops so far 4352) blocks st=0 st=0
+21:24:10 cycle 484 ok in 1372 ms; rtx+frtx=4 ab=1 txf=0 mrxd=8793 (loss-phase drops so far 4361) blocks st=0 st=0
+21:24:11 cycle 485 ok in 1367 ms; rtx+frtx=4 ab=1 txf=0 mrxd=8802 (loss-phase drops so far 4370) blocks st=0 st=0
+21:24:12 cycle 486 ok in 1386 ms; rtx+frtx=4 ab=1 txf=0 mrxd=8811 (loss-phase drops so far 4379) blocks st=0 st=0
+21:24:14 cycle 487 ok in 1355 ms; rtx+frtx=4 ab=1 txf=0 mrxd=8820 (loss-phase drops so far 4388) blocks st=0 st=0
+21:24:15 cycle 488 ok in 1376 ms; rtx+frtx=4 ab=1 txf=0 mrxd=8829 (loss-phase drops so far 4397) blocks st=0 st=0
+21:24:16 cycle 489 ok in 1356 ms; rtx+frtx=4 ab=1 txf=0 mrxd=8838 (loss-phase drops so far 4406) blocks st=0 st=0
+21:24:18 cycle 490 ok in 1357 ms; rtx+frtx=4 ab=1 txf=0 mrxd=8847 (loss-phase drops so far 4415) blocks st=0 st=0
+21:24:19 cycle 491 ok in 1363 ms; rtx+frtx=4 ab=1 txf=0 mrxd=8856 (loss-phase drops so far 4424) blocks st=0 st=0
+21:24:21 cycle 492 ok in 1376 ms; rtx+frtx=4 ab=1 txf=0 mrxd=8865 (loss-phase drops so far 4433) blocks st=0 st=0
+21:24:22 cycle 493 ok in 1333 ms; rtx+frtx=4 ab=1 txf=0 mrxd=8874 (loss-phase drops so far 4442) blocks st=0 st=0
+21:24:23 cycle 494 ok in 1350 ms; rtx+frtx=4 ab=1 txf=0 mrxd=8883 (loss-phase drops so far 4451) blocks st=0 st=0
+21:24:25 cycle 495 ok in 1358 ms; rtx+frtx=4 ab=1 txf=0 mrxd=8892 (loss-phase drops so far 4460) blocks st=0 st=0
+21:24:26 cycle 496 ok in 1430 ms; rtx+frtx=4 ab=1 txf=0 mrxd=8901 (loss-phase drops so far 4469) blocks st=0 st=0
+21:24:27 cycle 497 ok in 1341 ms; rtx+frtx=4 ab=1 txf=0 mrxd=8910 (loss-phase drops so far 4478) blocks st=0 st=0
+21:24:29 cycle 498 ok in 1374 ms; rtx+frtx=4 ab=1 txf=0 mrxd=8919 (loss-phase drops so far 4487) blocks st=0 st=0
+21:24:30 cycle 499 ok in 1377 ms; rtx+frtx=4 ab=1 txf=0 mrxd=8928 (loss-phase drops so far 4496) blocks st=0 st=0
+21:24:32 cycle 500 ok in 1372 ms; rtx+frtx=4 ab=1 txf=0 mrxd=8937 (loss-phase drops so far 4505) blocks st=0 st=0
+21:24:33 cycle 501 ok in 1383 ms; rtx+frtx=4 ab=1 txf=0 mrxd=8946 (loss-phase drops so far 4514) blocks st=0 st=0
+21:24:34 cycle 502 ok in 1386 ms; rtx+frtx=4 ab=1 txf=0 mrxd=8955 (loss-phase drops so far 4523) blocks st=0 st=0
+21:24:36 cycle 503 ok in 1355 ms; rtx+frtx=4 ab=1 txf=0 mrxd=8964 (loss-phase drops so far 4532) blocks st=0 st=0
+21:24:37 cycle 504 ok in 1349 ms; rtx+frtx=4 ab=1 txf=0 mrxd=8973 (loss-phase drops so far 4541) blocks st=0 st=0
+21:24:39 cycle 505 ok in 1364 ms; rtx+frtx=4 ab=1 txf=0 mrxd=8982 (loss-phase drops so far 4550) blocks st=0 st=0
+21:24:40 cycle 506 ok in 1374 ms; rtx+frtx=4 ab=1 txf=0 mrxd=8991 (loss-phase drops so far 4559) blocks st=0 st=0
+21:24:41 cycle 507 ok in 1349 ms; rtx+frtx=4 ab=1 txf=0 mrxd=9000 (loss-phase drops so far 4568) blocks st=0 st=0
+21:24:43 cycle 508 ok in 1386 ms; rtx+frtx=4 ab=1 txf=0 mrxd=9009 (loss-phase drops so far 4577) blocks st=0 st=0
+21:24:44 cycle 509 ok in 1345 ms; rtx+frtx=4 ab=1 txf=0 mrxd=9018 (loss-phase drops so far 4586) blocks st=0 st=0
+21:24:45 cycle 510 ok in 1392 ms; rtx+frtx=4 ab=1 txf=0 mrxd=9027 (loss-phase drops so far 4595) blocks st=0 st=0
+21:24:47 cycle 511 ok in 1341 ms; rtx+frtx=4 ab=1 txf=0 mrxd=9036 (loss-phase drops so far 4604) blocks st=0 st=0
+21:24:48 cycle 512 ok in 1376 ms; rtx+frtx=4 ab=1 txf=0 mrxd=9045 (loss-phase drops so far 4613) blocks st=0 st=0
+21:24:50 cycle 513 ok in 1345 ms; rtx+frtx=4 ab=1 txf=0 mrxd=9054 (loss-phase drops so far 4622) blocks st=0 st=0
+21:24:51 cycle 514 ok in 1333 ms; rtx+frtx=4 ab=1 txf=0 mrxd=9063 (loss-phase drops so far 4631) blocks st=0 st=0
+21:24:52 cycle 515 ok in 1315 ms; rtx+frtx=4 ab=1 txf=0 mrxd=9072 (loss-phase drops so far 4640) blocks st=0 st=0
+21:24:54 cycle 516 ok in 1355 ms; rtx+frtx=4 ab=1 txf=0 mrxd=9081 (loss-phase drops so far 4649) blocks st=0 st=0
+21:24:55 cycle 517 ok in 1367 ms; rtx+frtx=4 ab=1 txf=0 mrxd=9090 (loss-phase drops so far 4658) blocks st=0 st=0
+21:24:56 cycle 518 ok in 1354 ms; rtx+frtx=4 ab=1 txf=0 mrxd=9099 (loss-phase drops so far 4667) blocks st=0 st=0
+21:24:58 cycle 519 ok in 1378 ms; rtx+frtx=4 ab=1 txf=0 mrxd=9108 (loss-phase drops so far 4676) blocks st=0 st=0
+21:24:59 cycle 520 ok in 1410 ms; rtx+frtx=4 ab=1 txf=0 mrxd=9117 (loss-phase drops so far 4685) blocks st=0 st=0
+21:25:00 cycle 521 ok in 1411 ms; rtx+frtx=4 ab=1 txf=0 mrxd=9126 (loss-phase drops so far 4694) blocks st=0 st=0
+21:25:02 cycle 522 ok in 1370 ms; rtx+frtx=4 ab=1 txf=0 mrxd=9135 (loss-phase drops so far 4703) blocks st=0 st=0
+21:25:03 cycle 523 ok in 1330 ms; rtx+frtx=4 ab=1 txf=0 mrxd=9144 (loss-phase drops so far 4712) blocks st=0 st=0
+21:25:05 cycle 524 ok in 1359 ms; rtx+frtx=4 ab=1 txf=0 mrxd=9153 (loss-phase drops so far 4721) blocks st=0 st=0
+21:25:06 cycle 525 ok in 1321 ms; rtx+frtx=4 ab=1 txf=0 mrxd=9162 (loss-phase drops so far 4730) blocks st=0 st=0
+21:25:07 cycle 526 ok in 1356 ms; rtx+frtx=4 ab=1 txf=0 mrxd=9171 (loss-phase drops so far 4739) blocks st=0 st=0
+21:25:09 cycle 527 ok in 1371 ms; rtx+frtx=4 ab=1 txf=0 mrxd=9180 (loss-phase drops so far 4748) blocks st=0 st=0
+21:25:10 cycle 528 ok in 1360 ms; rtx+frtx=4 ab=1 txf=0 mrxd=9189 (loss-phase drops so far 4757) blocks st=0 st=0
+21:25:11 cycle 529 ok in 1358 ms; rtx+frtx=4 ab=1 txf=0 mrxd=9198 (loss-phase drops so far 4766) blocks st=0 st=0
+21:25:13 cycle 530 ok in 1426 ms; rtx+frtx=4 ab=1 txf=0 mrxd=9207 (loss-phase drops so far 4775) blocks st=0 st=0
+21:25:14 cycle 531 ok in 1366 ms; rtx+frtx=4 ab=1 txf=0 mrxd=9216 (loss-phase drops so far 4784) blocks st=0 st=0
+21:25:16 cycle 532 ok in 1399 ms; rtx+frtx=4 ab=1 txf=0 mrxd=9225 (loss-phase drops so far 4793) blocks st=0 st=0
+21:25:17 cycle 533 ok in 1373 ms; rtx+frtx=4 ab=1 txf=0 mrxd=9234 (loss-phase drops so far 4802) blocks st=0 st=0
+21:25:18 cycle 534 ok in 1355 ms; rtx+frtx=4 ab=1 txf=0 mrxd=9243 (loss-phase drops so far 4811) blocks st=0 st=0
+21:25:20 cycle 535 ok in 1333 ms; rtx+frtx=4 ab=1 txf=0 mrxd=9252 (loss-phase drops so far 4820) blocks st=0 st=0
+21:25:21 cycle 536 ok in 1393 ms; rtx+frtx=4 ab=1 txf=0 mrxd=9261 (loss-phase drops so far 4829) blocks st=0 st=0
+21:25:23 cycle 537 ok in 1341 ms; rtx+frtx=4 ab=1 txf=0 mrxd=9270 (loss-phase drops so far 4838) blocks st=0 st=0
+21:25:24 cycle 538 ok in 1382 ms; rtx+frtx=4 ab=1 txf=0 mrxd=9279 (loss-phase drops so far 4847) blocks st=0 st=0
+21:25:25 cycle 539 ok in 1340 ms; rtx+frtx=4 ab=1 txf=0 mrxd=9288 (loss-phase drops so far 4856) blocks st=0 st=0
+21:25:27 cycle 540 ok in 1378 ms; rtx+frtx=4 ab=1 txf=0 mrxd=9297 (loss-phase drops so far 4865) blocks st=0 st=0
+21:25:28 cycle 541 ok in 1358 ms; rtx+frtx=4 ab=1 txf=0 mrxd=9306 (loss-phase drops so far 4874) blocks st=0 st=0
+21:25:29 cycle 542 ok in 1392 ms; rtx+frtx=4 ab=1 txf=0 mrxd=9315 (loss-phase drops so far 4883) blocks st=0 st=0
+21:25:31 cycle 543 ok in 1362 ms; rtx+frtx=4 ab=1 txf=0 mrxd=9324 (loss-phase drops so far 4892) blocks st=0 st=0
+21:25:32 cycle 544 ok in 1368 ms; rtx+frtx=4 ab=1 txf=0 mrxd=9333 (loss-phase drops so far 4901) blocks st=0 st=0
+21:25:34 cycle 545 ok in 1365 ms; rtx+frtx=4 ab=1 txf=0 mrxd=9342 (loss-phase drops so far 4910) blocks st=0 st=0
+21:25:35 cycle 546 ok in 1344 ms; rtx+frtx=4 ab=1 txf=0 mrxd=9351 (loss-phase drops so far 4919) blocks st=0 st=0
+21:25:36 cycle 547 ok in 1328 ms; rtx+frtx=4 ab=1 txf=0 mrxd=9360 (loss-phase drops so far 4928) blocks st=0 st=0
+21:25:38 cycle 548 ok in 1334 ms; rtx+frtx=4 ab=1 txf=0 mrxd=9369 (loss-phase drops so far 4937) blocks st=0 st=0
+21:25:39 cycle 549 ok in 1328 ms; rtx+frtx=4 ab=1 txf=0 mrxd=9378 (loss-phase drops so far 4946) blocks st=0 st=0
+21:25:40 cycle 550 ok in 1339 ms; rtx+frtx=4 ab=1 txf=0 mrxd=9387 (loss-phase drops so far 4955) blocks st=0 st=0
+21:25:42 cycle 551 ok in 1377 ms; rtx+frtx=4 ab=1 txf=0 mrxd=9396 (loss-phase drops so far 4964) blocks st=0 st=0
+21:25:43 cycle 552 ok in 1576 ms; rtx+frtx=4 ab=1 txf=0 mrxd=9405 (loss-phase drops so far 4973) blocks st=0 st=0
+21:25:45 cycle 553 ok in 1365 ms; rtx+frtx=4 ab=1 txf=0 mrxd=9414 (loss-phase drops so far 4982) blocks st=0 st=0
+21:25:46 cycle 554 ok in 1385 ms; rtx+frtx=4 ab=1 txf=0 mrxd=9423 (loss-phase drops so far 4991) blocks st=0 st=0
+21:25:47 cycle 555 ok in 1348 ms; rtx+frtx=4 ab=1 txf=0 mrxd=9432 (loss-phase drops so far 5000) blocks st=0 st=0
+21:25:49 cycle 556 ok in 1372 ms; rtx+frtx=4 ab=1 txf=0 mrxd=9441 (loss-phase drops so far 5009) blocks st=0 st=0
+21:25:50 cycle 557 ok in 1401 ms; rtx+frtx=4 ab=1 txf=0 mrxd=9450 (loss-phase drops so far 5018) blocks st=0 st=0
+21:25:52 cycle 558 ok in 1344 ms; rtx+frtx=4 ab=1 txf=0 mrxd=9459 (loss-phase drops so far 5027) blocks st=0 st=0
+21:25:53 cycle 559 ok in 1367 ms; rtx+frtx=4 ab=1 txf=0 mrxd=9468 (loss-phase drops so far 5036) blocks st=0 st=0
+21:25:54 cycle 560 ok in 1541 ms; rtx+frtx=4 ab=1 txf=0 mrxd=9478 (loss-phase drops so far 5046) blocks st=0 st=0
+21:25:56 cycle 561 ok in 1800 ms; rtx+frtx=4 ab=1 txf=0 mrxd=9488 (loss-phase drops so far 5056) blocks st=0 st=0
+21:25:58 cycle 562 ok in 1669 ms; rtx+frtx=4 ab=1 txf=0 mrxd=9497 (loss-phase drops so far 5065) blocks st=0 st=0
+21:25:59 cycle 563 ok in 1336 ms; rtx+frtx=4 ab=1 txf=0 mrxd=9506 (loss-phase drops so far 5074) blocks st=0 st=0
+21:26:01 cycle 564 ok in 1374 ms; rtx+frtx=4 ab=1 txf=0 mrxd=9515 (loss-phase drops so far 5083) blocks st=0 st=0
+21:26:02 cycle 565 ok in 1390 ms; rtx+frtx=4 ab=1 txf=0 mrxd=9524 (loss-phase drops so far 5092) blocks st=0 st=0
+21:26:04 cycle 566 ok in 1378 ms; rtx+frtx=4 ab=1 txf=0 mrxd=9533 (loss-phase drops so far 5101) blocks st=0 st=0
+21:26:05 cycle 567 ok in 1354 ms; rtx+frtx=4 ab=1 txf=0 mrxd=9542 (loss-phase drops so far 5110) blocks st=0 st=0
+21:26:06 cycle 568 ok in 1392 ms; rtx+frtx=4 ab=1 txf=0 mrxd=9551 (loss-phase drops so far 5119) blocks st=0 st=0
+21:26:08 cycle 569 ok in 1394 ms; rtx+frtx=4 ab=1 txf=0 mrxd=9560 (loss-phase drops so far 5128) blocks st=0 st=0
+21:26:09 cycle 570 ok in 1399 ms; rtx+frtx=4 ab=1 txf=0 mrxd=9569 (loss-phase drops so far 5137) blocks st=0 st=0
+21:26:11 cycle 571 ok in 1417 ms; rtx+frtx=4 ab=1 txf=0 mrxd=9578 (loss-phase drops so far 5146) blocks st=0 st=0
+21:26:12 cycle 572 ok in 1335 ms; rtx+frtx=4 ab=1 txf=0 mrxd=9587 (loss-phase drops so far 5155) blocks st=0 st=0
+21:26:13 cycle 573 ok in 1350 ms; rtx+frtx=4 ab=1 txf=0 mrxd=9596 (loss-phase drops so far 5164) blocks st=0 st=0
+21:26:15 cycle 574 ok in 1426 ms; rtx+frtx=4 ab=1 txf=0 mrxd=9605 (loss-phase drops so far 5173) blocks st=0 st=0
+21:26:16 cycle 575 ok in 1393 ms; rtx+frtx=4 ab=1 txf=0 mrxd=9614 (loss-phase drops so far 5182) blocks st=0 st=0
+21:26:18 cycle 576 ok in 1362 ms; rtx+frtx=4 ab=1 txf=0 mrxd=9624 (loss-phase drops so far 5192) blocks st=0 st=0
+21:26:19 cycle 577 ok in 1332 ms; rtx+frtx=4 ab=1 txf=0 mrxd=9633 (loss-phase drops so far 5201) blocks st=0 st=0
+21:26:20 cycle 578 ok in 1338 ms; rtx+frtx=4 ab=1 txf=0 mrxd=9642 (loss-phase drops so far 5210) blocks st=0 st=0
+21:26:22 cycle 579 ok in 1337 ms; rtx+frtx=4 ab=1 txf=0 mrxd=9651 (loss-phase drops so far 5219) blocks st=0 st=0
+21:26:23 cycle 580 ok in 1381 ms; rtx+frtx=4 ab=1 txf=0 mrxd=9660 (loss-phase drops so far 5228) blocks st=0 st=0
+21:26:24 cycle 581 ok in 1413 ms; rtx+frtx=4 ab=1 txf=0 mrxd=9669 (loss-phase drops so far 5237) blocks st=0 st=0
+21:26:26 cycle 582 ok in 1486 ms; rtx+frtx=4 ab=1 txf=0 mrxd=9678 (loss-phase drops so far 5246) blocks st=0 st=0
+21:26:27 cycle 583 ok in 1391 ms; rtx+frtx=4 ab=1 txf=0 mrxd=9687 (loss-phase drops so far 5255) blocks st=0 st=0
+21:26:29 cycle 584 ok in 1321 ms; rtx+frtx=4 ab=1 txf=0 mrxd=9696 (loss-phase drops so far 5264) blocks st=0 st=0
+21:26:30 cycle 585 ok in 1321 ms; rtx+frtx=4 ab=1 txf=0 mrxd=9705 (loss-phase drops so far 5273) blocks st=0 st=0
+21:26:31 cycle 586 ok in 1335 ms; rtx+frtx=4 ab=1 txf=0 mrxd=9714 (loss-phase drops so far 5282) blocks st=0 st=0
+21:26:33 cycle 587 ok in 1671 ms; rtx+frtx=4 ab=1 txf=0 mrxd=9723 (loss-phase drops so far 5291) blocks st=0 st=0
+21:26:34 cycle 588 ok in 1365 ms; rtx+frtx=4 ab=1 txf=0 mrxd=9732 (loss-phase drops so far 5300) blocks st=0 st=0
+21:26:36 cycle 589 ok in 1365 ms; rtx+frtx=4 ab=1 txf=0 mrxd=9741 (loss-phase drops so far 5309) blocks st=0 st=0
+21:26:37 cycle 590 ok in 1358 ms; rtx+frtx=4 ab=1 txf=0 mrxd=9750 (loss-phase drops so far 5318) blocks st=0 st=0
+21:26:39 cycle 591 ok in 1350 ms; rtx+frtx=4 ab=1 txf=0 mrxd=9759 (loss-phase drops so far 5327) blocks st=0 st=0
+21:26:40 cycle 592 ok in 1382 ms; rtx+frtx=4 ab=1 txf=0 mrxd=9768 (loss-phase drops so far 5336) blocks st=0 st=0
+21:26:41 cycle 593 ok in 1537 ms; rtx+frtx=4 ab=1 txf=0 mrxd=9777 (loss-phase drops so far 5345) blocks st=0 st=0
+21:26:43 cycle 594 ok in 1382 ms; rtx+frtx=4 ab=1 txf=0 mrxd=9787 (loss-phase drops so far 5355) blocks st=0 st=0
+21:26:44 cycle 595 ok in 1381 ms; rtx+frtx=4 ab=1 txf=0 mrxd=9796 (loss-phase drops so far 5364) blocks st=0 st=0
+21:26:46 cycle 596 ok in 1396 ms; rtx+frtx=4 ab=1 txf=0 mrxd=9805 (loss-phase drops so far 5373) blocks st=0 st=0
+21:26:47 cycle 597 ok in 1345 ms; rtx+frtx=4 ab=1 txf=0 mrxd=9814 (loss-phase drops so far 5382) blocks st=0 st=0
+21:26:48 cycle 598 ok in 1335 ms; rtx+frtx=4 ab=1 txf=0 mrxd=9823 (loss-phase drops so far 5391) blocks st=0 st=0
+21:26:50 cycle 599 ok in 1337 ms; rtx+frtx=4 ab=1 txf=0 mrxd=9832 (loss-phase drops so far 5400) blocks st=0 st=0
+21:26:51 cycle 600 ok in 1551 ms; rtx+frtx=4 ab=1 txf=0 mrxd=9841 (loss-phase drops so far 5409) blocks st=0 st=0
+21:26:53 cycle 601 ok in 1370 ms; rtx+frtx=4 ab=1 txf=0 mrxd=9850 (loss-phase drops so far 5418) blocks st=0 st=0
+21:26:54 cycle 602 ok in 1388 ms; rtx+frtx=4 ab=1 txf=0 mrxd=9859 (loss-phase drops so far 5427) blocks st=0 st=0
+21:26:56 cycle 603 ok in 1456 ms; rtx+frtx=4 ab=1 txf=0 mrxd=9868 (loss-phase drops so far 5436) blocks st=0 st=0
+21:26:57 cycle 604 ok in 1390 ms; rtx+frtx=4 ab=1 txf=0 mrxd=9877 (loss-phase drops so far 5445) blocks st=0 st=0
+21:26:58 cycle 605 ok in 1420 ms; rtx+frtx=4 ab=1 txf=0 mrxd=9886 (loss-phase drops so far 5454) blocks st=0 st=0
+21:27:00 cycle 606 ok in 1373 ms; rtx+frtx=4 ab=1 txf=0 mrxd=9895 (loss-phase drops so far 5463) blocks st=0 st=0
+21:27:01 cycle 607 ok in 1354 ms; rtx+frtx=4 ab=1 txf=0 mrxd=9904 (loss-phase drops so far 5472) blocks st=0 st=0
+21:27:03 cycle 608 ok in 1385 ms; rtx+frtx=4 ab=1 txf=0 mrxd=9913 (loss-phase drops so far 5481) blocks st=0 st=0
+21:27:04 cycle 609 ok in 1339 ms; rtx+frtx=4 ab=1 txf=0 mrxd=9922 (loss-phase drops so far 5490) blocks st=0 st=0
+21:27:05 cycle 610 ok in 1376 ms; rtx+frtx=4 ab=1 txf=0 mrxd=9931 (loss-phase drops so far 5499) blocks st=0 st=0
+21:27:07 cycle 611 ok in 1368 ms; rtx+frtx=4 ab=1 txf=0 mrxd=9940 (loss-phase drops so far 5508) blocks st=0 st=0
+21:27:08 cycle 612 ok in 1382 ms; rtx+frtx=4 ab=1 txf=0 mrxd=9949 (loss-phase drops so far 5517) blocks st=0 st=0
+21:27:09 cycle 613 ok in 1385 ms; rtx+frtx=4 ab=1 txf=0 mrxd=9958 (loss-phase drops so far 5526) blocks st=0 st=0
+21:27:11 cycle 614 ok in 1376 ms; rtx+frtx=4 ab=1 txf=0 mrxd=9967 (loss-phase drops so far 5535) blocks st=0 st=0
+21:27:12 cycle 615 ok in 1373 ms; rtx+frtx=4 ab=1 txf=0 mrxd=9976 (loss-phase drops so far 5544) blocks st=0 st=0
+21:27:14 cycle 616 ok in 1393 ms; rtx+frtx=4 ab=1 txf=0 mrxd=9985 (loss-phase drops so far 5553) blocks st=0 st=0
+21:27:15 cycle 617 ok in 1369 ms; rtx+frtx=4 ab=1 txf=0 mrxd=9994 (loss-phase drops so far 5562) blocks st=0 st=0
+21:27:16 cycle 618 ok in 1367 ms; rtx+frtx=4 ab=1 txf=0 mrxd=10003 (loss-phase drops so far 5571) blocks st=0 st=0
+21:27:18 cycle 619 ok in 1414 ms; rtx+frtx=4 ab=1 txf=0 mrxd=10012 (loss-phase drops so far 5580) blocks st=0 st=0
+21:27:19 cycle 620 ok in 1370 ms; rtx+frtx=4 ab=1 txf=0 mrxd=10021 (loss-phase drops so far 5589) blocks st=0 st=0
+21:27:21 cycle 621 ok in 1345 ms; rtx+frtx=4 ab=1 txf=0 mrxd=10030 (loss-phase drops so far 5598) blocks st=0 st=0
+21:27:22 cycle 622 ok in 1422 ms; rtx+frtx=4 ab=1 txf=0 mrxd=10039 (loss-phase drops so far 5607) blocks st=0 st=0
+21:27:23 cycle 623 ok in 1386 ms; rtx+frtx=4 ab=1 txf=0 mrxd=10048 (loss-phase drops so far 5616) blocks st=0 st=0
+21:27:25 cycle 624 ok in 1397 ms; rtx+frtx=4 ab=1 txf=0 mrxd=10057 (loss-phase drops so far 5625) blocks st=0 st=0
+21:27:26 cycle 625 ok in 1406 ms; rtx+frtx=4 ab=1 txf=0 mrxd=10066 (loss-phase drops so far 5634) blocks st=0 st=0
+21:27:28 cycle 626 ok in 1418 ms; rtx+frtx=4 ab=1 txf=0 mrxd=10075 (loss-phase drops so far 5643) blocks st=0 st=0
+21:27:29 cycle 627 ok in 1452 ms; rtx+frtx=4 ab=1 txf=0 mrxd=10084 (loss-phase drops so far 5652) blocks st=0 st=0
+21:27:31 cycle 628 ok in 1459 ms; rtx+frtx=4 ab=1 txf=0 mrxd=10093 (loss-phase drops so far 5661) blocks st=0 st=0
+21:27:32 cycle 629 ok in 1393 ms; rtx+frtx=4 ab=1 txf=0 mrxd=10102 (loss-phase drops so far 5670) blocks st=0 st=0
+21:27:33 cycle 630 ok in 1425 ms; rtx+frtx=4 ab=1 txf=0 mrxd=10111 (loss-phase drops so far 5679) blocks st=0 st=0
+21:27:35 cycle 631 ok in 1382 ms; rtx+frtx=4 ab=1 txf=0 mrxd=10120 (loss-phase drops so far 5688) blocks st=0 st=0
+21:27:36 cycle 632 ok in 1420 ms; rtx+frtx=4 ab=1 txf=0 mrxd=10129 (loss-phase drops so far 5697) blocks st=0 st=0
+21:27:38 cycle 633 ok in 1427 ms; rtx+frtx=4 ab=1 txf=0 mrxd=10138 (loss-phase drops so far 5706) blocks st=0 st=0
+21:27:39 cycle 634 ok in 1465 ms; rtx+frtx=4 ab=1 txf=0 mrxd=10147 (loss-phase drops so far 5715) blocks st=0 st=0
+21:27:41 cycle 635 ok in 1411 ms; rtx+frtx=4 ab=1 txf=0 mrxd=10156 (loss-phase drops so far 5724) blocks st=0 st=0
+21:27:42 cycle 636 ok in 1377 ms; rtx+frtx=4 ab=1 txf=0 mrxd=10166 (loss-phase drops so far 5734) blocks st=0 st=0
+21:27:43 cycle 637 ok in 1422 ms; rtx+frtx=4 ab=1 txf=0 mrxd=10176 (loss-phase drops so far 5744) blocks st=0 st=0
+21:27:45 cycle 638 ok in 1380 ms; rtx+frtx=4 ab=1 txf=0 mrxd=10185 (loss-phase drops so far 5753) blocks st=0 st=0
+21:27:46 cycle 639 ok in 1411 ms; rtx+frtx=4 ab=1 txf=0 mrxd=10194 (loss-phase drops so far 5762) blocks st=0 st=0
+21:27:48 cycle 640 ok in 1446 ms; rtx+frtx=4 ab=1 txf=0 mrxd=10203 (loss-phase drops so far 5771) blocks st=0 st=0
+21:27:49 cycle 641 ok in 1437 ms; rtx+frtx=4 ab=1 txf=0 mrxd=10212 (loss-phase drops so far 5780) blocks st=0 st=0
+21:27:51 cycle 642 ok in 1521 ms; rtx+frtx=4 ab=1 txf=0 mrxd=10221 (loss-phase drops so far 5789) blocks st=0 st=0
+21:27:52 cycle 643 ok in 1375 ms; rtx+frtx=4 ab=1 txf=0 mrxd=10230 (loss-phase drops so far 5798) blocks st=0 st=0
+21:27:53 cycle 644 ok in 1366 ms; rtx+frtx=4 ab=1 txf=0 mrxd=10239 (loss-phase drops so far 5807) blocks st=0 st=0
+21:27:55 cycle 645 ok in 1367 ms; rtx+frtx=4 ab=1 txf=0 mrxd=10248 (loss-phase drops so far 5816) blocks st=0 st=0
+21:27:56 cycle 646 ok in 1374 ms; rtx+frtx=4 ab=1 txf=0 mrxd=10257 (loss-phase drops so far 5825) blocks st=0 st=0
+21:27:58 cycle 647 ok in 1367 ms; rtx+frtx=4 ab=1 txf=0 mrxd=10266 (loss-phase drops so far 5834) blocks st=0 st=0
+21:27:59 cycle 648 ok in 1421 ms; rtx+frtx=4 ab=1 txf=0 mrxd=10275 (loss-phase drops so far 5843) blocks st=0 st=0
+21:28:00 cycle 649 ok in 1377 ms; rtx+frtx=4 ab=1 txf=0 mrxd=10284 (loss-phase drops so far 5852) blocks st=0 st=0
+21:28:02 cycle 650 ok in 1371 ms; rtx+frtx=4 ab=1 txf=0 mrxd=10293 (loss-phase drops so far 5861) blocks st=0 st=0
+21:28:03 cycle 651 ok in 1357 ms; rtx+frtx=4 ab=1 txf=0 mrxd=10302 (loss-phase drops so far 5870) blocks st=0 st=0
+21:28:05 cycle 652 ok in 1423 ms; rtx+frtx=4 ab=1 txf=0 mrxd=10311 (loss-phase drops so far 5879) blocks st=0 st=0
+21:28:06 cycle 653 ok in 1344 ms; rtx+frtx=4 ab=1 txf=0 mrxd=10320 (loss-phase drops so far 5888) blocks st=0 st=0
+21:28:07 cycle 654 ok in 1371 ms; rtx+frtx=4 ab=1 txf=0 mrxd=10329 (loss-phase drops so far 5897) blocks st=0 st=0
+21:28:09 cycle 655 ok in 1355 ms; rtx+frtx=4 ab=1 txf=0 mrxd=10338 (loss-phase drops so far 5906) blocks st=0 st=0
+21:28:10 cycle 656 ok in 1348 ms; rtx+frtx=4 ab=1 txf=0 mrxd=10348 (loss-phase drops so far 5916) blocks st=0 st=0
+21:28:11 cycle 657 ok in 1366 ms; rtx+frtx=4 ab=1 txf=0 mrxd=10357 (loss-phase drops so far 5925) blocks st=0 st=0
+21:28:13 cycle 658 ok in 1369 ms; rtx+frtx=4 ab=1 txf=0 mrxd=10366 (loss-phase drops so far 5934) blocks st=0 st=0
+21:28:14 cycle 659 ok in 1352 ms; rtx+frtx=4 ab=1 txf=0 mrxd=10375 (loss-phase drops so far 5943) blocks st=0 st=0
+21:28:16 cycle 660 ok in 1344 ms; rtx+frtx=4 ab=1 txf=0 mrxd=10384 (loss-phase drops so far 5952) blocks st=0 st=0
+21:28:17 cycle 661 ok in 1408 ms; rtx+frtx=4 ab=1 txf=0 mrxd=10393 (loss-phase drops so far 5961) blocks st=0 st=0
+21:28:18 cycle 662 ok in 1360 ms; rtx+frtx=4 ab=1 txf=0 mrxd=10402 (loss-phase drops so far 5970) blocks st=0 st=0
+21:28:20 cycle 663 ok in 1373 ms; rtx+frtx=4 ab=1 txf=0 mrxd=10411 (loss-phase drops so far 5979) blocks st=0 st=0
+21:28:21 cycle 664 ok in 1399 ms; rtx+frtx=4 ab=1 txf=0 mrxd=10420 (loss-phase drops so far 5988) blocks st=0 st=0
+21:28:23 cycle 665 ok in 1369 ms; rtx+frtx=4 ab=1 txf=0 mrxd=10429 (loss-phase drops so far 5997) blocks st=0 st=0
+21:28:24 cycle 666 ok in 1391 ms; rtx+frtx=4 ab=1 txf=0 mrxd=10438 (loss-phase drops so far 6006) blocks st=0 st=0
+21:28:25 cycle 667 ok in 1378 ms; rtx+frtx=4 ab=1 txf=0 mrxd=10447 (loss-phase drops so far 6015) blocks st=0 st=0
+21:28:27 cycle 668 ok in 1350 ms; rtx+frtx=4 ab=1 txf=0 mrxd=10456 (loss-phase drops so far 6024) blocks st=0 st=0
+21:28:28 cycle 669 ok in 1331 ms; rtx+frtx=4 ab=1 txf=0 mrxd=10465 (loss-phase drops so far 6033) blocks st=0 st=0
+21:28:29 cycle 670 ok in 1376 ms; rtx+frtx=4 ab=1 txf=0 mrxd=10474 (loss-phase drops so far 6042) blocks st=0 st=0
+21:28:31 cycle 671 ok in 1422 ms; rtx+frtx=4 ab=1 txf=0 mrxd=10483 (loss-phase drops so far 6051) blocks st=0 st=0
+21:28:32 cycle 672 ok in 1386 ms; rtx+frtx=4 ab=1 txf=0 mrxd=10492 (loss-phase drops so far 6060) blocks st=0 st=0
+21:28:34 cycle 673 ok in 1362 ms; rtx+frtx=4 ab=1 txf=0 mrxd=10501 (loss-phase drops so far 6069) blocks st=0 st=0
+21:28:35 cycle 674 ok in 1348 ms; rtx+frtx=4 ab=1 txf=0 mrxd=10510 (loss-phase drops so far 6078) blocks st=0 st=0
+21:28:36 cycle 675 ok in 1361 ms; rtx+frtx=4 ab=1 txf=0 mrxd=10519 (loss-phase drops so far 6087) blocks st=0 st=0
+21:28:38 cycle 676 ok in 1467 ms; rtx+frtx=4 ab=1 txf=0 mrxd=10528 (loss-phase drops so far 6096) blocks st=0 st=0
+21:28:39 cycle 677 ok in 1342 ms; rtx+frtx=4 ab=1 txf=0 mrxd=10537 (loss-phase drops so far 6105) blocks st=0 st=0
+21:28:41 cycle 678 ok in 1361 ms; rtx+frtx=4 ab=1 txf=0 mrxd=10546 (loss-phase drops so far 6114) blocks st=0 st=0
+21:28:42 cycle 679 ok in 1366 ms; rtx+frtx=4 ab=1 txf=0 mrxd=10555 (loss-phase drops so far 6123) blocks st=0 st=0
+21:28:43 cycle 680 ok in 1345 ms; rtx+frtx=4 ab=1 txf=0 mrxd=10564 (loss-phase drops so far 6132) blocks st=0 st=0
+21:28:45 cycle 681 ok in 1321 ms; rtx+frtx=4 ab=1 txf=0 mrxd=10573 (loss-phase drops so far 6141) blocks st=0 st=0
+21:28:46 cycle 682 ok in 1366 ms; rtx+frtx=4 ab=1 txf=0 mrxd=10582 (loss-phase drops so far 6150) blocks st=0 st=0
+21:28:47 cycle 683 ok in 1378 ms; rtx+frtx=4 ab=1 txf=0 mrxd=10591 (loss-phase drops so far 6159) blocks st=0 st=0
+21:28:49 cycle 684 ok in 1399 ms; rtx+frtx=4 ab=1 txf=0 mrxd=10600 (loss-phase drops so far 6168) blocks st=0 st=0
+21:28:50 cycle 685 ok in 1372 ms; rtx+frtx=4 ab=1 txf=0 mrxd=10609 (loss-phase drops so far 6177) blocks st=0 st=0
+21:28:52 cycle 686 ok in 1382 ms; rtx+frtx=4 ab=1 txf=0 mrxd=10618 (loss-phase drops so far 6186) blocks st=0 st=0
+21:28:53 cycle 687 ok in 1359 ms; rtx+frtx=4 ab=1 txf=0 mrxd=10627 (loss-phase drops so far 6195) blocks st=0 st=0
+21:28:55 cycle 688 ok in 1642 ms; rtx+frtx=4 ab=1 txf=0 mrxd=10636 (loss-phase drops so far 6204) blocks st=0 st=0
+21:28:56 cycle 689 ok in 1375 ms; rtx+frtx=4 ab=1 txf=0 mrxd=10645 (loss-phase drops so far 6213) blocks st=0 st=0
+21:28:57 cycle 690 ok in 1399 ms; rtx+frtx=4 ab=1 txf=0 mrxd=10654 (loss-phase drops so far 6222) blocks st=0 st=0
+21:28:59 cycle 691 ok in 1347 ms; rtx+frtx=4 ab=1 txf=0 mrxd=10663 (loss-phase drops so far 6231) blocks st=0 st=0
+21:29:00 cycle 692 ok in 1384 ms; rtx+frtx=4 ab=1 txf=0 mrxd=10672 (loss-phase drops so far 6240) blocks st=0 st=0
+21:29:02 cycle 693 ok in 1350 ms; rtx+frtx=4 ab=1 txf=0 mrxd=10681 (loss-phase drops so far 6249) blocks st=0 st=0
+21:29:03 cycle 694 ok in 1390 ms; rtx+frtx=4 ab=1 txf=0 mrxd=10690 (loss-phase drops so far 6258) blocks st=0 st=0
+21:29:04 cycle 695 ok in 1389 ms; rtx+frtx=4 ab=1 txf=0 mrxd=10699 (loss-phase drops so far 6267) blocks st=0 st=0
+21:29:06 cycle 696 ok in 1359 ms; rtx+frtx=4 ab=1 txf=0 mrxd=10708 (loss-phase drops so far 6276) blocks st=0 st=0
+21:29:07 cycle 697 ok in 1380 ms; rtx+frtx=4 ab=1 txf=0 mrxd=10717 (loss-phase drops so far 6285) blocks st=0 st=0
+21:29:09 cycle 698 ok in 1360 ms; rtx+frtx=4 ab=1 txf=0 mrxd=10726 (loss-phase drops so far 6294) blocks st=0 st=0
+21:29:10 cycle 699 ok in 1382 ms; rtx+frtx=4 ab=1 txf=0 mrxd=10735 (loss-phase drops so far 6303) blocks st=0 st=0
+21:29:11 cycle 700 ok in 1434 ms; rtx+frtx=4 ab=1 txf=0 mrxd=10744 (loss-phase drops so far 6312) blocks st=0 st=0
+21:29:13 cycle 701 ok in 1329 ms; rtx+frtx=4 ab=1 txf=0 mrxd=10753 (loss-phase drops so far 6321) blocks st=0 st=0
+21:29:14 cycle 702 ok in 1386 ms; rtx+frtx=4 ab=1 txf=0 mrxd=10762 (loss-phase drops so far 6330) blocks st=0 st=0
+21:29:15 cycle 703 ok in 1347 ms; rtx+frtx=4 ab=1 txf=0 mrxd=10771 (loss-phase drops so far 6339) blocks st=0 st=0
+21:29:17 cycle 704 ok in 1325 ms; rtx+frtx=4 ab=1 txf=0 mrxd=10780 (loss-phase drops so far 6348) blocks st=0 st=0
+21:29:18 cycle 705 ok in 1345 ms; rtx+frtx=4 ab=1 txf=0 mrxd=10789 (loss-phase drops so far 6357) blocks st=0 st=0
+21:29:20 cycle 706 ok in 1362 ms; rtx+frtx=4 ab=1 txf=0 mrxd=10798 (loss-phase drops so far 6366) blocks st=0 st=0
+21:29:21 cycle 707 ok in 1383 ms; rtx+frtx=4 ab=1 txf=0 mrxd=10807 (loss-phase drops so far 6375) blocks st=0 st=0
+21:29:22 cycle 708 ok in 1344 ms; rtx+frtx=4 ab=1 txf=0 mrxd=10816 (loss-phase drops so far 6384) blocks st=0 st=0
+21:29:24 cycle 709 ok in 1376 ms; rtx+frtx=4 ab=1 txf=0 mrxd=10825 (loss-phase drops so far 6393) blocks st=0 st=0
+21:29:25 cycle 710 ok in 1353 ms; rtx+frtx=4 ab=1 txf=0 mrxd=10834 (loss-phase drops so far 6402) blocks st=0 st=0
+21:29:26 cycle 711 ok in 1329 ms; rtx+frtx=4 ab=1 txf=0 mrxd=10843 (loss-phase drops so far 6411) blocks st=0 st=0
+21:29:28 cycle 712 ok in 1348 ms; rtx+frtx=4 ab=1 txf=0 mrxd=10852 (loss-phase drops so far 6420) blocks st=0 st=0
+21:29:29 cycle 713 ok in 1386 ms; rtx+frtx=4 ab=1 txf=0 mrxd=10861 (loss-phase drops so far 6429) blocks st=0 st=0
+21:29:31 cycle 714 ok in 1420 ms; rtx+frtx=4 ab=1 txf=0 mrxd=10870 (loss-phase drops so far 6438) blocks st=0 st=0
+21:29:32 cycle 715 ok in 1356 ms; rtx+frtx=4 ab=1 txf=0 mrxd=10879 (loss-phase drops so far 6447) blocks st=0 st=0
+21:29:33 cycle 716 ok in 1382 ms; rtx+frtx=4 ab=1 txf=0 mrxd=10888 (loss-phase drops so far 6456) blocks st=0 st=0
+21:29:35 cycle 717 ok in 1399 ms; rtx+frtx=4 ab=1 txf=0 mrxd=10897 (loss-phase drops so far 6465) blocks st=0 st=0
+21:29:36 cycle 718 ok in 1381 ms; rtx+frtx=4 ab=1 txf=0 mrxd=10906 (loss-phase drops so far 6474) blocks st=0 st=0
+21:29:38 cycle 719 ok in 1404 ms; rtx+frtx=4 ab=1 txf=0 mrxd=10915 (loss-phase drops so far 6483) blocks st=0 st=0
+21:29:39 cycle 720 ok in 1376 ms; rtx+frtx=4 ab=1 txf=0 mrxd=10924 (loss-phase drops so far 6492) blocks st=0 st=0
+21:29:40 cycle 721 ok in 1444 ms; rtx+frtx=4 ab=1 txf=0 mrxd=10933 (loss-phase drops so far 6501) blocks st=0 st=0
+21:29:42 cycle 722 ok in 1361 ms; rtx+frtx=4 ab=1 txf=0 mrxd=10942 (loss-phase drops so far 6510) blocks st=0 st=0
+21:29:43 cycle 723 ok in 1416 ms; rtx+frtx=4 ab=1 txf=0 mrxd=10951 (loss-phase drops so far 6519) blocks st=0 st=0
+21:29:45 cycle 724 ok in 1336 ms; rtx+frtx=4 ab=1 txf=0 mrxd=10960 (loss-phase drops so far 6528) blocks st=0 st=0
+21:29:46 cycle 725 ok in 1350 ms; rtx+frtx=4 ab=1 txf=0 mrxd=10969 (loss-phase drops so far 6537) blocks st=0 st=0
+21:29:47 cycle 726 ok in 1343 ms; rtx+frtx=4 ab=1 txf=0 mrxd=10978 (loss-phase drops so far 6546) blocks st=0 st=0
+21:29:49 cycle 727 ok in 1352 ms; rtx+frtx=4 ab=1 txf=0 mrxd=10987 (loss-phase drops so far 6555) blocks st=0 st=0
+21:29:50 cycle 728 ok in 1339 ms; rtx+frtx=4 ab=1 txf=0 mrxd=10996 (loss-phase drops so far 6564) blocks st=0 st=0
+21:29:51 cycle 729 ok in 1380 ms; rtx+frtx=4 ab=1 txf=0 mrxd=11005 (loss-phase drops so far 6573) blocks st=0 st=0
+21:29:53 cycle 730 ok in 1335 ms; rtx+frtx=4 ab=1 txf=0 mrxd=11014 (loss-phase drops so far 6582) blocks st=0 st=0
+21:29:54 cycle 731 ok in 1358 ms; rtx+frtx=4 ab=1 txf=0 mrxd=11023 (loss-phase drops so far 6591) blocks st=0 st=0
+21:29:55 cycle 732 ok in 1362 ms; rtx+frtx=4 ab=1 txf=0 mrxd=11032 (loss-phase drops so far 6600) blocks st=0 st=0
+21:29:57 cycle 733 ok in 1344 ms; rtx+frtx=4 ab=1 txf=0 mrxd=11041 (loss-phase drops so far 6609) blocks st=0 st=0
+21:29:58 cycle 734 ok in 1366 ms; rtx+frtx=4 ab=1 txf=0 mrxd=11050 (loss-phase drops so far 6618) blocks st=0 st=0
+21:30:00 cycle 735 ok in 1351 ms; rtx+frtx=4 ab=1 txf=0 mrxd=11059 (loss-phase drops so far 6627) blocks st=0 st=0
+21:30:01 cycle 736 ok in 1364 ms; rtx+frtx=4 ab=1 txf=0 mrxd=11068 (loss-phase drops so far 6636) blocks st=0 st=0
+21:30:02 cycle 737 ok in 1344 ms; rtx+frtx=4 ab=1 txf=0 mrxd=11077 (loss-phase drops so far 6645) blocks st=0 st=0
+21:30:04 cycle 738 ok in 1368 ms; rtx+frtx=4 ab=1 txf=0 mrxd=11086 (loss-phase drops so far 6654) blocks st=0 st=0
+21:30:05 cycle 739 ok in 1333 ms; rtx+frtx=4 ab=1 txf=0 mrxd=11096 (loss-phase drops so far 6664) blocks st=0 st=0
+21:30:06 cycle 740 ok in 1421 ms; rtx+frtx=4 ab=1 txf=0 mrxd=11105 (loss-phase drops so far 6673) blocks st=0 st=0
+21:30:08 cycle 741 ok in 1351 ms; rtx+frtx=4 ab=1 txf=0 mrxd=11114 (loss-phase drops so far 6682) blocks st=0 st=0
+21:30:09 cycle 742 ok in 1368 ms; rtx+frtx=4 ab=1 txf=0 mrxd=11123 (loss-phase drops so far 6691) blocks st=0 st=0
+21:30:10 cycle 743 ok in 1357 ms; rtx+frtx=4 ab=1 txf=0 mrxd=11132 (loss-phase drops so far 6700) blocks st=0 st=0
+21:30:12 cycle 744 ok in 1347 ms; rtx+frtx=4 ab=1 txf=0 mrxd=11141 (loss-phase drops so far 6709) blocks st=0 st=0
+21:30:13 cycle 745 ok in 1415 ms; rtx+frtx=4 ab=1 txf=0 mrxd=11150 (loss-phase drops so far 6718) blocks st=0 st=0
+21:30:15 cycle 746 ok in 1342 ms; rtx+frtx=4 ab=1 txf=0 mrxd=11159 (loss-phase drops so far 6727) blocks st=0 st=0
+21:30:16 cycle 747 ok in 1336 ms; rtx+frtx=4 ab=1 txf=0 mrxd=11169 (loss-phase drops so far 6736) blocks st=0 st=0
+21:30:16   note: 1 MAC drop(s) outside the loss phase so far in 747 cycles
+21:30:17 cycle 748 ok in 1374 ms; rtx+frtx=4 ab=1 txf=0 mrxd=11178 (loss-phase drops so far 6745) blocks st=0 st=0
+21:30:17   note: 1 MAC drop(s) outside the loss phase so far in 748 cycles
+21:30:19 cycle 749 ok in 1335 ms; rtx+frtx=4 ab=1 txf=0 mrxd=11187 (loss-phase drops so far 6754) blocks st=0 st=0
+21:30:19   note: 1 MAC drop(s) outside the loss phase so far in 749 cycles
+21:30:20 cycle 750 ok in 1334 ms; rtx+frtx=4 ab=1 txf=0 mrxd=11196 (loss-phase drops so far 6763) blocks st=0 st=0
+21:30:20   note: 1 MAC drop(s) outside the loss phase so far in 750 cycles
+21:30:21 cycle 751 ok in 1391 ms; rtx+frtx=4 ab=1 txf=0 mrxd=11205 (loss-phase drops so far 6772) blocks st=0 st=0
+21:30:21   note: 1 MAC drop(s) outside the loss phase so far in 751 cycles
+21:30:23 cycle 752 ok in 1337 ms; rtx+frtx=4 ab=1 txf=0 mrxd=11214 (loss-phase drops so far 6781) blocks st=0 st=0
+21:30:23   note: 1 MAC drop(s) outside the loss phase so far in 752 cycles
+21:30:24 cycle 753 ok in 1339 ms; rtx+frtx=4 ab=1 txf=0 mrxd=11223 (loss-phase drops so far 6790) blocks st=0 st=0
+21:30:24   note: 1 MAC drop(s) outside the loss phase so far in 753 cycles
+21:30:26 cycle 754 ok in 1340 ms; rtx+frtx=4 ab=1 txf=0 mrxd=11232 (loss-phase drops so far 6799) blocks st=0 st=0
+21:30:26   note: 1 MAC drop(s) outside the loss phase so far in 754 cycles
+21:30:27 cycle 755 ok in 1382 ms; rtx+frtx=4 ab=1 txf=0 mrxd=11241 (loss-phase drops so far 6808) blocks st=0 st=0
+21:30:27   note: 1 MAC drop(s) outside the loss phase so far in 755 cycles
+21:30:28 cycle 756 ok in 1350 ms; rtx+frtx=4 ab=1 txf=0 mrxd=11250 (loss-phase drops so far 6817) blocks st=0 st=0
+21:30:28   note: 1 MAC drop(s) outside the loss phase so far in 756 cycles
+21:30:30 cycle 757 ok in 1354 ms; rtx+frtx=4 ab=1 txf=0 mrxd=11259 (loss-phase drops so far 6826) blocks st=0 st=0
+21:30:30   note: 1 MAC drop(s) outside the loss phase so far in 757 cycles
+21:30:31 cycle 758 ok in 1357 ms; rtx+frtx=4 ab=1 txf=0 mrxd=11268 (loss-phase drops so far 6835) blocks st=0 st=0
+21:30:31   note: 1 MAC drop(s) outside the loss phase so far in 758 cycles
+21:30:32 cycle 759 ok in 1353 ms; rtx+frtx=4 ab=1 txf=0 mrxd=11277 (loss-phase drops so far 6844) blocks st=0 st=0
+21:30:32   note: 1 MAC drop(s) outside the loss phase so far in 759 cycles
+21:30:34 cycle 760 ok in 1400 ms; rtx+frtx=4 ab=1 txf=0 mrxd=11286 (loss-phase drops so far 6853) blocks st=0 st=0
+21:30:34   note: 1 MAC drop(s) outside the loss phase so far in 760 cycles
+21:30:35 cycle 761 ok in 1366 ms; rtx+frtx=4 ab=1 txf=0 mrxd=11295 (loss-phase drops so far 6862) blocks st=0 st=0
+21:30:35   note: 1 MAC drop(s) outside the loss phase so far in 761 cycles
+21:30:37 cycle 762 ok in 1317 ms; rtx+frtx=4 ab=1 txf=0 mrxd=11304 (loss-phase drops so far 6871) blocks st=0 st=0
+21:30:37   note: 1 MAC drop(s) outside the loss phase so far in 762 cycles
+21:30:38 cycle 763 ok in 1351 ms; rtx+frtx=4 ab=1 txf=0 mrxd=11313 (loss-phase drops so far 6880) blocks st=0 st=0
+21:30:38   note: 1 MAC drop(s) outside the loss phase so far in 763 cycles
+21:30:39 cycle 764 ok in 1352 ms; rtx+frtx=4 ab=1 txf=0 mrxd=11322 (loss-phase drops so far 6889) blocks st=0 st=0
+21:30:39   note: 1 MAC drop(s) outside the loss phase so far in 764 cycles
+21:30:41 cycle 765 ok in 1323 ms; rtx+frtx=4 ab=1 txf=0 mrxd=11331 (loss-phase drops so far 6898) blocks st=0 st=0
+21:30:41   note: 1 MAC drop(s) outside the loss phase so far in 765 cycles
+21:30:42 cycle 766 ok in 1328 ms; rtx+frtx=4 ab=1 txf=0 mrxd=11340 (loss-phase drops so far 6907) blocks st=0 st=0
+21:30:42   note: 1 MAC drop(s) outside the loss phase so far in 766 cycles
+21:30:43 cycle 767 ok in 1326 ms; rtx+frtx=4 ab=1 txf=0 mrxd=11349 (loss-phase drops so far 6916) blocks st=0 st=0
+21:30:43   note: 1 MAC drop(s) outside the loss phase so far in 767 cycles
+21:30:45 cycle 768 ok in 1349 ms; rtx+frtx=4 ab=1 txf=0 mrxd=11358 (loss-phase drops so far 6925) blocks st=0 st=0
+21:30:45   note: 1 MAC drop(s) outside the loss phase so far in 768 cycles
+21:30:46 cycle 769 ok in 1375 ms; rtx+frtx=4 ab=1 txf=0 mrxd=11367 (loss-phase drops so far 6934) blocks st=0 st=0
+21:30:46   note: 1 MAC drop(s) outside the loss phase so far in 769 cycles
+21:30:48 cycle 770 ok in 1341 ms; rtx+frtx=4 ab=1 txf=0 mrxd=11376 (loss-phase drops so far 6943) blocks st=0 st=0
+21:30:48   note: 1 MAC drop(s) outside the loss phase so far in 770 cycles
+21:30:49 cycle 771 ok in 1339 ms; rtx+frtx=4 ab=1 txf=0 mrxd=11385 (loss-phase drops so far 6952) blocks st=0 st=0
+21:30:49   note: 1 MAC drop(s) outside the loss phase so far in 771 cycles
+21:30:50 cycle 772 ok in 1346 ms; rtx+frtx=4 ab=1 txf=0 mrxd=11394 (loss-phase drops so far 6961) blocks st=0 st=0
+21:30:50   note: 1 MAC drop(s) outside the loss phase so far in 772 cycles
+21:30:52 cycle 773 ok in 1340 ms; rtx+frtx=4 ab=1 txf=0 mrxd=11403 (loss-phase drops so far 6970) blocks st=0 st=0
+21:30:52   note: 1 MAC drop(s) outside the loss phase so far in 773 cycles
+21:30:53 cycle 774 ok in 1380 ms; rtx+frtx=4 ab=1 txf=0 mrxd=11412 (loss-phase drops so far 6979) blocks st=0 st=0
+21:30:53   note: 1 MAC drop(s) outside the loss phase so far in 774 cycles
+21:30:54 cycle 775 ok in 1357 ms; rtx+frtx=4 ab=1 txf=0 mrxd=11421 (loss-phase drops so far 6988) blocks st=0 st=0
+21:30:54   note: 1 MAC drop(s) outside the loss phase so far in 775 cycles
+21:30:56 cycle 776 ok in 1384 ms; rtx+frtx=4 ab=1 txf=0 mrxd=11430 (loss-phase drops so far 6997) blocks st=0 st=0
+21:30:56   note: 1 MAC drop(s) outside the loss phase so far in 776 cycles
+21:30:57 cycle 777 ok in 1338 ms; rtx+frtx=4 ab=1 txf=0 mrxd=11439 (loss-phase drops so far 7006) blocks st=0 st=0
+21:30:57   note: 1 MAC drop(s) outside the loss phase so far in 777 cycles
+21:30:59 cycle 778 ok in 1368 ms; rtx+frtx=4 ab=1 txf=0 mrxd=11448 (loss-phase drops so far 7015) blocks st=0 st=0
+21:30:59   note: 1 MAC drop(s) outside the loss phase so far in 778 cycles
+21:31:00 cycle 779 ok in 1367 ms; rtx+frtx=4 ab=1 txf=0 mrxd=11457 (loss-phase drops so far 7024) blocks st=0 st=0
+21:31:00   note: 1 MAC drop(s) outside the loss phase so far in 779 cycles
+21:31:01 cycle 780 ok in 1366 ms; rtx+frtx=4 ab=1 txf=0 mrxd=11467 (loss-phase drops so far 7034) blocks st=0 st=0
+21:31:01   note: 1 MAC drop(s) outside the loss phase so far in 780 cycles
+21:31:03 cycle 781 ok in 1377 ms; rtx+frtx=4 ab=1 txf=0 mrxd=11476 (loss-phase drops so far 7043) blocks st=0 st=0
+21:31:03   note: 1 MAC drop(s) outside the loss phase so far in 781 cycles
+21:31:04 cycle 782 ok in 1335 ms; rtx+frtx=4 ab=1 txf=0 mrxd=11485 (loss-phase drops so far 7052) blocks st=0 st=0
+21:31:04   note: 1 MAC drop(s) outside the loss phase so far in 782 cycles
+21:31:05 cycle 783 ok in 1347 ms; rtx+frtx=4 ab=1 txf=0 mrxd=11494 (loss-phase drops so far 7061) blocks st=0 st=0
+21:31:05   note: 1 MAC drop(s) outside the loss phase so far in 783 cycles
+21:31:07 cycle 784 ok in 1379 ms; rtx+frtx=4 ab=1 txf=0 mrxd=11503 (loss-phase drops so far 7070) blocks st=0 st=0
+21:31:07   note: 1 MAC drop(s) outside the loss phase so far in 784 cycles
+21:31:08 cycle 785 ok in 1338 ms; rtx+frtx=4 ab=1 txf=0 mrxd=11512 (loss-phase drops so far 7079) blocks st=0 st=0
+21:31:08   note: 1 MAC drop(s) outside the loss phase so far in 785 cycles
+21:31:10 cycle 786 ok in 1371 ms; rtx+frtx=4 ab=1 txf=0 mrxd=11521 (loss-phase drops so far 7088) blocks st=0 st=0
+21:31:10   note: 1 MAC drop(s) outside the loss phase so far in 786 cycles
+21:31:11 cycle 787 ok in 1385 ms; rtx+frtx=4 ab=1 txf=0 mrxd=11530 (loss-phase drops so far 7097) blocks st=0 st=0
+21:31:11   note: 1 MAC drop(s) outside the loss phase so far in 787 cycles
+21:31:12 cycle 788 ok in 1378 ms; rtx+frtx=4 ab=1 txf=0 mrxd=11539 (loss-phase drops so far 7106) blocks st=0 st=0
+21:31:12   note: 1 MAC drop(s) outside the loss phase so far in 788 cycles
+21:31:14 cycle 789 ok in 1376 ms; rtx+frtx=4 ab=1 txf=0 mrxd=11548 (loss-phase drops so far 7115) blocks st=0 st=0
+21:31:14   note: 1 MAC drop(s) outside the loss phase so far in 789 cycles
+21:31:15 cycle 790 ok in 1356 ms; rtx+frtx=4 ab=1 txf=0 mrxd=11557 (loss-phase drops so far 7124) blocks st=0 st=0
+21:31:15   note: 1 MAC drop(s) outside the loss phase so far in 790 cycles
+21:31:17 cycle 791 ok in 1354 ms; rtx+frtx=4 ab=1 txf=0 mrxd=11566 (loss-phase drops so far 7133) blocks st=0 st=0
+21:31:17   note: 1 MAC drop(s) outside the loss phase so far in 791 cycles
+21:31:18 cycle 792 ok in 1343 ms; rtx+frtx=4 ab=1 txf=0 mrxd=11575 (loss-phase drops so far 7142) blocks st=0 st=0
+21:31:18   note: 1 MAC drop(s) outside the loss phase so far in 792 cycles
+21:31:19 cycle 793 ok in 1335 ms; rtx+frtx=4 ab=1 txf=0 mrxd=11584 (loss-phase drops so far 7151) blocks st=0 st=0
+21:31:19   note: 1 MAC drop(s) outside the loss phase so far in 793 cycles
+21:31:21 cycle 794 ok in 1360 ms; rtx+frtx=4 ab=1 txf=0 mrxd=11593 (loss-phase drops so far 7160) blocks st=0 st=0
+21:31:21   note: 1 MAC drop(s) outside the loss phase so far in 794 cycles
+21:31:22 cycle 795 ok in 1340 ms; rtx+frtx=4 ab=1 txf=0 mrxd=11602 (loss-phase drops so far 7169) blocks st=0 st=0
+21:31:22   note: 1 MAC drop(s) outside the loss phase so far in 795 cycles
+21:31:23 cycle 796 ok in 1332 ms; rtx+frtx=4 ab=1 txf=0 mrxd=11611 (loss-phase drops so far 7178) blocks st=0 st=0
+21:31:23   note: 1 MAC drop(s) outside the loss phase so far in 796 cycles
+21:31:25 cycle 797 ok in 1382 ms; rtx+frtx=4 ab=1 txf=0 mrxd=11620 (loss-phase drops so far 7187) blocks st=0 st=0
+21:31:25   note: 1 MAC drop(s) outside the loss phase so far in 797 cycles
+21:31:26 cycle 798 ok in 1339 ms; rtx+frtx=4 ab=1 txf=0 mrxd=11629 (loss-phase drops so far 7196) blocks st=0 st=0
+21:31:26   note: 1 MAC drop(s) outside the loss phase so far in 798 cycles
+21:31:28 cycle 799 ok in 1362 ms; rtx+frtx=4 ab=1 txf=0 mrxd=11638 (loss-phase drops so far 7205) blocks st=0 st=0
+21:31:28   note: 1 MAC drop(s) outside the loss phase so far in 799 cycles
+21:31:29 cycle 800 ok in 1396 ms; rtx+frtx=4 ab=1 txf=0 mrxd=11647 (loss-phase drops so far 7214) blocks st=0 st=0
+21:31:29   note: 1 MAC drop(s) outside the loss phase so far in 800 cycles
+21:31:30 cycle 801 ok in 1350 ms; rtx+frtx=4 ab=1 txf=0 mrxd=11656 (loss-phase drops so far 7223) blocks st=0 st=0
+21:31:30   note: 1 MAC drop(s) outside the loss phase so far in 801 cycles
+21:31:32 cycle 802 ok in 1395 ms; rtx+frtx=4 ab=1 txf=0 mrxd=11665 (loss-phase drops so far 7232) blocks st=0 st=0
+21:31:32   note: 1 MAC drop(s) outside the loss phase so far in 802 cycles
+21:31:33 cycle 803 ok in 1324 ms; rtx+frtx=4 ab=1 txf=0 mrxd=11674 (loss-phase drops so far 7241) blocks st=0 st=0
+21:31:33   note: 1 MAC drop(s) outside the loss phase so far in 803 cycles
+21:31:35 cycle 804 ok in 1380 ms; rtx+frtx=4 ab=1 txf=0 mrxd=11683 (loss-phase drops so far 7250) blocks st=0 st=0
+21:31:35   note: 1 MAC drop(s) outside the loss phase so far in 804 cycles
+21:31:36 cycle 805 ok in 1330 ms; rtx+frtx=4 ab=1 txf=0 mrxd=11692 (loss-phase drops so far 7259) blocks st=0 st=0
+21:31:36   note: 1 MAC drop(s) outside the loss phase so far in 805 cycles
+21:31:37 cycle 806 ok in 1379 ms; rtx+frtx=4 ab=1 txf=0 mrxd=11701 (loss-phase drops so far 7268) blocks st=0 st=0
+21:31:37   note: 1 MAC drop(s) outside the loss phase so far in 806 cycles
+21:31:39 cycle 807 ok in 1322 ms; rtx+frtx=4 ab=1 txf=0 mrxd=11710 (loss-phase drops so far 7277) blocks st=0 st=0
+21:31:39   note: 1 MAC drop(s) outside the loss phase so far in 807 cycles
+21:31:40 cycle 808 ok in 1332 ms; rtx+frtx=4 ab=1 txf=0 mrxd=11719 (loss-phase drops so far 7286) blocks st=0 st=0
+21:31:40   note: 1 MAC drop(s) outside the loss phase so far in 808 cycles
+21:31:41 cycle 809 ok in 1390 ms; rtx+frtx=4 ab=1 txf=0 mrxd=11728 (loss-phase drops so far 7295) blocks st=0 st=0
+21:31:41   note: 1 MAC drop(s) outside the loss phase so far in 809 cycles
+21:31:43 cycle 810 ok in 1345 ms; rtx+frtx=4 ab=1 txf=0 mrxd=11737 (loss-phase drops so far 7304) blocks st=0 st=0
+21:31:43   note: 1 MAC drop(s) outside the loss phase so far in 810 cycles
+21:31:44 cycle 811 ok in 1364 ms; rtx+frtx=4 ab=1 txf=0 mrxd=11746 (loss-phase drops so far 7313) blocks st=0 st=0
+21:31:44   note: 1 MAC drop(s) outside the loss phase so far in 811 cycles
+21:31:46 cycle 812 ok in 1402 ms; rtx+frtx=4 ab=1 txf=0 mrxd=11755 (loss-phase drops so far 7322) blocks st=0 st=0
+21:31:46   note: 1 MAC drop(s) outside the loss phase so far in 812 cycles
+21:31:47 cycle 813 ok in 1347 ms; rtx+frtx=4 ab=1 txf=0 mrxd=11764 (loss-phase drops so far 7331) blocks st=0 st=0
+21:31:47   note: 1 MAC drop(s) outside the loss phase so far in 813 cycles
+21:31:48 cycle 814 ok in 1420 ms; rtx+frtx=4 ab=1 txf=0 mrxd=11773 (loss-phase drops so far 7340) blocks st=0 st=0
+21:31:48   note: 1 MAC drop(s) outside the loss phase so far in 814 cycles
+21:31:50 cycle 815 ok in 1351 ms; rtx+frtx=4 ab=1 txf=0 mrxd=11782 (loss-phase drops so far 7349) blocks st=0 st=0
+21:31:50   note: 1 MAC drop(s) outside the loss phase so far in 815 cycles
+21:31:51 cycle 816 ok in 1371 ms; rtx+frtx=4 ab=1 txf=0 mrxd=11791 (loss-phase drops so far 7358) blocks st=0 st=0
+21:31:51   note: 1 MAC drop(s) outside the loss phase so far in 816 cycles
+21:31:53 cycle 817 ok in 1394 ms; rtx+frtx=4 ab=1 txf=0 mrxd=11800 (loss-phase drops so far 7367) blocks st=0 st=0
+21:31:53   note: 1 MAC drop(s) outside the loss phase so far in 817 cycles
+21:31:54 cycle 818 ok in 1358 ms; rtx+frtx=4 ab=1 txf=0 mrxd=11809 (loss-phase drops so far 7376) blocks st=0 st=0
+21:31:54   note: 1 MAC drop(s) outside the loss phase so far in 818 cycles
+21:31:55 cycle 819 ok in 1393 ms; rtx+frtx=4 ab=1 txf=0 mrxd=11818 (loss-phase drops so far 7385) blocks st=0 st=0
+21:31:55   note: 1 MAC drop(s) outside the loss phase so far in 819 cycles
+21:31:57 cycle 820 ok in 1320 ms; rtx+frtx=4 ab=1 txf=0 mrxd=11827 (loss-phase drops so far 7394) blocks st=0 st=0
+21:31:57   note: 1 MAC drop(s) outside the loss phase so far in 820 cycles
+21:31:58 cycle 821 ok in 1331 ms; rtx+frtx=4 ab=1 txf=0 mrxd=11836 (loss-phase drops so far 7403) blocks st=0 st=0
+21:31:58   note: 1 MAC drop(s) outside the loss phase so far in 821 cycles
+21:31:59 cycle 822 ok in 1335 ms; rtx+frtx=4 ab=1 txf=0 mrxd=11845 (loss-phase drops so far 7412) blocks st=0 st=0
+21:31:59   note: 1 MAC drop(s) outside the loss phase so far in 822 cycles
+21:32:01 cycle 823 ok in 1324 ms; rtx+frtx=4 ab=1 txf=0 mrxd=11854 (loss-phase drops so far 7421) blocks st=0 st=0
+21:32:01   note: 1 MAC drop(s) outside the loss phase so far in 823 cycles
+21:32:02 cycle 824 ok in 1331 ms; rtx+frtx=4 ab=1 txf=0 mrxd=11863 (loss-phase drops so far 7430) blocks st=0 st=0
+21:32:02   note: 1 MAC drop(s) outside the loss phase so far in 824 cycles
+21:32:03 cycle 825 ok in 1349 ms; rtx+frtx=4 ab=1 txf=0 mrxd=11872 (loss-phase drops so far 7439) blocks st=0 st=0
+21:32:03   note: 1 MAC drop(s) outside the loss phase so far in 825 cycles
+21:32:05 cycle 826 ok in 1335 ms; rtx+frtx=4 ab=1 txf=0 mrxd=11881 (loss-phase drops so far 7448) blocks st=0 st=0
+21:32:05   note: 1 MAC drop(s) outside the loss phase so far in 826 cycles
+21:32:06 cycle 827 ok in 1368 ms; rtx+frtx=4 ab=1 txf=0 mrxd=11890 (loss-phase drops so far 7457) blocks st=0 st=0
+21:32:06   note: 1 MAC drop(s) outside the loss phase so far in 827 cycles
+21:32:08 cycle 828 ok in 1371 ms; rtx+frtx=4 ab=1 txf=0 mrxd=11899 (loss-phase drops so far 7466) blocks st=0 st=0
+21:32:08   note: 1 MAC drop(s) outside the loss phase so far in 828 cycles
+21:32:09 cycle 829 ok in 1354 ms; rtx+frtx=4 ab=1 txf=0 mrxd=11908 (loss-phase drops so far 7475) blocks st=0 st=0
+21:32:09   note: 1 MAC drop(s) outside the loss phase so far in 829 cycles
+21:32:10 cycle 830 ok in 1338 ms; rtx+frtx=4 ab=1 txf=0 mrxd=11917 (loss-phase drops so far 7484) blocks st=0 st=0
+21:32:10   note: 1 MAC drop(s) outside the loss phase so far in 830 cycles
+21:32:12 cycle 831 ok in 1352 ms; rtx+frtx=4 ab=1 txf=0 mrxd=11926 (loss-phase drops so far 7493) blocks st=0 st=0
+21:32:12   note: 1 MAC drop(s) outside the loss phase so far in 831 cycles
+21:32:13 cycle 832 ok in 1368 ms; rtx+frtx=4 ab=1 txf=0 mrxd=11935 (loss-phase drops so far 7502) blocks st=0 st=0
+21:32:13   note: 1 MAC drop(s) outside the loss phase so far in 832 cycles
+21:32:14 cycle 833 ok in 1378 ms; rtx+frtx=4 ab=1 txf=0 mrxd=11944 (loss-phase drops so far 7511) blocks st=0 st=0
+21:32:14   note: 1 MAC drop(s) outside the loss phase so far in 833 cycles
+21:32:16 cycle 834 ok in 1369 ms; rtx+frtx=4 ab=1 txf=0 mrxd=11953 (loss-phase drops so far 7520) blocks st=0 st=0
+21:32:16   note: 1 MAC drop(s) outside the loss phase so far in 834 cycles
+21:32:17 cycle 835 ok in 1399 ms; rtx+frtx=4 ab=1 txf=0 mrxd=11962 (loss-phase drops so far 7529) blocks st=0 st=0
+21:32:17   note: 1 MAC drop(s) outside the loss phase so far in 835 cycles
+21:32:19 cycle 836 ok in 1379 ms; rtx+frtx=4 ab=1 txf=0 mrxd=11971 (loss-phase drops so far 7538) blocks st=0 st=0
+21:32:19   note: 1 MAC drop(s) outside the loss phase so far in 836 cycles
+21:32:20 cycle 837 ok in 1355 ms; rtx+frtx=4 ab=1 txf=0 mrxd=11980 (loss-phase drops so far 7547) blocks st=0 st=0
+21:32:20   note: 1 MAC drop(s) outside the loss phase so far in 837 cycles
+21:32:21 cycle 838 ok in 1348 ms; rtx+frtx=4 ab=1 txf=0 mrxd=11989 (loss-phase drops so far 7556) blocks st=0 st=0
+21:32:21   note: 1 MAC drop(s) outside the loss phase so far in 838 cycles
+21:32:23 cycle 839 ok in 1404 ms; rtx+frtx=4 ab=1 txf=0 mrxd=11998 (loss-phase drops so far 7565) blocks st=0 st=0
+21:32:23   note: 1 MAC drop(s) outside the loss phase so far in 839 cycles
+21:32:24 cycle 840 ok in 1365 ms; rtx+frtx=4 ab=1 txf=0 mrxd=12007 (loss-phase drops so far 7574) blocks st=0 st=0
+21:32:24   note: 1 MAC drop(s) outside the loss phase so far in 840 cycles
+21:32:26 cycle 841 ok in 1388 ms; rtx+frtx=4 ab=1 txf=0 mrxd=12016 (loss-phase drops so far 7583) blocks st=0 st=0
+21:32:26   note: 1 MAC drop(s) outside the loss phase so far in 841 cycles
+21:32:27 cycle 842 ok in 1366 ms; rtx+frtx=4 ab=1 txf=0 mrxd=12025 (loss-phase drops so far 7592) blocks st=0 st=0
+21:32:27   note: 1 MAC drop(s) outside the loss phase so far in 842 cycles
+21:32:28 cycle 843 ok in 1372 ms; rtx+frtx=4 ab=1 txf=0 mrxd=12034 (loss-phase drops so far 7601) blocks st=0 st=0
+21:32:28   note: 1 MAC drop(s) outside the loss phase so far in 843 cycles
+21:32:30 cycle 844 ok in 1352 ms; rtx+frtx=4 ab=1 txf=0 mrxd=12043 (loss-phase drops so far 7610) blocks st=0 st=0
+21:32:30   note: 1 MAC drop(s) outside the loss phase so far in 844 cycles
+21:32:31 cycle 845 ok in 1328 ms; rtx+frtx=4 ab=1 txf=0 mrxd=12052 (loss-phase drops so far 7619) blocks st=0 st=0
+21:32:31   note: 1 MAC drop(s) outside the loss phase so far in 845 cycles
+21:32:32 cycle 846 ok in 1384 ms; rtx+frtx=4 ab=1 txf=0 mrxd=12061 (loss-phase drops so far 7628) blocks st=0 st=0
+21:32:33   note: 1 MAC drop(s) outside the loss phase so far in 846 cycles
+21:32:34 cycle 847 ok in 1366 ms; rtx+frtx=4 ab=1 txf=0 mrxd=12070 (loss-phase drops so far 7637) blocks st=0 st=0
+21:32:34   note: 1 MAC drop(s) outside the loss phase so far in 847 cycles
+21:32:35 cycle 848 ok in 1390 ms; rtx+frtx=4 ab=1 txf=0 mrxd=12079 (loss-phase drops so far 7646) blocks st=0 st=0
+21:32:35   note: 1 MAC drop(s) outside the loss phase so far in 848 cycles
+21:32:37 cycle 849 ok in 1353 ms; rtx+frtx=4 ab=1 txf=0 mrxd=12088 (loss-phase drops so far 7655) blocks st=0 st=0
+21:32:37   note: 1 MAC drop(s) outside the loss phase so far in 849 cycles
+21:32:38 cycle 850 ok in 1503 ms; rtx+frtx=4 ab=1 txf=0 mrxd=12097 (loss-phase drops so far 7664) blocks st=0 st=0
+21:32:38   note: 1 MAC drop(s) outside the loss phase so far in 850 cycles
+21:32:40 cycle 851 ok in 1368 ms; rtx+frtx=4 ab=1 txf=0 mrxd=12106 (loss-phase drops so far 7673) blocks st=0 st=0
+21:32:40   note: 1 MAC drop(s) outside the loss phase so far in 851 cycles
+21:32:41 cycle 852 ok in 1388 ms; rtx+frtx=4 ab=1 txf=0 mrxd=12115 (loss-phase drops so far 7682) blocks st=0 st=0
+21:32:41   note: 1 MAC drop(s) outside the loss phase so far in 852 cycles
+21:32:42 cycle 853 ok in 1342 ms; rtx+frtx=4 ab=1 txf=0 mrxd=12124 (loss-phase drops so far 7691) blocks st=0 st=0
+21:32:42   note: 1 MAC drop(s) outside the loss phase so far in 853 cycles
+21:32:44 cycle 854 ok in 1331 ms; rtx+frtx=4 ab=1 txf=0 mrxd=12133 (loss-phase drops so far 7700) blocks st=0 st=0
+21:32:44   note: 1 MAC drop(s) outside the loss phase so far in 854 cycles
+21:32:45 cycle 855 ok in 1340 ms; rtx+frtx=4 ab=1 txf=0 mrxd=12142 (loss-phase drops so far 7709) blocks st=0 st=0
+21:32:45   note: 1 MAC drop(s) outside the loss phase so far in 855 cycles
+21:32:46 cycle 856 ok in 1349 ms; rtx+frtx=4 ab=1 txf=0 mrxd=12151 (loss-phase drops so far 7718) blocks st=0 st=0
+21:32:46   note: 1 MAC drop(s) outside the loss phase so far in 856 cycles
+21:32:48 cycle 857 ok in 1375 ms; rtx+frtx=4 ab=1 txf=0 mrxd=12160 (loss-phase drops so far 7727) blocks st=0 st=0
+21:32:48   note: 1 MAC drop(s) outside the loss phase so far in 857 cycles
+21:32:49 cycle 858 ok in 1366 ms; rtx+frtx=4 ab=1 txf=0 mrxd=12169 (loss-phase drops so far 7736) blocks st=0 st=0
+21:32:49   note: 1 MAC drop(s) outside the loss phase so far in 858 cycles
+21:32:51 cycle 859 ok in 1371 ms; rtx+frtx=4 ab=1 txf=0 mrxd=12178 (loss-phase drops so far 7745) blocks st=0 st=0
+21:32:51   note: 1 MAC drop(s) outside the loss phase so far in 859 cycles
+21:32:52 cycle 860 ok in 1323 ms; rtx+frtx=4 ab=1 txf=0 mrxd=12187 (loss-phase drops so far 7754) blocks st=0 st=0
+21:32:52   note: 1 MAC drop(s) outside the loss phase so far in 860 cycles
+21:32:53 cycle 861 ok in 1447 ms; rtx+frtx=4 ab=1 txf=0 mrxd=12196 (loss-phase drops so far 7763) blocks st=0 st=0
+21:32:54   note: 1 MAC drop(s) outside the loss phase so far in 861 cycles
+21:32:55 cycle 862 ok in 1441 ms; rtx+frtx=4 ab=1 txf=0 mrxd=12205 (loss-phase drops so far 7772) blocks st=0 st=0
+21:32:55   note: 1 MAC drop(s) outside the loss phase so far in 862 cycles
+21:32:56 cycle 863 ok in 1358 ms; rtx+frtx=4 ab=1 txf=0 mrxd=12214 (loss-phase drops so far 7781) blocks st=0 st=0
+21:32:56   note: 1 MAC drop(s) outside the loss phase so far in 863 cycles
+21:32:58 cycle 864 ok in 1353 ms; rtx+frtx=4 ab=1 txf=0 mrxd=12223 (loss-phase drops so far 7790) blocks st=0 st=0
+21:32:58   note: 1 MAC drop(s) outside the loss phase so far in 864 cycles
+21:32:59 cycle 865 ok in 1332 ms; rtx+frtx=4 ab=1 txf=0 mrxd=12232 (loss-phase drops so far 7799) blocks st=0 st=0
+21:32:59   note: 1 MAC drop(s) outside the loss phase so far in 865 cycles
+21:33:01 cycle 866 ok in 1338 ms; rtx+frtx=4 ab=1 txf=0 mrxd=12241 (loss-phase drops so far 7808) blocks st=0 st=0
+21:33:01   note: 1 MAC drop(s) outside the loss phase so far in 866 cycles
+21:33:02 cycle 867 ok in 1346 ms; rtx+frtx=4 ab=1 txf=0 mrxd=12250 (loss-phase drops so far 7817) blocks st=0 st=0
+21:33:02   note: 1 MAC drop(s) outside the loss phase so far in 867 cycles
+21:33:03 cycle 868 ok in 1380 ms; rtx+frtx=4 ab=1 txf=0 mrxd=12259 (loss-phase drops so far 7826) blocks st=0 st=0
+21:33:03   note: 1 MAC drop(s) outside the loss phase so far in 868 cycles
+21:33:05 cycle 869 ok in 1400 ms; rtx+frtx=4 ab=1 txf=0 mrxd=12268 (loss-phase drops so far 7835) blocks st=0 st=0
+21:33:05   note: 1 MAC drop(s) outside the loss phase so far in 869 cycles
+21:33:06 cycle 870 ok in 1386 ms; rtx+frtx=4 ab=1 txf=0 mrxd=12277 (loss-phase drops so far 7844) blocks st=0 st=0
+21:33:06   note: 1 MAC drop(s) outside the loss phase so far in 870 cycles
+21:33:07 cycle 871 ok in 1380 ms; rtx+frtx=4 ab=1 txf=0 mrxd=12287 (loss-phase drops so far 7854) blocks st=0 st=0
+21:33:08   note: 1 MAC drop(s) outside the loss phase so far in 871 cycles
+21:33:09 cycle 872 ok in 1367 ms; rtx+frtx=4 ab=1 txf=0 mrxd=12296 (loss-phase drops so far 7863) blocks st=0 st=0
+21:33:09   note: 1 MAC drop(s) outside the loss phase so far in 872 cycles
+21:33:10 cycle 873 ok in 1405 ms; rtx+frtx=4 ab=1 txf=0 mrxd=12305 (loss-phase drops so far 7872) blocks st=0 st=0
+21:33:10   note: 1 MAC drop(s) outside the loss phase so far in 873 cycles
+21:33:12 cycle 874 ok in 1704 ms; rtx+frtx=4 ab=1 txf=0 mrxd=12314 (loss-phase drops so far 7881) blocks st=0 st=0
+21:33:12   note: 1 MAC drop(s) outside the loss phase so far in 874 cycles
+21:33:13 cycle 875 ok in 1351 ms; rtx+frtx=4 ab=1 txf=0 mrxd=12323 (loss-phase drops so far 7890) blocks st=0 st=0
+21:33:13   note: 1 MAC drop(s) outside the loss phase so far in 875 cycles
+21:33:15 cycle 876 ok in 1352 ms; rtx+frtx=4 ab=1 txf=0 mrxd=12332 (loss-phase drops so far 7899) blocks st=0 st=0
+21:33:15   note: 1 MAC drop(s) outside the loss phase so far in 876 cycles
+21:33:16 cycle 877 ok in 1641 ms; rtx+frtx=4 ab=1 txf=0 mrxd=12341 (loss-phase drops so far 7908) blocks st=0 st=0
+21:33:17   note: 1 MAC drop(s) outside the loss phase so far in 877 cycles
+21:33:18 cycle 878 ok in 1381 ms; rtx+frtx=4 ab=1 txf=0 mrxd=12350 (loss-phase drops so far 7917) blocks st=0 st=0
+21:33:18   note: 1 MAC drop(s) outside the loss phase so far in 878 cycles
+21:33:19 cycle 879 ok in 1374 ms; rtx+frtx=4 ab=1 txf=0 mrxd=12359 (loss-phase drops so far 7926) blocks st=0 st=0
+21:33:19   note: 1 MAC drop(s) outside the loss phase so far in 879 cycles
+21:33:21 cycle 880 ok in 1393 ms; rtx+frtx=4 ab=1 txf=0 mrxd=12368 (loss-phase drops so far 7935) blocks st=0 st=0
+21:33:21   note: 1 MAC drop(s) outside the loss phase so far in 880 cycles
+21:33:22 cycle 881 ok in 1388 ms; rtx+frtx=4 ab=1 txf=0 mrxd=12377 (loss-phase drops so far 7944) blocks st=0 st=0
+21:33:22   note: 1 MAC drop(s) outside the loss phase so far in 881 cycles
+21:33:23 cycle 882 ok in 1354 ms; rtx+frtx=4 ab=1 txf=0 mrxd=12386 (loss-phase drops so far 7953) blocks st=0 st=0
+21:33:23   note: 1 MAC drop(s) outside the loss phase so far in 882 cycles
+21:33:25 cycle 883 ok in 1386 ms; rtx+frtx=4 ab=1 txf=0 mrxd=12395 (loss-phase drops so far 7962) blocks st=0 st=0
+21:33:25   note: 1 MAC drop(s) outside the loss phase so far in 883 cycles
+21:33:26 cycle 884 ok in 1333 ms; rtx+frtx=4 ab=1 txf=0 mrxd=12404 (loss-phase drops so far 7971) blocks st=0 st=0
+21:33:26   note: 1 MAC drop(s) outside the loss phase so far in 884 cycles
+21:33:28 cycle 885 ok in 1339 ms; rtx+frtx=4 ab=1 txf=0 mrxd=12413 (loss-phase drops so far 7980) blocks st=0 st=0
+21:33:28   note: 1 MAC drop(s) outside the loss phase so far in 885 cycles
+21:33:29 cycle 886 ok in 1343 ms; rtx+frtx=4 ab=1 txf=0 mrxd=12422 (loss-phase drops so far 7989) blocks st=0 st=0
+21:33:29   note: 1 MAC drop(s) outside the loss phase so far in 886 cycles
+21:33:30 cycle 887 ok in 1338 ms; rtx+frtx=4 ab=1 txf=0 mrxd=12431 (loss-phase drops so far 7998) blocks st=0 st=0
+21:33:30   note: 1 MAC drop(s) outside the loss phase so far in 887 cycles
+21:33:32 cycle 888 ok in 1361 ms; rtx+frtx=4 ab=1 txf=0 mrxd=12440 (loss-phase drops so far 8007) blocks st=0 st=0
+21:33:32   note: 1 MAC drop(s) outside the loss phase so far in 888 cycles
+21:33:33 cycle 889 ok in 1361 ms; rtx+frtx=4 ab=1 txf=0 mrxd=12449 (loss-phase drops so far 8016) blocks st=0 st=0
+21:33:33   note: 1 MAC drop(s) outside the loss phase so far in 889 cycles
+21:33:35 cycle 890 ok in 1363 ms; rtx+frtx=4 ab=1 txf=0 mrxd=12458 (loss-phase drops so far 8025) blocks st=0 st=0
+21:33:35   note: 1 MAC drop(s) outside the loss phase so far in 890 cycles
+21:33:36 cycle 891 ok in 1359 ms; rtx+frtx=4 ab=1 txf=0 mrxd=12467 (loss-phase drops so far 8034) blocks st=0 st=0
+21:33:36   note: 1 MAC drop(s) outside the loss phase so far in 891 cycles
+21:33:37 cycle 892 ok in 1376 ms; rtx+frtx=4 ab=1 txf=0 mrxd=12476 (loss-phase drops so far 8043) blocks st=0 st=0
+21:33:37   note: 1 MAC drop(s) outside the loss phase so far in 892 cycles
+21:33:39 cycle 893 ok in 1374 ms; rtx+frtx=4 ab=1 txf=0 mrxd=12485 (loss-phase drops so far 8052) blocks st=0 st=0
+21:33:39   note: 1 MAC drop(s) outside the loss phase so far in 893 cycles
+21:33:40 cycle 894 ok in 1358 ms; rtx+frtx=4 ab=1 txf=0 mrxd=12494 (loss-phase drops so far 8061) blocks st=0 st=0
+21:33:40   note: 1 MAC drop(s) outside the loss phase so far in 894 cycles
+21:33:41 cycle 895 ok in 1370 ms; rtx+frtx=4 ab=1 txf=0 mrxd=12503 (loss-phase drops so far 8070) blocks st=0 st=0
+21:33:41   note: 1 MAC drop(s) outside the loss phase so far in 895 cycles
+21:33:43 cycle 896 ok in 1351 ms; rtx+frtx=4 ab=1 txf=0 mrxd=12512 (loss-phase drops so far 8079) blocks st=0 st=0
+21:33:43   note: 1 MAC drop(s) outside the loss phase so far in 896 cycles
+21:33:44 cycle 897 ok in 1413 ms; rtx+frtx=4 ab=1 txf=0 mrxd=12521 (loss-phase drops so far 8088) blocks st=0 st=0
+21:33:44   note: 1 MAC drop(s) outside the loss phase so far in 897 cycles
+21:33:46 cycle 898 ok in 1466 ms; rtx+frtx=4 ab=1 txf=0 mrxd=12531 (loss-phase drops so far 8098) blocks st=0 st=0
+21:33:46   note: 1 MAC drop(s) outside the loss phase so far in 898 cycles
+21:33:47 cycle 899 ok in 1331 ms; rtx+frtx=4 ab=1 txf=0 mrxd=12540 (loss-phase drops so far 8107) blocks st=0 st=0
+21:33:47   note: 1 MAC drop(s) outside the loss phase so far in 899 cycles
+21:33:49 cycle 900 ok in 1370 ms; rtx+frtx=4 ab=1 txf=0 mrxd=12549 (loss-phase drops so far 8116) blocks st=0 st=0
+21:33:49   note: 1 MAC drop(s) outside the loss phase so far in 900 cycles
+21:33:50 cycle 901 ok in 1348 ms; rtx+frtx=4 ab=1 txf=0 mrxd=12558 (loss-phase drops so far 8125) blocks st=0 st=0
+21:33:50   note: 1 MAC drop(s) outside the loss phase so far in 901 cycles
+21:33:51 cycle 902 ok in 1376 ms; rtx+frtx=4 ab=1 txf=0 mrxd=12567 (loss-phase drops so far 8134) blocks st=0 st=0
+21:33:51   note: 1 MAC drop(s) outside the loss phase so far in 902 cycles
+21:33:53 cycle 903 ok in 1372 ms; rtx+frtx=4 ab=1 txf=0 mrxd=12576 (loss-phase drops so far 8143) blocks st=0 st=0
+21:33:53   note: 1 MAC drop(s) outside the loss phase so far in 903 cycles
+21:33:54 cycle 904 ok in 1384 ms; rtx+frtx=4 ab=1 txf=0 mrxd=12585 (loss-phase drops so far 8152) blocks st=0 st=0
+21:33:54   note: 1 MAC drop(s) outside the loss phase so far in 904 cycles
+21:33:55 cycle 905 ok in 1342 ms; rtx+frtx=4 ab=1 txf=0 mrxd=12594 (loss-phase drops so far 8161) blocks st=0 st=0
+21:33:55   note: 1 MAC drop(s) outside the loss phase so far in 905 cycles
+21:33:57 cycle 906 ok in 1341 ms; rtx+frtx=4 ab=1 txf=0 mrxd=12603 (loss-phase drops so far 8170) blocks st=0 st=0
+21:33:57   note: 1 MAC drop(s) outside the loss phase so far in 906 cycles
+21:33:58 cycle 907 ok in 1349 ms; rtx+frtx=4 ab=1 txf=0 mrxd=12612 (loss-phase drops so far 8179) blocks st=0 st=0
+21:33:58   note: 1 MAC drop(s) outside the loss phase so far in 907 cycles
+21:34:00 cycle 908 ok in 1337 ms; rtx+frtx=4 ab=1 txf=0 mrxd=12621 (loss-phase drops so far 8188) blocks st=0 st=0
+21:34:00   note: 1 MAC drop(s) outside the loss phase so far in 908 cycles
+21:34:01 cycle 909 ok in 1383 ms; rtx+frtx=4 ab=1 txf=0 mrxd=12630 (loss-phase drops so far 8197) blocks st=0 st=0
+21:34:01   note: 1 MAC drop(s) outside the loss phase so far in 909 cycles
+21:34:02 cycle 910 ok in 1394 ms; rtx+frtx=4 ab=1 txf=0 mrxd=12639 (loss-phase drops so far 8206) blocks st=0 st=0
+21:34:02   note: 1 MAC drop(s) outside the loss phase so far in 910 cycles
+21:34:04 cycle 911 ok in 1317 ms; rtx+frtx=4 ab=1 txf=0 mrxd=12648 (loss-phase drops so far 8215) blocks st=0 st=0
+21:34:04   note: 1 MAC drop(s) outside the loss phase so far in 911 cycles
+21:34:05 cycle 912 ok in 1331 ms; rtx+frtx=4 ab=1 txf=0 mrxd=12657 (loss-phase drops so far 8224) blocks st=0 st=0
+21:34:05   note: 1 MAC drop(s) outside the loss phase so far in 912 cycles
+21:34:06 cycle 913 ok in 1311 ms; rtx+frtx=4 ab=1 txf=0 mrxd=12666 (loss-phase drops so far 8233) blocks st=0 st=0
+21:34:06   note: 1 MAC drop(s) outside the loss phase so far in 913 cycles
+21:34:08 cycle 914 ok in 1341 ms; rtx+frtx=4 ab=1 txf=0 mrxd=12675 (loss-phase drops so far 8242) blocks st=0 st=0
+21:34:08   note: 1 MAC drop(s) outside the loss phase so far in 914 cycles
+21:34:09 cycle 915 ok in 1331 ms; rtx+frtx=4 ab=1 txf=0 mrxd=12684 (loss-phase drops so far 8251) blocks st=0 st=0
+21:34:09   note: 1 MAC drop(s) outside the loss phase so far in 915 cycles
+21:34:10 cycle 916 ok in 1353 ms; rtx+frtx=4 ab=1 txf=0 mrxd=12693 (loss-phase drops so far 8260) blocks st=0 st=0
+21:34:10   note: 1 MAC drop(s) outside the loss phase so far in 916 cycles
+21:34:12 cycle 917 ok in 1319 ms; rtx+frtx=4 ab=1 txf=0 mrxd=12702 (loss-phase drops so far 8269) blocks st=0 st=0
+21:34:12   note: 1 MAC drop(s) outside the loss phase so far in 917 cycles
+21:34:13 cycle 918 ok in 1367 ms; rtx+frtx=4 ab=1 txf=0 mrxd=12711 (loss-phase drops so far 8278) blocks st=0 st=0
+21:34:13   note: 1 MAC drop(s) outside the loss phase so far in 918 cycles
+21:34:15 cycle 919 ok in 1359 ms; rtx+frtx=4 ab=1 txf=0 mrxd=12720 (loss-phase drops so far 8287) blocks st=0 st=0
+21:34:15   note: 1 MAC drop(s) outside the loss phase so far in 919 cycles
+21:34:16 cycle 920 ok in 1335 ms; rtx+frtx=4 ab=1 txf=0 mrxd=12729 (loss-phase drops so far 8296) blocks st=0 st=0
+21:34:16   note: 1 MAC drop(s) outside the loss phase so far in 920 cycles
+21:34:17 cycle 921 ok in 1365 ms; rtx+frtx=4 ab=1 txf=0 mrxd=12738 (loss-phase drops so far 8305) blocks st=0 st=0
+21:34:17   note: 1 MAC drop(s) outside the loss phase so far in 921 cycles
+21:34:19 cycle 922 ok in 1629 ms; rtx+frtx=4 ab=1 txf=0 mrxd=12747 (loss-phase drops so far 8314) blocks st=0 st=0
+21:34:19   note: 1 MAC drop(s) outside the loss phase so far in 922 cycles
+21:34:20 cycle 923 ok in 1369 ms; rtx+frtx=4 ab=1 txf=0 mrxd=12756 (loss-phase drops so far 8323) blocks st=0 st=0
+21:34:20   note: 1 MAC drop(s) outside the loss phase so far in 923 cycles
+21:34:22 cycle 924 ok in 1362 ms; rtx+frtx=4 ab=1 txf=0 mrxd=12765 (loss-phase drops so far 8332) blocks st=0 st=0
+21:34:22   note: 1 MAC drop(s) outside the loss phase so far in 924 cycles
+21:34:23 cycle 925 ok in 1329 ms; rtx+frtx=4 ab=1 txf=0 mrxd=12774 (loss-phase drops so far 8341) blocks st=0 st=0
+21:34:23   note: 1 MAC drop(s) outside the loss phase so far in 925 cycles
+21:34:25 cycle 926 ok in 1373 ms; rtx+frtx=4 ab=1 txf=0 mrxd=12783 (loss-phase drops so far 8350) blocks st=0 st=0
+21:34:25   note: 1 MAC drop(s) outside the loss phase so far in 926 cycles
+21:34:26 cycle 927 ok in 1342 ms; rtx+frtx=4 ab=1 txf=0 mrxd=12792 (loss-phase drops so far 8359) blocks st=0 st=0
+21:34:26   note: 1 MAC drop(s) outside the loss phase so far in 927 cycles
+21:34:27 cycle 928 ok in 1365 ms; rtx+frtx=4 ab=1 txf=0 mrxd=12801 (loss-phase drops so far 8368) blocks st=0 st=0
+21:34:27   note: 1 MAC drop(s) outside the loss phase so far in 928 cycles
+21:34:29 cycle 929 ok in 1380 ms; rtx+frtx=4 ab=1 txf=0 mrxd=12810 (loss-phase drops so far 8377) blocks st=0 st=0
+21:34:29   note: 1 MAC drop(s) outside the loss phase so far in 929 cycles
+21:34:30 cycle 930 ok in 1356 ms; rtx+frtx=4 ab=1 txf=0 mrxd=12819 (loss-phase drops so far 8386) blocks st=0 st=0
+21:34:30   note: 1 MAC drop(s) outside the loss phase so far in 930 cycles
+21:34:31 cycle 931 ok in 1360 ms; rtx+frtx=4 ab=1 txf=0 mrxd=12828 (loss-phase drops so far 8395) blocks st=0 st=0
+21:34:31   note: 1 MAC drop(s) outside the loss phase so far in 931 cycles
+21:34:33 cycle 932 ok in 1363 ms; rtx+frtx=4 ab=1 txf=0 mrxd=12837 (loss-phase drops so far 8404) blocks st=0 st=0
+21:34:33   note: 1 MAC drop(s) outside the loss phase so far in 932 cycles
+21:34:34 cycle 933 ok in 1357 ms; rtx+frtx=4 ab=1 txf=0 mrxd=12846 (loss-phase drops so far 8413) blocks st=0 st=0
+21:34:34   note: 1 MAC drop(s) outside the loss phase so far in 933 cycles
+21:34:36 cycle 934 ok in 1359 ms; rtx+frtx=4 ab=1 txf=0 mrxd=12855 (loss-phase drops so far 8422) blocks st=0 st=0
+21:34:36   note: 1 MAC drop(s) outside the loss phase so far in 934 cycles
+21:34:37 cycle 935 ok in 1358 ms; rtx+frtx=4 ab=1 txf=0 mrxd=12864 (loss-phase drops so far 8431) blocks st=0 st=0
+21:34:37   note: 1 MAC drop(s) outside the loss phase so far in 935 cycles
+21:34:38 cycle 936 ok in 1363 ms; rtx+frtx=4 ab=1 txf=0 mrxd=12873 (loss-phase drops so far 8440) blocks st=0 st=0
+21:34:38   note: 1 MAC drop(s) outside the loss phase so far in 936 cycles
+21:34:40 cycle 937 ok in 1395 ms; rtx+frtx=4 ab=1 txf=0 mrxd=12882 (loss-phase drops so far 8449) blocks st=0 st=0
+21:34:40   note: 1 MAC drop(s) outside the loss phase so far in 937 cycles
+21:34:41 cycle 938 ok in 1480 ms; rtx+frtx=4 ab=1 txf=0 mrxd=12891 (loss-phase drops so far 8458) blocks st=0 st=0
+21:34:41   note: 1 MAC drop(s) outside the loss phase so far in 938 cycles
+21:34:43 cycle 939 ok in 1339 ms; rtx+frtx=4 ab=1 txf=0 mrxd=12900 (loss-phase drops so far 8467) blocks st=0 st=0
+21:34:43   note: 1 MAC drop(s) outside the loss phase so far in 939 cycles
+21:34:44 cycle 940 ok in 1367 ms; rtx+frtx=4 ab=1 txf=0 mrxd=12909 (loss-phase drops so far 8476) blocks st=0 st=0
+21:34:44   note: 1 MAC drop(s) outside the loss phase so far in 940 cycles
+21:34:45 cycle 941 ok in 1345 ms; rtx+frtx=4 ab=1 txf=0 mrxd=12918 (loss-phase drops so far 8485) blocks st=0 st=0
+21:34:45   note: 1 MAC drop(s) outside the loss phase so far in 941 cycles
+21:34:47 cycle 942 ok in 1376 ms; rtx+frtx=4 ab=1 txf=0 mrxd=12927 (loss-phase drops so far 8494) blocks st=0 st=0
+21:34:47   note: 1 MAC drop(s) outside the loss phase so far in 942 cycles
+21:34:48 cycle 943 ok in 1324 ms; rtx+frtx=4 ab=1 txf=0 mrxd=12936 (loss-phase drops so far 8503) blocks st=0 st=0
+21:34:48   note: 1 MAC drop(s) outside the loss phase so far in 943 cycles
+21:34:50 cycle 944 ok in 1343 ms; rtx+frtx=4 ab=1 txf=0 mrxd=12945 (loss-phase drops so far 8512) blocks st=0 st=0
+21:34:50   note: 1 MAC drop(s) outside the loss phase so far in 944 cycles
+21:34:51 cycle 945 ok in 1385 ms; rtx+frtx=4 ab=1 txf=0 mrxd=12954 (loss-phase drops so far 8521) blocks st=0 st=0
+21:34:51   note: 1 MAC drop(s) outside the loss phase so far in 945 cycles
+21:34:52 cycle 946 ok in 1348 ms; rtx+frtx=4 ab=1 txf=0 mrxd=12963 (loss-phase drops so far 8530) blocks st=0 st=0
+21:34:52   note: 1 MAC drop(s) outside the loss phase so far in 946 cycles
+21:34:54 cycle 947 ok in 1366 ms; rtx+frtx=4 ab=1 txf=0 mrxd=12972 (loss-phase drops so far 8539) blocks st=0 st=0
+21:34:54   note: 1 MAC drop(s) outside the loss phase so far in 947 cycles
+21:34:55 cycle 948 ok in 1353 ms; rtx+frtx=4 ab=1 txf=0 mrxd=12981 (loss-phase drops so far 8548) blocks st=0 st=0
+21:34:55   note: 1 MAC drop(s) outside the loss phase so far in 948 cycles
+21:34:56 cycle 949 ok in 1338 ms; rtx+frtx=4 ab=1 txf=0 mrxd=12990 (loss-phase drops so far 8557) blocks st=0 st=0
+21:34:56   note: 1 MAC drop(s) outside the loss phase so far in 949 cycles
+21:34:58 cycle 950 ok in 1381 ms; rtx+frtx=4 ab=1 txf=0 mrxd=12999 (loss-phase drops so far 8566) blocks st=0 st=0
+21:34:58   note: 1 MAC drop(s) outside the loss phase so far in 950 cycles
+21:34:59 cycle 951 ok in 1368 ms; rtx+frtx=4 ab=1 txf=0 mrxd=13008 (loss-phase drops so far 8575) blocks st=0 st=0
+21:34:59   note: 1 MAC drop(s) outside the loss phase so far in 951 cycles
+21:35:01 cycle 952 ok in 1364 ms; rtx+frtx=4 ab=1 txf=0 mrxd=13017 (loss-phase drops so far 8584) blocks st=0 st=0
+21:35:01   note: 1 MAC drop(s) outside the loss phase so far in 952 cycles
+21:35:02 cycle 953 ok in 1380 ms; rtx+frtx=4 ab=1 txf=0 mrxd=13026 (loss-phase drops so far 8593) blocks st=0 st=0
+21:35:02   note: 1 MAC drop(s) outside the loss phase so far in 953 cycles
+21:35:03 cycle 954 ok in 1397 ms; rtx+frtx=4 ab=1 txf=0 mrxd=13035 (loss-phase drops so far 8602) blocks st=0 st=0
+21:35:03   note: 1 MAC drop(s) outside the loss phase so far in 954 cycles
+21:35:05 cycle 955 ok in 1358 ms; rtx+frtx=4 ab=1 txf=0 mrxd=13044 (loss-phase drops so far 8611) blocks st=0 st=0
+21:35:05   note: 1 MAC drop(s) outside the loss phase so far in 955 cycles
+21:35:06 cycle 956 ok in 1359 ms; rtx+frtx=4 ab=1 txf=0 mrxd=13053 (loss-phase drops so far 8620) blocks st=0 st=0
+21:35:06   note: 1 MAC drop(s) outside the loss phase so far in 956 cycles
+21:35:08 cycle 957 ok in 1359 ms; rtx+frtx=4 ab=1 txf=0 mrxd=13062 (loss-phase drops so far 8629) blocks st=0 st=0
+21:35:08   note: 1 MAC drop(s) outside the loss phase so far in 957 cycles
+21:35:09 cycle 958 ok in 1384 ms; rtx+frtx=4 ab=1 txf=0 mrxd=13071 (loss-phase drops so far 8638) blocks st=0 st=0
+21:35:09   note: 1 MAC drop(s) outside the loss phase so far in 958 cycles
+21:35:10 cycle 959 ok in 1386 ms; rtx+frtx=4 ab=1 txf=0 mrxd=13080 (loss-phase drops so far 8647) blocks st=0 st=0
+21:35:10   note: 1 MAC drop(s) outside the loss phase so far in 959 cycles
+21:35:12 cycle 960 ok in 1370 ms; rtx+frtx=4 ab=1 txf=0 mrxd=13089 (loss-phase drops so far 8656) blocks st=0 st=0
+21:35:12   note: 1 MAC drop(s) outside the loss phase so far in 960 cycles
+21:35:13 cycle 961 ok in 1381 ms; rtx+frtx=4 ab=1 txf=0 mrxd=13098 (loss-phase drops so far 8665) blocks st=0 st=0
+21:35:13   note: 1 MAC drop(s) outside the loss phase so far in 961 cycles
+21:35:14 cycle 962 ok in 1368 ms; rtx+frtx=4 ab=1 txf=0 mrxd=13107 (loss-phase drops so far 8674) blocks st=0 st=0
+21:35:14   note: 1 MAC drop(s) outside the loss phase so far in 962 cycles
+21:35:16 cycle 963 ok in 1373 ms; rtx+frtx=4 ab=1 txf=0 mrxd=13116 (loss-phase drops so far 8683) blocks st=0 st=0
+21:35:16   note: 1 MAC drop(s) outside the loss phase so far in 963 cycles
+21:35:17 cycle 964 ok in 1403 ms; rtx+frtx=4 ab=1 txf=0 mrxd=13125 (loss-phase drops so far 8692) blocks st=0 st=0
+21:35:17   note: 1 MAC drop(s) outside the loss phase so far in 964 cycles
+21:35:19 cycle 965 ok in 1343 ms; rtx+frtx=4 ab=1 txf=0 mrxd=13134 (loss-phase drops so far 8701) blocks st=0 st=0
+21:35:19   note: 1 MAC drop(s) outside the loss phase so far in 965 cycles
+21:35:20 cycle 966 ok in 1356 ms; rtx+frtx=4 ab=1 txf=0 mrxd=13143 (loss-phase drops so far 8710) blocks st=0 st=0
+21:35:20   note: 1 MAC drop(s) outside the loss phase so far in 966 cycles
+21:35:21 cycle 967 ok in 1356 ms; rtx+frtx=4 ab=1 txf=0 mrxd=13152 (loss-phase drops so far 8719) blocks st=0 st=0
+21:35:21   note: 1 MAC drop(s) outside the loss phase so far in 967 cycles
+21:35:23 cycle 968 ok in 1374 ms; rtx+frtx=4 ab=1 txf=0 mrxd=13161 (loss-phase drops so far 8728) blocks st=0 st=0
+21:35:23   note: 1 MAC drop(s) outside the loss phase so far in 968 cycles
+21:35:24 cycle 969 ok in 1340 ms; rtx+frtx=4 ab=1 txf=0 mrxd=13170 (loss-phase drops so far 8737) blocks st=0 st=0
+21:35:24   note: 1 MAC drop(s) outside the loss phase so far in 969 cycles
+21:35:26 cycle 970 ok in 1359 ms; rtx+frtx=4 ab=1 txf=0 mrxd=13179 (loss-phase drops so far 8746) blocks st=0 st=0
+21:35:26   note: 1 MAC drop(s) outside the loss phase so far in 970 cycles
+21:35:27 cycle 971 ok in 1349 ms; rtx+frtx=4 ab=1 txf=0 mrxd=13188 (loss-phase drops so far 8755) blocks st=0 st=0
+21:35:27   note: 1 MAC drop(s) outside the loss phase so far in 971 cycles
+21:35:28 cycle 972 ok in 1332 ms; rtx+frtx=4 ab=1 txf=0 mrxd=13197 (loss-phase drops so far 8764) blocks st=0 st=0
+21:35:28   note: 1 MAC drop(s) outside the loss phase so far in 972 cycles
+21:35:30 cycle 973 ok in 1332 ms; rtx+frtx=4 ab=1 txf=0 mrxd=13206 (loss-phase drops so far 8773) blocks st=0 st=0
+21:35:30   note: 1 MAC drop(s) outside the loss phase so far in 973 cycles
+21:35:31 cycle 974 ok in 1353 ms; rtx+frtx=4 ab=1 txf=0 mrxd=13215 (loss-phase drops so far 8782) blocks st=0 st=0
+21:35:31   note: 1 MAC drop(s) outside the loss phase so far in 974 cycles
+21:35:32 cycle 975 ok in 1382 ms; rtx+frtx=4 ab=1 txf=0 mrxd=13224 (loss-phase drops so far 8791) blocks st=0 st=0
+21:35:32   note: 1 MAC drop(s) outside the loss phase so far in 975 cycles
+21:35:34 cycle 976 ok in 1364 ms; rtx+frtx=4 ab=1 txf=0 mrxd=13233 (loss-phase drops so far 8800) blocks st=0 st=0
+21:35:34   note: 1 MAC drop(s) outside the loss phase so far in 976 cycles
+21:35:35 cycle 977 ok in 1350 ms; rtx+frtx=4 ab=1 txf=0 mrxd=13242 (loss-phase drops so far 8809) blocks st=0 st=0
+21:35:35   note: 1 MAC drop(s) outside the loss phase so far in 977 cycles
+21:35:37 cycle 978 ok in 1389 ms; rtx+frtx=4 ab=1 txf=0 mrxd=13251 (loss-phase drops so far 8818) blocks st=0 st=0
+21:35:37   note: 1 MAC drop(s) outside the loss phase so far in 978 cycles
+21:35:38 cycle 979 ok in 1364 ms; rtx+frtx=4 ab=1 txf=0 mrxd=13260 (loss-phase drops so far 8827) blocks st=0 st=0
+21:35:38   note: 1 MAC drop(s) outside the loss phase so far in 979 cycles
+21:35:39 cycle 980 ok in 1359 ms; rtx+frtx=4 ab=1 txf=0 mrxd=13269 (loss-phase drops so far 8836) blocks st=0 st=0
+21:35:39   note: 1 MAC drop(s) outside the loss phase so far in 980 cycles
+21:35:41 cycle 981 ok in 1454 ms; rtx+frtx=4 ab=1 txf=0 mrxd=13278 (loss-phase drops so far 8845) blocks st=0 st=0
+21:35:41   note: 1 MAC drop(s) outside the loss phase so far in 981 cycles
+21:35:42 cycle 982 ok in 1356 ms; rtx+frtx=4 ab=1 txf=0 mrxd=13287 (loss-phase drops so far 8854) blocks st=0 st=0
+21:35:42   note: 1 MAC drop(s) outside the loss phase so far in 982 cycles
+21:35:44 cycle 983 ok in 1766 ms; rtx+frtx=4 ab=1 txf=0 mrxd=13296 (loss-phase drops so far 8863) blocks st=0 st=0
+21:35:44   note: 1 MAC drop(s) outside the loss phase so far in 983 cycles
+21:35:45 cycle 984 ok in 1385 ms; rtx+frtx=4 ab=1 txf=0 mrxd=13305 (loss-phase drops so far 8872) blocks st=0 st=0
+21:35:45   note: 1 MAC drop(s) outside the loss phase so far in 984 cycles
+21:35:47 cycle 985 ok in 1369 ms; rtx+frtx=4 ab=1 txf=0 mrxd=13314 (loss-phase drops so far 8881) blocks st=0 st=0
+21:35:47   note: 1 MAC drop(s) outside the loss phase so far in 985 cycles
+21:35:48 cycle 986 ok in 1367 ms; rtx+frtx=4 ab=1 txf=0 mrxd=13323 (loss-phase drops so far 8890) blocks st=0 st=0
+21:35:48   note: 1 MAC drop(s) outside the loss phase so far in 986 cycles
+21:35:50 cycle 987 ok in 1387 ms; rtx+frtx=4 ab=1 txf=0 mrxd=13332 (loss-phase drops so far 8899) blocks st=0 st=0
+21:35:50   note: 1 MAC drop(s) outside the loss phase so far in 987 cycles
+21:35:51 cycle 988 ok in 1384 ms; rtx+frtx=4 ab=1 txf=0 mrxd=13341 (loss-phase drops so far 8908) blocks st=0 st=0
+21:35:51   note: 1 MAC drop(s) outside the loss phase so far in 988 cycles
+21:35:52 cycle 989 ok in 1321 ms; rtx+frtx=4 ab=1 txf=0 mrxd=13350 (loss-phase drops so far 8917) blocks st=0 st=0
+21:35:52   note: 1 MAC drop(s) outside the loss phase so far in 989 cycles
+21:35:54 cycle 990 ok in 1355 ms; rtx+frtx=4 ab=1 txf=0 mrxd=13359 (loss-phase drops so far 8926) blocks st=0 st=0
+21:35:54   note: 1 MAC drop(s) outside the loss phase so far in 990 cycles
+21:35:55 cycle 991 ok in 1348 ms; rtx+frtx=4 ab=1 txf=0 mrxd=13368 (loss-phase drops so far 8935) blocks st=0 st=0
+21:35:55   note: 1 MAC drop(s) outside the loss phase so far in 991 cycles
+21:35:57 cycle 992 ok in 1407 ms; rtx+frtx=4 ab=1 txf=0 mrxd=13377 (loss-phase drops so far 8944) blocks st=0 st=0
+21:35:57   note: 1 MAC drop(s) outside the loss phase so far in 992 cycles
+21:35:58 cycle 993 ok in 1381 ms; rtx+frtx=4 ab=1 txf=0 mrxd=13386 (loss-phase drops so far 8953) blocks st=0 st=0
+21:35:58   note: 1 MAC drop(s) outside the loss phase so far in 993 cycles
+21:35:59 cycle 994 ok in 1360 ms; rtx+frtx=4 ab=1 txf=0 mrxd=13395 (loss-phase drops so far 8962) blocks st=0 st=0
+21:35:59   note: 1 MAC drop(s) outside the loss phase so far in 994 cycles
+21:36:01 cycle 995 ok in 1406 ms; rtx+frtx=4 ab=1 txf=0 mrxd=13404 (loss-phase drops so far 8971) blocks st=0 st=0
+21:36:01   note: 1 MAC drop(s) outside the loss phase so far in 995 cycles
+21:36:02 cycle 996 ok in 1365 ms; rtx+frtx=4 ab=1 txf=0 mrxd=13413 (loss-phase drops so far 8980) blocks st=0 st=0
+21:36:02   note: 1 MAC drop(s) outside the loss phase so far in 996 cycles
+21:36:04 cycle 997 ok in 1367 ms; rtx+frtx=4 ab=1 txf=0 mrxd=13422 (loss-phase drops so far 8989) blocks st=0 st=0
+21:36:04   note: 1 MAC drop(s) outside the loss phase so far in 997 cycles
+21:36:05 cycle 998 ok in 1369 ms; rtx+frtx=4 ab=1 txf=0 mrxd=13431 (loss-phase drops so far 8998) blocks st=0 st=0
+21:36:05   note: 1 MAC drop(s) outside the loss phase so far in 998 cycles
+21:36:06 cycle 999 ok in 1366 ms; rtx+frtx=4 ab=1 txf=0 mrxd=13440 (loss-phase drops so far 9007) blocks st=0 st=0
+21:36:06   note: 1 MAC drop(s) outside the loss phase so far in 999 cycles
+21:36:08 cycle 1000 ok in 1338 ms; rtx+frtx=4 ab=1 txf=0 mrxd=13449 (loss-phase drops so far 9016) blocks st=0 st=0
+21:36:08   note: 1 MAC drop(s) outside the loss phase so far in 1000 cycles
+21:36:09 cycle 1001 ok in 1355 ms; rtx+frtx=4 ab=1 txf=0 mrxd=13458 (loss-phase drops so far 9025) blocks st=0 st=0
+21:36:09   note: 1 MAC drop(s) outside the loss phase so far in 1001 cycles
+21:36:10 cycle 1002 ok in 1324 ms; rtx+frtx=4 ab=1 txf=0 mrxd=13467 (loss-phase drops so far 9034) blocks st=0 st=0
+21:36:10   note: 1 MAC drop(s) outside the loss phase so far in 1002 cycles
+21:36:12 cycle 1003 ok in 1311 ms; rtx+frtx=4 ab=1 txf=0 mrxd=13476 (loss-phase drops so far 9043) blocks st=0 st=0
+21:36:12   note: 1 MAC drop(s) outside the loss phase so far in 1003 cycles
+21:36:13 cycle 1004 ok in 1310 ms; rtx+frtx=4 ab=1 txf=0 mrxd=13485 (loss-phase drops so far 9052) blocks st=0 st=0
+21:36:13   note: 1 MAC drop(s) outside the loss phase so far in 1004 cycles
+21:36:14 cycle 1005 ok in 1363 ms; rtx+frtx=4 ab=1 txf=0 mrxd=13494 (loss-phase drops so far 9061) blocks st=0 st=0
+21:36:14   note: 1 MAC drop(s) outside the loss phase so far in 1005 cycles
+21:36:16 cycle 1006 ok in 1337 ms; rtx+frtx=4 ab=1 txf=0 mrxd=13503 (loss-phase drops so far 9070) blocks st=0 st=0
+21:36:16   note: 1 MAC drop(s) outside the loss phase so far in 1006 cycles
+21:36:17 cycle 1007 ok in 1322 ms; rtx+frtx=4 ab=1 txf=0 mrxd=13512 (loss-phase drops so far 9079) blocks st=0 st=0
+21:36:17   note: 1 MAC drop(s) outside the loss phase so far in 1007 cycles
+21:36:18 cycle 1008 ok in 1332 ms; rtx+frtx=4 ab=1 txf=0 mrxd=13521 (loss-phase drops so far 9088) blocks st=0 st=0
+21:36:18   note: 1 MAC drop(s) outside the loss phase so far in 1008 cycles
+21:36:20 cycle 1009 ok in 1310 ms; rtx+frtx=4 ab=1 txf=0 mrxd=13530 (loss-phase drops so far 9097) blocks st=0 st=0
+21:36:20   note: 1 MAC drop(s) outside the loss phase so far in 1009 cycles
+21:36:21 cycle 1010 ok in 1342 ms; rtx+frtx=4 ab=1 txf=0 mrxd=13539 (loss-phase drops so far 9106) blocks st=0 st=0
+21:36:21   note: 1 MAC drop(s) outside the loss phase so far in 1010 cycles
+21:36:22 cycle 1011 ok in 1329 ms; rtx+frtx=4 ab=1 txf=0 mrxd=13548 (loss-phase drops so far 9115) blocks st=0 st=0
+21:36:22   note: 1 MAC drop(s) outside the loss phase so far in 1011 cycles
+21:36:24 cycle 1012 ok in 1323 ms; rtx+frtx=4 ab=1 txf=0 mrxd=13557 (loss-phase drops so far 9124) blocks st=0 st=0
+21:36:24   note: 1 MAC drop(s) outside the loss phase so far in 1012 cycles
+21:36:25 cycle 1013 ok in 1327 ms; rtx+frtx=4 ab=1 txf=0 mrxd=13566 (loss-phase drops so far 9133) blocks st=0 st=0
+21:36:25   note: 1 MAC drop(s) outside the loss phase so far in 1013 cycles
+21:36:26 cycle 1014 ok in 1321 ms; rtx+frtx=4 ab=1 txf=0 mrxd=13575 (loss-phase drops so far 9142) blocks st=0 st=0
+21:36:26   note: 1 MAC drop(s) outside the loss phase so far in 1014 cycles
+21:36:28 cycle 1015 ok in 1322 ms; rtx+frtx=4 ab=1 txf=0 mrxd=13584 (loss-phase drops so far 9151) blocks st=0 st=0
+21:36:28   note: 1 MAC drop(s) outside the loss phase so far in 1015 cycles
+21:36:29 cycle 1016 ok in 1311 ms; rtx+frtx=4 ab=1 txf=0 mrxd=13593 (loss-phase drops so far 9160) blocks st=0 st=0
+21:36:29   note: 1 MAC drop(s) outside the loss phase so far in 1016 cycles
+21:36:31 cycle 1017 ok in 1348 ms; rtx+frtx=4 ab=1 txf=0 mrxd=13602 (loss-phase drops so far 9169) blocks st=0 st=0
+21:36:31   note: 1 MAC drop(s) outside the loss phase so far in 1017 cycles
+21:36:32 cycle 1018 ok in 1330 ms; rtx+frtx=4 ab=1 txf=0 mrxd=13611 (loss-phase drops so far 9178) blocks st=0 st=0
+21:36:32   note: 1 MAC drop(s) outside the loss phase so far in 1018 cycles
+21:36:33 cycle 1019 ok in 1318 ms; rtx+frtx=4 ab=1 txf=0 mrxd=13620 (loss-phase drops so far 9187) blocks st=0 st=0
+21:36:33   note: 1 MAC drop(s) outside the loss phase so far in 1019 cycles
+21:36:35 cycle 1020 ok in 1332 ms; rtx+frtx=4 ab=1 txf=0 mrxd=13629 (loss-phase drops so far 9196) blocks st=0 st=0
+21:36:35   note: 1 MAC drop(s) outside the loss phase so far in 1020 cycles
+21:36:36 cycle 1021 ok in 1325 ms; rtx+frtx=4 ab=1 txf=0 mrxd=13638 (loss-phase drops so far 9205) blocks st=0 st=0
+21:36:36   note: 1 MAC drop(s) outside the loss phase so far in 1021 cycles
+21:36:37 cycle 1022 ok in 1314 ms; rtx+frtx=4 ab=1 txf=0 mrxd=13647 (loss-phase drops so far 9214) blocks st=0 st=0
+21:36:37   note: 1 MAC drop(s) outside the loss phase so far in 1022 cycles
+21:36:39 cycle 1023 ok in 1331 ms; rtx+frtx=4 ab=1 txf=0 mrxd=13656 (loss-phase drops so far 9223) blocks st=0 st=0
+21:36:39   note: 1 MAC drop(s) outside the loss phase so far in 1023 cycles
+21:36:40 cycle 1024 ok in 1323 ms; rtx+frtx=4 ab=1 txf=0 mrxd=13665 (loss-phase drops so far 9232) blocks st=0 st=0
+21:36:40   note: 1 MAC drop(s) outside the loss phase so far in 1024 cycles
+21:36:41 cycle 1025 ok in 1332 ms; rtx+frtx=4 ab=1 txf=0 mrxd=13674 (loss-phase drops so far 9241) blocks st=0 st=0
+21:36:41   note: 1 MAC drop(s) outside the loss phase so far in 1025 cycles
+21:36:43 cycle 1026 ok in 1327 ms; rtx+frtx=4 ab=1 txf=0 mrxd=13683 (loss-phase drops so far 9250) blocks st=0 st=0
+21:36:43   note: 1 MAC drop(s) outside the loss phase so far in 1026 cycles
+21:36:44 cycle 1027 ok in 1330 ms; rtx+frtx=4 ab=1 txf=0 mrxd=13692 (loss-phase drops so far 9259) blocks st=0 st=0
+21:36:44   note: 1 MAC drop(s) outside the loss phase so far in 1027 cycles
+21:36:45 cycle 1028 ok in 1348 ms; rtx+frtx=4 ab=1 txf=0 mrxd=13701 (loss-phase drops so far 9268) blocks st=0 st=0
+21:36:45   note: 1 MAC drop(s) outside the loss phase so far in 1028 cycles
+21:36:47 cycle 1029 ok in 1367 ms; rtx+frtx=4 ab=1 txf=0 mrxd=13710 (loss-phase drops so far 9277) blocks st=0 st=0
+21:36:47   note: 1 MAC drop(s) outside the loss phase so far in 1029 cycles
+21:36:48 cycle 1030 ok in 1325 ms; rtx+frtx=4 ab=1 txf=0 mrxd=13719 (loss-phase drops so far 9286) blocks st=0 st=0
+21:36:48   note: 1 MAC drop(s) outside the loss phase so far in 1030 cycles
+21:36:50 cycle 1031 ok in 1364 ms; rtx+frtx=4 ab=1 txf=0 mrxd=13728 (loss-phase drops so far 9295) blocks st=0 st=0
+21:36:50   note: 1 MAC drop(s) outside the loss phase so far in 1031 cycles
+21:36:51 cycle 1032 ok in 1388 ms; rtx+frtx=4 ab=1 txf=0 mrxd=13737 (loss-phase drops so far 9304) blocks st=0 st=0
+21:36:51   note: 1 MAC drop(s) outside the loss phase so far in 1032 cycles
+21:36:52 cycle 1033 ok in 1355 ms; rtx+frtx=4 ab=1 txf=0 mrxd=13746 (loss-phase drops so far 9313) blocks st=0 st=0
+21:36:52   note: 1 MAC drop(s) outside the loss phase so far in 1033 cycles
+21:36:54 cycle 1034 ok in 1338 ms; rtx+frtx=4 ab=1 txf=0 mrxd=13755 (loss-phase drops so far 9322) blocks st=0 st=0
+21:36:54   note: 1 MAC drop(s) outside the loss phase so far in 1034 cycles
+21:36:55 cycle 1035 ok in 1304 ms; rtx+frtx=4 ab=1 txf=0 mrxd=13764 (loss-phase drops so far 9331) blocks st=0 st=0
+21:36:55   note: 1 MAC drop(s) outside the loss phase so far in 1035 cycles
+21:36:56 cycle 1036 ok in 1321 ms; rtx+frtx=4 ab=1 txf=0 mrxd=13773 (loss-phase drops so far 9340) blocks st=0 st=0
+21:36:56   note: 1 MAC drop(s) outside the loss phase so far in 1036 cycles
+21:36:58 cycle 1037 ok in 1326 ms; rtx+frtx=4 ab=1 txf=0 mrxd=13782 (loss-phase drops so far 9349) blocks st=0 st=0
+21:36:58   note: 1 MAC drop(s) outside the loss phase so far in 1037 cycles
+21:36:59 cycle 1038 ok in 1329 ms; rtx+frtx=4 ab=1 txf=0 mrxd=13791 (loss-phase drops so far 9358) blocks st=0 st=0
+21:36:59   note: 1 MAC drop(s) outside the loss phase so far in 1038 cycles
+21:37:00 cycle 1039 ok in 1347 ms; rtx+frtx=4 ab=1 txf=0 mrxd=13800 (loss-phase drops so far 9367) blocks st=0 st=0
+21:37:00   note: 1 MAC drop(s) outside the loss phase so far in 1039 cycles
+21:37:02 cycle 1040 ok in 1398 ms; rtx+frtx=4 ab=1 txf=0 mrxd=13809 (loss-phase drops so far 9376) blocks st=0 st=0
+21:37:02   note: 1 MAC drop(s) outside the loss phase so far in 1040 cycles
+21:37:03 cycle 1041 ok in 1345 ms; rtx+frtx=4 ab=1 txf=0 mrxd=13818 (loss-phase drops so far 9385) blocks st=0 st=0
+21:37:03   note: 1 MAC drop(s) outside the loss phase so far in 1041 cycles
+21:37:05 cycle 1042 ok in 1344 ms; rtx+frtx=4 ab=1 txf=0 mrxd=13827 (loss-phase drops so far 9394) blocks st=0 st=0
+21:37:05   note: 1 MAC drop(s) outside the loss phase so far in 1042 cycles
+21:37:06 cycle 1043 ok in 1355 ms; rtx+frtx=4 ab=1 txf=0 mrxd=13836 (loss-phase drops so far 9403) blocks st=0 st=0
+21:37:06   note: 1 MAC drop(s) outside the loss phase so far in 1043 cycles
+21:37:07 cycle 1044 ok in 1381 ms; rtx+frtx=4 ab=1 txf=0 mrxd=13845 (loss-phase drops so far 9412) blocks st=0 st=0
+21:37:07   note: 1 MAC drop(s) outside the loss phase so far in 1044 cycles
+21:37:09 cycle 1045 ok in 1343 ms; rtx+frtx=4 ab=1 txf=0 mrxd=13854 (loss-phase drops so far 9421) blocks st=0 st=0
+21:37:09   note: 1 MAC drop(s) outside the loss phase so far in 1045 cycles
+21:37:10 cycle 1046 ok in 1426 ms; rtx+frtx=4 ab=1 txf=0 mrxd=13864 (loss-phase drops so far 9431) blocks st=0 st=0
+21:37:10   note: 1 MAC drop(s) outside the loss phase so far in 1046 cycles
+21:37:12 cycle 1047 ok in 1354 ms; rtx+frtx=4 ab=1 txf=0 mrxd=13873 (loss-phase drops so far 9440) blocks st=0 st=0
+21:37:12   note: 1 MAC drop(s) outside the loss phase so far in 1047 cycles
+21:37:13 cycle 1048 ok in 1358 ms; rtx+frtx=4 ab=1 txf=0 mrxd=13882 (loss-phase drops so far 9449) blocks st=0 st=0
+21:37:13   note: 1 MAC drop(s) outside the loss phase so far in 1048 cycles
+21:37:14 cycle 1049 ok in 1340 ms; rtx+frtx=4 ab=1 txf=0 mrxd=13891 (loss-phase drops so far 9458) blocks st=0 st=0
+21:37:14   note: 1 MAC drop(s) outside the loss phase so far in 1049 cycles

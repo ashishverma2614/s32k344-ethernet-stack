@@ -1,0 +1,1242 @@
+<!-- SPDX-License-Identifier: MIT. Copyright (c) 2026 Ashish kumar Verma. Released under the MIT license. -->
+<meta charset="utf-8">
+<title>Networking From The Wire Up</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A beginner's course in Ethernet and TCP/IP, built around the S32K344 and the FRDM-A-S32K344 board: PHY and RMII, frames, DMA rings, IP, ARP, ping, UDP, DHCP and TCP, with real captures.">
+<meta name="author" content="Ashish kumar Verma">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Networking From The Wire Up">
+<meta property="og:description" content="A beginner's course in Ethernet and TCP/IP, built around the S32K344 and the FRDM-A-S32K344 board: PHY and RMII, frames, DMA rings, IP, ARP, ping, UDP, DHCP and TCP, with real captures.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+
+<style>
+/* ============================================================
+   Tokens. The bare :root carries the COMPLETE light palette.
+   Dark redefines only these values, twice: once for the
+   un-stamped system-preference state, once for an explicit
+   toggle. Nothing below ever hardcodes a colour.
+   ============================================================ */
+:root {
+  --ground:      #F4F7F8;
+  --surface:     #FFFFFF;
+  --surface-2:   #ECF1F3;
+  --ink:         #16212A;
+  --ink-soft:    #556A75;
+  --ink-faint:   #8598A3;
+  --rule:        #D8E1E5;
+  --rule-strong: #B9C7CE;
+  --copper:      #A85D28;
+  --copper-soft: #F2E3D6;
+  --signal:      #10708A;
+  --signal-soft: #DCEDF2;
+  --pass:        #24714A;
+  --drop:        #A33A3A;
+  --shadow:      0 1px 2px rgba(22,33,42,.06), 0 8px 24px -12px rgba(22,33,42,.18);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ground:      #0C1317;
+    --surface:     #131E24;
+    --surface-2:   #182630;
+    --ink:         #E3EBEF;
+    --ink-soft:    #9AACB6;
+    --ink-faint:   #6C818C;
+    --rule:        #24343D;
+    --rule-strong: #3A4E59;
+    --copper:      #DB9257;
+    --copper-soft: #33241A;
+    --signal:      #56C2DD;
+    --signal-soft: #102A33;
+    --pass:        #63C994;
+    --drop:        #E38686;
+    --shadow:      0 1px 2px rgba(0,0,0,.4), 0 8px 24px -12px rgba(0,0,0,.6);
+  }
+}
+:root[data-theme="dark"] {
+  --ground:      #0C1317;
+  --surface:     #131E24;
+  --surface-2:   #182630;
+  --ink:         #E3EBEF;
+  --ink-soft:    #9AACB6;
+  --ink-faint:   #6C818C;
+  --rule:        #24343D;
+  --rule-strong: #3A4E59;
+  --copper:      #DB9257;
+  --copper-soft: #33241A;
+  --signal:      #56C2DD;
+  --signal-soft: #102A33;
+  --pass:        #63C994;
+  --drop:        #E38686;
+  --shadow:      0 1px 2px rgba(0,0,0,.4), 0 8px 24px -12px rgba(0,0,0,.6);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  background: var(--ground);
+  color: var(--ink);
+  font-family: "Source Serif 4", Georgia, "Times New Roman", serif;
+  font-size: 17px;
+  line-height: 1.68;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- Layout ---------- */
+.shell { display: grid; grid-template-columns: 250px minmax(0,1fr); gap: 0; }
+@media (max-width: 1000px) { .shell { grid-template-columns: 1fr; } }
+
+nav.rail {
+  position: sticky; top: 0; align-self: start;
+  height: 100vh; overflow-y: auto;
+  padding: 32px 20px 40px 28px;
+  border-right: 1px solid var(--rule);
+  background: var(--surface);
+}
+@media (max-width: 1000px) {
+  nav.rail { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--rule); padding: 20px; }
+}
+.rail-brand {
+  font-family: Archivo, "Helvetica Neue", Arial, sans-serif;
+  font-weight: 700; font-size: 15px; line-height: 1.25;
+  letter-spacing: -.01em; margin-bottom: 4px;
+}
+.rail-sub {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--ink-faint); margin-bottom: 22px;
+}
+.rail ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 1px; }
+.rail a {
+  display: grid; grid-template-columns: 22px 1fr; gap: 8px; align-items: baseline;
+  padding: 5px 8px; margin-left: -8px; border-radius: 4px;
+  text-decoration: none; color: var(--ink-soft);
+  font-family: Archivo, sans-serif; font-size: 13.5px; line-height: 1.35;
+}
+.rail a:hover { background: var(--surface-2); color: var(--ink); }
+.rail a .n {
+  font-family: "IBM Plex Mono", monospace; font-size: 11px;
+  color: var(--ink-faint); font-variant-numeric: tabular-nums;
+}
+.rail a:focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; }
+
+main { padding: 0 0 96px; min-width: 0; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 32px; }
+@media (max-width: 640px) { .wrap { padding: 0 18px; } }
+.col { max-width: 68ch; }
+
+/* ---------- Masthead ---------- */
+header.top {
+  border-bottom: 1px solid var(--rule);
+  background: var(--surface);
+  padding: 56px 0 44px;
+}
+.eyebrow {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 11px; letter-spacing: .16em; text-transform: uppercase;
+  color: var(--copper); margin-bottom: 16px;
+}
+h1 {
+  font-family: Archivo, sans-serif; font-weight: 700;
+  font-size: clamp(34px, 5.4vw, 56px); line-height: 1.04;
+  letter-spacing: -.025em; margin: 0 0 18px; text-wrap: balance;
+}
+.standfirst { font-size: 20px; line-height: 1.55; color: var(--ink-soft); max-width: 60ch; margin: 0; }
+
+.facts {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0; margin-top: 36px; border-top: 1px solid var(--rule);
+}
+.fact { padding: 14px 16px 14px 0; border-right: 1px solid var(--rule); }
+.fact:last-child { border-right: 0; }
+.fact dt {
+  font-family: "IBM Plex Mono", monospace; font-size: 10px;
+  letter-spacing: .12em; text-transform: uppercase; color: var(--ink-faint); margin-bottom: 4px;
+}
+.fact dd {
+  margin: 0; font-family: "IBM Plex Mono", monospace; font-size: 14px;
+  color: var(--ink); font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Chapters ---------- */
+section.ch { padding: 64px 0 8px; border-bottom: 1px solid var(--rule); }
+section.ch:last-of-type { border-bottom: 0; }
+.ch-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 6px; }
+.ch-num {
+  font-family: "IBM Plex Mono", monospace; font-size: 12px; font-weight: 600;
+  color: var(--copper); letter-spacing: .08em; padding-top: 4px;
+}
+h2 {
+  font-family: Archivo, sans-serif; font-weight: 700;
+  font-size: clamp(25px, 3.2vw, 33px); line-height: 1.14; letter-spacing: -.02em;
+  margin: 0; text-wrap: balance;
+}
+h3 {
+  font-family: Archivo, sans-serif; font-weight: 600;
+  font-size: 19px; line-height: 1.3; letter-spacing: -.01em;
+  margin: 38px 0 10px; text-wrap: balance;
+}
+.q {
+  font-family: "IBM Plex Mono", monospace; font-size: 11.5px;
+  color: var(--ink-faint); margin: 0 0 24px; line-height: 1.6;
+  padding-left: 2px;
+}
+p { margin: 0 0 17px; }
+.col > p, .col > ul, .col > ol { max-width: 68ch; }
+strong { font-weight: 600; color: var(--ink); }
+em { font-style: italic; }
+code, .mono {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: .88em; background: var(--surface-2);
+  padding: .1em .34em; border-radius: 3px; color: var(--ink);
+}
+ul, ol { margin: 0 0 17px; padding-left: 1.15em; }
+li { margin-bottom: 7px; }
+li::marker { color: var(--ink-faint); }
+
+/* ---------- Board callout ---------- */
+.board {
+  margin: 26px 0; padding: 18px 20px 16px;
+  background: var(--copper-soft);
+  border-left: 3px solid var(--copper);
+  border-radius: 0 5px 5px 0;
+}
+.board .tag {
+  font-family: "IBM Plex Mono", monospace; font-size: 10px;
+  letter-spacing: .14em; text-transform: uppercase; color: var(--copper);
+  display: block; margin-bottom: 7px;
+}
+.board p:last-child { margin-bottom: 0; }
+.board p { font-size: 16px; }
+
+/* ---------- Aside: the trap ---------- */
+.trap {
+  margin: 26px 0; padding: 18px 20px 16px;
+  background: var(--surface); border: 1px solid var(--rule);
+  border-radius: 5px; box-shadow: var(--shadow);
+}
+.trap .tag {
+  font-family: "IBM Plex Mono", monospace; font-size: 10px;
+  letter-spacing: .14em; text-transform: uppercase; color: var(--drop);
+  display: block; margin-bottom: 7px;
+}
+.trap p:last-child { margin-bottom: 0; }
+.trap p { font-size: 16px; }
+
+/* ---------- Figures ---------- */
+figure {
+  margin: 34px 0; padding: 0;
+  max-width: 100%;
+}
+figure .frame {
+  background: var(--surface); border: 1px solid var(--rule);
+  border-radius: 6px; padding: 22px 20px 18px;
+  overflow-x: auto; box-shadow: var(--shadow);
+}
+figure svg { display: block; max-width: 100%; height: auto; color: var(--ink); }
+figcaption {
+  margin-top: 11px; font-size: 14.5px; line-height: 1.55;
+  color: var(--ink-soft); max-width: 66ch;
+}
+figcaption b { color: var(--ink); font-weight: 600; }
+
+/* ---------- Tables ---------- */
+.tbl-wrap { overflow-x: auto; margin: 26px 0; }
+table { border-collapse: collapse; width: 100%; font-size: 14.5px; }
+th, td {
+  text-align: left; padding: 9px 14px 9px 0;
+  border-bottom: 1px solid var(--rule); vertical-align: top;
+}
+th {
+  font-family: Archivo, sans-serif; font-weight: 600; font-size: 12px;
+  letter-spacing: .04em; text-transform: uppercase; color: var(--ink-faint);
+  border-bottom: 1px solid var(--rule-strong);
+}
+td.m, th.m { font-family: "IBM Plex Mono", monospace; font-variant-numeric: tabular-nums; }
+tbody tr:last-child td { border-bottom: 0; }
+
+/* ---------- Byte dump ---------- */
+.dump {
+  font-family: "IBM Plex Mono", monospace; font-size: 13px; line-height: 1.75;
+  background: var(--surface); border: 1px solid var(--rule); border-radius: 6px;
+  padding: 16px 18px; overflow-x: auto; margin: 26px 0;
+}
+.dump .off { color: var(--ink-faint); }
+.dump .eth { color: var(--copper); }
+.dump .ip  { color: var(--signal); }
+.dump .icmp { color: var(--pass); }
+.dump .lbl { color: var(--ink-soft); }
+
+/* ---------- Key line ---------- */
+.key {
+  font-family: Archivo, sans-serif; font-weight: 600;
+  font-size: 20px; line-height: 1.4; letter-spacing: -.01em;
+  color: var(--ink); margin: 30px 0; padding-left: 16px;
+  border-left: 3px solid var(--signal); max-width: 58ch; text-wrap: balance;
+}
+
+/* ---------- Footer ---------- */
+footer {
+  border-top: 1px solid var(--rule); margin-top: 60px; padding: 34px 0 0;
+  font-size: 14.5px; color: var(--ink-soft);
+}
+footer p { max-width: 66ch; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
+</style>
+
+<div class="shell">
+
+<nav class="rail">
+  <div class="rail-brand">Networking<br>From The Wire Up</div>
+  <div class="rail-sub">FRDM-A-S32K344</div>
+  <ol>
+    <li><a href="#c1"><span class="n">01</span><span>Two machines, one wire</span></a></li>
+    <li><a href="#c2"><span class="n">02</span><span>Why layers exist</span></a></li>
+    <li><a href="#c3"><span class="n">03</span><span>Electricity becomes bits</span></a></li>
+    <li><a href="#c4"><span class="n">04</span><span>The Ethernet frame</span></a></li>
+    <li><a href="#c5"><span class="n">05</span><span>Rings and DMA</span></a></li>
+    <li><a href="#c6"><span class="n">06</span><span>IP and addresses</span></a></li>
+    <li><a href="#c7"><span class="n">07</span><span>ARP, the missing link</span></a></li>
+    <li><a href="#c8"><span class="n">08</span><span>What ping really is</span></a></li>
+    <li><a href="#c9"><span class="n">09</span><span>Ports and UDP</span></a></li>
+    <li><a href="#c10"><span class="n">10</span><span>TCP, on the wire</span></a></li>
+    <li><a href="#c11"><span class="n">11</span><span>One ping, end to end</span></a></li>
+    <li><a href="#c12"><span class="n">12</span><span>Your stack, mapped</span></a></li>
+  </ol>
+</nav>
+
+<main>
+
+<header class="top">
+  <div class="wrap">
+    <div class="eyebrow">A course built around one board</div>
+    <h1>Networking From The Wire Up</h1>
+    <p class="standfirst">Everything between a copper wire and a working <span class="mono">ping</span> — explained from nothing, and anchored at every step to the board on your desk.</p>
+    <dl class="facts">
+      <div class="fact"><dt>Board</dt><dd>FRDM-A-S32K344</dd></div>
+      <div class="fact"><dt>MAC address</dt><dd>02:00:00:00:00:01</dd></div>
+      <div class="fact"><dt>IP address</dt><dd>169.254.100.50</dd></div>
+      <div class="fact"><dt>PHY</dt><dd>KSZ8091 · 100M full</dd></div>
+      <div class="fact"><dt>Round trip</dt><dd>≈1 ms</dd></div>
+    </dl>
+  </div>
+</header>
+
+<div class="wrap">
+
+<!-- ================= 1 ================= -->
+<section class="ch" id="c1">
+  <div class="col">
+    <div class="ch-head"><span class="ch-num">01</span><h2>Two machines, one wire</h2></div>
+    <p class="q">By the end: you can name the four separate problems that any network has to solve, and say why they are separate.</p>
+
+    <p>Put two computers on a desk and run a wire between them. You want one to send the word <em>hello</em> to the other. It sounds like one problem. It is actually four, and almost everything confusing about networking comes from people mixing them up.</p>
+
+    <p><strong>First: get a bit across.</strong> A wire carries voltage, not information. To send a <span class="mono">1</span> you have to agree what a <span class="mono">1</span> looks like electrically — how many volts, for how long — and the receiver has to know exactly when to look. Get the timing wrong by a fraction and you read the wrong bit.</p>
+
+    <p><strong>Second: know who it is for.</strong> A desk with two machines is easy. Add a third and the wire becomes a shared room where everyone hears everything. Now every message needs a name on it, and every machine needs a name.</p>
+
+    <p><strong>Third: know if it arrived, and in one piece.</strong> Electrical noise flips bits. The receiver needs a way to tell a corrupted message from a good one — otherwise it acts on garbage.</p>
+
+    <p><strong>Fourth: know what it means.</strong> Even a perfectly delivered pile of bytes is meaningless until sender and receiver agree that <em>these</em> bytes are a filename and <em>those</em> are a length.</p>
+
+    <p class="key">Every one of these has a different right answer, and the answers change at different rates. That is the entire reason networking is built in layers.</p>
+
+    <div class="board">
+      <span class="tag">On your board</span>
+      <p>All four are already solved and running. Problem 1 is the KSZ8091 chip and the 50&nbsp;MHz clock. Problem 2 is the MAC address <span class="mono">02:00:00:00:00:01</span>. Problem 3 is a 4-byte checksum the hardware appends and checks. Problem 4 is the code in <span class="mono">eth/net/</span>. This document takes them one at a time.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 2 ================= -->
+<section class="ch" id="c2">
+  <div class="col">
+    <div class="ch-head"><span class="ch-num">02</span><h2>Why layers exist</h2></div>
+    <p class="q">By the end: you can explain what a layer actually <em>is</em>, and why swapping Wi-Fi for a cable changes nothing above it.</p>
+
+    <p>A layer is a piece of the problem with a promise attached. Each layer promises the layer above it one specific service, and in exchange it does not care at all what the layer above is doing.</p>
+
+    <p>Ethernet promises: <em>give me up to 1500 bytes and the name of a machine on this wire, and I will deliver those bytes to it, or lose them entirely — I will never hand over a corrupted copy.</em> That is the whole contract. Ethernet does not know what your bytes mean and does not care.</p>
+
+    <p>IP sits on top and promises something different: <em>give me bytes and the address of a machine anywhere in the world, and I will get them there — probably.</em> IP builds a global reach out of many local hops.</p>
+
+    <p>The payoff is that each layer can be replaced without touching the others. Your board speaks Ethernet over copper. Swap in Wi-Fi and every line of your IP, ARP and ICMP code stays exactly as it is, because none of it ever knew there was copper.</p>
+
+    <h3>Encapsulation: layers in the actual bytes</h3>
+
+    <p>Layers are not just a diagram. They are physically visible in the bytes on the wire. Each layer wraps the layer above it in a header, like putting a letter in an envelope and that envelope in a bigger one.</p>
+
+    <figure>
+      <div class="frame">
+        <svg viewBox="0 0 900 330" role="img" aria-label="Encapsulation: a 32-byte ping payload gains an ICMP header, then an IP header, then an Ethernet header and trailer, ending as a 74-byte frame on the wire.">
+          <defs>
+            <marker id="ar1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 0 L 10 5 L 0 10 z" fill="currentColor"/>
+            </marker>
+          </defs>
+
+          <!-- level 4: payload only -->
+          <text x="0" y="20" font-family="IBM Plex Mono, monospace" font-size="11" fill="currentColor" opacity=".6">WHAT YOU WANT TO SEND</text>
+          <rect x="330" y="30" width="240" height="34" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <text x="450" y="52" font-family="Archivo, sans-serif" font-size="13" text-anchor="middle" fill="currentColor">32 bytes of data</text>
+
+          <line x1="450" y1="64" x2="450" y2="88" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar1)"/>
+
+          <!-- level 3: + ICMP -->
+          <text x="0" y="108" font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--pass)">ICMP ADDS 8 BYTES</text>
+          <rect x="250" y="92" width="80" height="34" rx="3" fill="var(--surface-2)" stroke="var(--pass)" stroke-width="1.5"/>
+          <text x="290" y="114" font-family="IBM Plex Mono, monospace" font-size="11" text-anchor="middle" fill="var(--pass)">ICMP 8</text>
+          <rect x="330" y="92" width="240" height="34" rx="3" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".45"/>
+          <text x="450" y="114" font-family="Archivo, sans-serif" font-size="12" text-anchor="middle" fill="currentColor" opacity=".6">data</text>
+
+          <line x1="450" y1="126" x2="450" y2="150" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar1)"/>
+
+          <!-- level 2: + IP -->
+          <text x="0" y="170" font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--signal)">IP ADDS 20 BYTES</text>
+          <rect x="130" y="154" width="120" height="34" rx="3" fill="var(--signal-soft)" stroke="var(--signal)" stroke-width="1.5"/>
+          <text x="190" y="176" font-family="IBM Plex Mono, monospace" font-size="11" text-anchor="middle" fill="var(--signal)">IP 20</text>
+          <rect x="250" y="154" width="80" height="34" rx="3" fill="none" stroke="var(--pass)" stroke-width="1.5" opacity=".5"/>
+          <text x="290" y="176" font-family="IBM Plex Mono, monospace" font-size="10" text-anchor="middle" fill="var(--pass)" opacity=".8">ICMP</text>
+          <rect x="330" y="154" width="240" height="34" rx="3" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".35"/>
+          <text x="450" y="176" font-family="Archivo, sans-serif" font-size="12" text-anchor="middle" fill="currentColor" opacity=".5">data</text>
+
+          <line x1="450" y1="188" x2="450" y2="212" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar1)"/>
+
+          <!-- level 1: + Ethernet -->
+          <text x="0" y="232" font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--copper)">ETHERNET ADDS 14 + 4</text>
+          <rect x="10" y="216" width="120" height="34" rx="3" fill="var(--copper-soft)" stroke="var(--copper)" stroke-width="1.5"/>
+          <text x="70" y="238" font-family="IBM Plex Mono, monospace" font-size="11" text-anchor="middle" fill="var(--copper)">ETH 14</text>
+          <rect x="130" y="216" width="120" height="34" rx="3" fill="none" stroke="var(--signal)" stroke-width="1.5" opacity=".5"/>
+          <text x="190" y="238" font-family="IBM Plex Mono, monospace" font-size="10" text-anchor="middle" fill="var(--signal)" opacity=".8">IP</text>
+          <rect x="250" y="216" width="80" height="34" rx="3" fill="none" stroke="var(--pass)" stroke-width="1.5" opacity=".4"/>
+          <text x="290" y="238" font-family="IBM Plex Mono, monospace" font-size="10" text-anchor="middle" fill="var(--pass)" opacity=".7">ICMP</text>
+          <rect x="330" y="216" width="240" height="34" rx="3" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".3"/>
+          <text x="450" y="238" font-family="Archivo, sans-serif" font-size="12" text-anchor="middle" fill="currentColor" opacity=".45">data</text>
+          <rect x="570" y="216" width="70" height="34" rx="3" fill="var(--copper-soft)" stroke="var(--copper)" stroke-width="1.5"/>
+          <text x="605" y="238" font-family="IBM Plex Mono, monospace" font-size="11" text-anchor="middle" fill="var(--copper)">FCS 4</text>
+
+          <!-- ruler -->
+          <line x1="10" y1="276" x2="640" y2="276" stroke="currentColor" stroke-width="1" opacity=".35"/>
+          <line x1="10" y1="272" x2="10" y2="280" stroke="currentColor" stroke-width="1" opacity=".35"/>
+          <line x1="640" y1="272" x2="640" y2="280" stroke="currentColor" stroke-width="1" opacity=".35"/>
+          <text x="325" y="296" font-family="IBM Plex Mono, monospace" font-size="11" text-anchor="middle" fill="currentColor" opacity=".65">74 bytes actually on the wire</text>
+
+          <text x="680" y="238" font-family="Archivo, sans-serif" font-size="12" fill="currentColor" opacity=".7">the wire</text>
+          <text x="680" y="254" font-family="Archivo, sans-serif" font-size="12" fill="currentColor" opacity=".7">sees only this</text>
+        </svg>
+      </div>
+      <figcaption>A 32-byte <span class="mono">ping</span> becomes a 74-byte frame. Each layer wraps the one above and <b>never looks inside it</b>. The Ethernet hardware moves 74 bytes and has no idea any of it is a ping.</figcaption>
+    </figure>
+
+    <p>Read that diagram backwards and you have the receiver's job: strip the Ethernet header, hand the rest to IP; strip the IP header, hand the rest to ICMP; strip the ICMP header, and what remains is the 32 bytes someone sent you.</p>
+  </div>
+</section>
+
+<!-- ================= 3 ================= -->
+<section class="ch" id="c3">
+  <div class="col">
+    <div class="ch-head"><span class="ch-num">03</span><h2>Electricity becomes bits</h2></div>
+    <p class="q">By the end: you can explain what a PHY does, why a clock wire exists, and how 2 wires carry 100 million bits a second.</p>
+
+    <p>At the bottom is a physical fact: a voltage on copper. Turning that into reliable bits is a genuinely hard analogue problem, and it is why a separate chip exists to do it.</p>
+
+    <h3>The PHY</h3>
+
+    <p>The <strong>PHY</strong> (physical layer transceiver) is the chip that speaks electricity on one side and digital logic on the other. Yours is a Microchip <strong>KSZ8091</strong>. On the cable side it drives and senses differential voltages on twisted pairs; on the chip side it hands your microcontroller plain digital bits.</p>
+
+    <p>It also does the things you never think about: detecting whether a cable is plugged in, and <strong>auto-negotiation</strong> — a conversation with the device at the other end where they agree on speed and duplex. That is what produces "100 Mbps full duplex" on your board.</p>
+
+    <div class="trap">
+      <span class="tag">The thing that surprises people</span>
+      <p>The PHY and the MAC are <em>different chips</em> with a bus between them. Almost every "the link is up but no data moves" problem lives on that bus, not in the cable. On your board that bus is called RMII.</p>
+    </div>
+
+    <h3>RMII: ten wires, and why</h3>
+
+    <p>RMII stands for Reduced Media Independent Interface — "reduced" because an earlier version needed twice as many wires. Here is what actually connects your MCU to the PHY.</p>
+
+    <figure>
+      <div class="frame">
+        <svg viewBox="0 0 880 340" role="img" aria-label="RMII wiring: the S32K344 MAC connects to the KSZ8091 PHY over transmit, receive, clock and management wires; the PHY connects through magnetics to the RJ45 socket.">
+          <defs>
+            <marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 0 L 10 5 L 0 10 z" fill="currentColor"/>
+            </marker>
+            <marker id="ar2s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--signal)"/>
+            </marker>
+            <marker id="ar2c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--copper)"/>
+            </marker>
+          </defs>
+
+          <!-- MCU -->
+          <rect x="10" y="40" width="150" height="230" rx="5" fill="var(--surface-2)" stroke="currentColor" stroke-width="1.5"/>
+          <text x="85" y="66" font-family="Archivo, sans-serif" font-size="13" font-weight="600" text-anchor="middle" fill="currentColor">S32K344</text>
+          <text x="85" y="83" font-family="IBM Plex Mono, monospace" font-size="10" text-anchor="middle" fill="currentColor" opacity=".65">MAC (DWC_EQOS)</text>
+
+          <!-- PHY -->
+          <rect x="420" y="40" width="150" height="230" rx="5" fill="var(--surface-2)" stroke="currentColor" stroke-width="1.5"/>
+          <text x="495" y="66" font-family="Archivo, sans-serif" font-size="13" font-weight="600" text-anchor="middle" fill="currentColor">KSZ8091</text>
+          <text x="495" y="83" font-family="IBM Plex Mono, monospace" font-size="10" text-anchor="middle" fill="currentColor" opacity=".65">PHY</text>
+
+          <!-- magnetics + jack -->
+          <rect x="650" y="95" width="70" height="120" rx="5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <text x="685" y="150" font-family="IBM Plex Mono, monospace" font-size="10" text-anchor="middle" fill="currentColor" opacity=".7">mag-</text>
+          <text x="685" y="164" font-family="IBM Plex Mono, monospace" font-size="10" text-anchor="middle" fill="currentColor" opacity=".7">netics</text>
+          <rect x="760" y="95" width="60" height="120" rx="5" fill="var(--surface-2)" stroke="currentColor" stroke-width="1.5"/>
+          <text x="790" y="150" font-family="IBM Plex Mono, monospace" font-size="10" text-anchor="middle" fill="currentColor">RJ45</text>
+          <text x="790" y="164" font-family="IBM Plex Mono, monospace" font-size="10" text-anchor="middle" fill="currentColor">J7</text>
+          <line x1="570" y1="155" x2="646" y2="155" stroke="currentColor" stroke-width="1.5"/>
+          <line x1="720" y1="155" x2="756" y2="155" stroke="currentColor" stroke-width="1.5"/>
+
+          <!-- TX group -->
+          <text x="290" y="106" font-family="IBM Plex Mono, monospace" font-size="10" text-anchor="middle" fill="var(--copper)">TXD0 · TXD1 · TX_EN</text>
+          <line x1="162" y1="118" x2="416" y2="118" stroke="var(--copper)" stroke-width="2" marker-end="url(#ar2c)"/>
+          <text x="290" y="134" font-family="Archivo, sans-serif" font-size="11" text-anchor="middle" fill="currentColor" opacity=".6">2 data bits + "valid" · out</text>
+
+          <!-- RX group -->
+          <text x="290" y="170" font-family="IBM Plex Mono, monospace" font-size="10" text-anchor="middle" fill="var(--signal)">RXD0 · RXD1 · RX_DV · RX_ER</text>
+          <line x1="416" y1="182" x2="162" y2="182" stroke="var(--signal)" stroke-width="2" marker-end="url(#ar2s)"/>
+          <text x="290" y="198" font-family="Archivo, sans-serif" font-size="11" text-anchor="middle" fill="currentColor" opacity=".6">2 data bits + "valid" + "error" · in</text>
+
+          <!-- clock -->
+          <text x="290" y="230" font-family="IBM Plex Mono, monospace" font-size="10" text-anchor="middle" fill="currentColor">REF_CLK &#8212; 50 MHz</text>
+          <line x1="416" y1="242" x2="162" y2="242" stroke="currentColor" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#ar2)"/>
+          <text x="290" y="258" font-family="Archivo, sans-serif" font-size="11" text-anchor="middle" fill="currentColor" opacity=".6">when to look at the wires</text>
+
+          <!-- MDIO -->
+          <text x="290" y="292" font-family="IBM Plex Mono, monospace" font-size="10" text-anchor="middle" fill="currentColor" opacity=".75">MDIO · MDC</text>
+          <line x1="162" y1="304" x2="416" y2="304" stroke="currentColor" stroke-width="1.5" opacity=".55" marker-end="url(#ar2)" marker-start="url(#ar2)"/>
+          <text x="290" y="322" font-family="Archivo, sans-serif" font-size="11" text-anchor="middle" fill="currentColor" opacity=".6">management: ask the PHY questions</text>
+        </svg>
+      </div>
+      <figcaption>Data flows on the coloured wires. The dashed 50&nbsp;MHz <b>REF_CLK</b> is what makes them readable; the bottom pair is a separate side-channel for asking the PHY about itself. <b>MDIO works even when the datapath is completely dead</b> — which is exactly why it is the first thing to test.</figcaption>
+    </figure>
+
+    <h3>Why there has to be a clock</h3>
+
+    <p>The transmit wires are just two voltages. Held high, they are indistinguishable from ten thousand identical <span class="mono">1</span> bits. Something must say <em>now</em> — and that is REF_CLK, ticking 50 million times a second. On each tick, both sides sample the two data wires together.</p>
+
+    <p>Two bits per tick, 50 million ticks per second, is 100 million bits per second. That is where the "100" in 100BASE-TX comes from, and it is why RMII needs a 50&nbsp;MHz clock and not a 100&nbsp;MHz one.</p>
+
+    <div class="board">
+      <span class="tag">On your board</span>
+      <p>The transmit pins are <span class="mono">PTB5</span>, <span class="mono">PTB4</span> and <span class="mono">PTE9</span>; receive is <span class="mono">PTD9</span>, <span class="mono">PTD8</span>, <span class="mono">PTC15</span>, <span class="mono">PTC16</span>; the clock arrives on <span class="mono">PTC0</span>. Every one of those had to be routed to the right internal function before a single byte could move — and a wrong value produced a link that came up perfectly while no data crossed at all.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 4 ================= -->
+<section class="ch" id="c4">
+  <div class="col">
+    <div class="ch-head"><span class="ch-num">04</span><h2>The Ethernet frame</h2></div>
+    <p class="q">By the end: you can read a frame byte by byte, and explain why 02:00:00:00:00:01 is a legitimate address to invent.</p>
+
+    <p>A <strong>frame</strong> is one delivery. It has a header saying who it is for and who it is from, the data, and a checksum. That is all.</p>
+
+    <figure>
+      <div class="frame">
+        <svg viewBox="0 0 880 190" role="img" aria-label="Ethernet frame layout: 6-byte destination, 6-byte source, 2-byte EtherType, 46 to 1500 bytes of payload, and a 4-byte frame check sequence.">
+          <rect x="10"  y="52" width="130" height="46" rx="3" fill="var(--copper-soft)" stroke="var(--copper)" stroke-width="1.5"/>
+          <rect x="140" y="52" width="130" height="46" rx="3" fill="var(--copper-soft)" stroke="var(--copper)" stroke-width="1.5"/>
+          <rect x="270" y="52" width="90"  height="46" rx="3" fill="var(--copper-soft)" stroke="var(--copper)" stroke-width="1.5"/>
+          <rect x="360" y="52" width="380" height="46" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <rect x="740" y="52" width="110" height="46" rx="3" fill="var(--copper-soft)" stroke="var(--copper)" stroke-width="1.5"/>
+
+          <text x="75"  y="72" font-family="Archivo, sans-serif" font-size="12" text-anchor="middle" fill="currentColor">Destination</text>
+          <text x="75"  y="89" font-family="IBM Plex Mono, monospace" font-size="10" text-anchor="middle" fill="var(--copper)">6 bytes</text>
+          <text x="205" y="72" font-family="Archivo, sans-serif" font-size="12" text-anchor="middle" fill="currentColor">Source</text>
+          <text x="205" y="89" font-family="IBM Plex Mono, monospace" font-size="10" text-anchor="middle" fill="var(--copper)">6 bytes</text>
+          <text x="315" y="72" font-family="Archivo, sans-serif" font-size="12" text-anchor="middle" fill="currentColor">Type</text>
+          <text x="315" y="89" font-family="IBM Plex Mono, monospace" font-size="10" text-anchor="middle" fill="var(--copper)">2</text>
+          <text x="550" y="72" font-family="Archivo, sans-serif" font-size="12" text-anchor="middle" fill="currentColor">Payload</text>
+          <text x="550" y="89" font-family="IBM Plex Mono, monospace" font-size="10" text-anchor="middle" fill="currentColor" opacity=".7">46 &#8211; 1500 bytes</text>
+          <text x="795" y="72" font-family="Archivo, sans-serif" font-size="12" text-anchor="middle" fill="currentColor">FCS</text>
+          <text x="795" y="89" font-family="IBM Plex Mono, monospace" font-size="10" text-anchor="middle" fill="var(--copper)">4</text>
+
+          <text x="10" y="34" font-family="IBM Plex Mono, monospace" font-size="10" fill="currentColor" opacity=".55">HEADER &#8212; 14 BYTES, ALWAYS</text>
+          <line x1="10" y1="40" x2="360" y2="40" stroke="var(--copper)" stroke-width="1" opacity=".5"/>
+
+          <text x="740" y="34" font-family="IBM Plex Mono, monospace" font-size="10" fill="currentColor" opacity=".55">CHECKSUM</text>
+          <line x1="740" y1="40" x2="850" y2="40" stroke="var(--copper)" stroke-width="1" opacity=".5"/>
+
+          <text x="10" y="128" font-family="IBM Plex Mono, monospace" font-size="11" fill="currentColor" opacity=".8">02 00 00 00 00 01</text>
+          <text x="140" y="128" font-family="IBM Plex Mono, monospace" font-size="11" fill="currentColor" opacity=".8">&#8203; …sender…</text>
+          <text x="272" y="128" font-family="IBM Plex Mono, monospace" font-size="11" fill="currentColor" opacity=".8">08 00</text>
+          <text x="362" y="128" font-family="IBM Plex Mono, monospace" font-size="11" fill="currentColor" opacity=".8">45 00 00 3C …</text>
+          <text x="742" y="128" font-family="IBM Plex Mono, monospace" font-size="11" fill="currentColor" opacity=".8">by hardware</text>
+
+          <text x="10" y="156" font-family="Archivo, sans-serif" font-size="11.5" fill="currentColor" opacity=".62">your board</text>
+          <text x="272" y="156" font-family="Archivo, sans-serif" font-size="11.5" fill="var(--signal)">0x0800 = "IPv4 inside"</text>
+          <text x="362" y="156" font-family="Archivo, sans-serif" font-size="11.5" fill="currentColor" opacity=".62">the IP packet from chapter 2</text>
+        </svg>
+      </div>
+      <figcaption>The <b>Type</b> field is the hinge of the whole design: two bytes that tell the receiver which piece of software to hand the payload to. <span class="mono">0x0800</span> means IPv4, <span class="mono">0x0806</span> means ARP.</figcaption>
+    </figure>
+
+    <h3>MAC addresses</h3>
+
+    <p>Six bytes, globally unique, normally burned into the chip at the factory. The first three identify the manufacturer; the last three are their serial number.</p>
+
+    <p>But two bits in the very first byte change the meaning entirely:</p>
+
+    <figure>
+      <div class="frame">
+        <svg viewBox="0 0 720 210" role="img" aria-label="Anatomy of the MAC address 02:00:00:00:00:01, showing bit 0 as the individual-versus-group flag and bit 1 as the locally-administered flag.">
+          <text x="10" y="24" font-family="IBM Plex Mono, monospace" font-size="18" fill="currentColor">02</text>
+          <text x="46" y="24" font-family="IBM Plex Mono, monospace" font-size="18" fill="currentColor" opacity=".45">:00:00:00:00:</text>
+          <text x="228" y="24" font-family="IBM Plex Mono, monospace" font-size="18" fill="currentColor">01</text>
+
+          <!-- bit boxes for 0x02 -->
+          <g>
+            <rect x="10"  y="52" width="34" height="34" rx="3" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".5"/>
+            <rect x="44"  y="52" width="34" height="34" rx="3" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".5"/>
+            <rect x="78"  y="52" width="34" height="34" rx="3" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".5"/>
+            <rect x="112" y="52" width="34" height="34" rx="3" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".5"/>
+            <rect x="146" y="52" width="34" height="34" rx="3" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".5"/>
+            <rect x="180" y="52" width="34" height="34" rx="3" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".5"/>
+            <rect x="214" y="52" width="34" height="34" rx="3" fill="var(--copper-soft)" stroke="var(--copper)" stroke-width="1.8"/>
+            <rect x="248" y="52" width="34" height="34" rx="3" fill="var(--signal-soft)" stroke="var(--signal)" stroke-width="1.8"/>
+          </g>
+          <text x="27"  y="75" font-family="IBM Plex Mono, monospace" font-size="14" text-anchor="middle" fill="currentColor" opacity=".55">0</text>
+          <text x="61"  y="75" font-family="IBM Plex Mono, monospace" font-size="14" text-anchor="middle" fill="currentColor" opacity=".55">0</text>
+          <text x="95"  y="75" font-family="IBM Plex Mono, monospace" font-size="14" text-anchor="middle" fill="currentColor" opacity=".55">0</text>
+          <text x="129" y="75" font-family="IBM Plex Mono, monospace" font-size="14" text-anchor="middle" fill="currentColor" opacity=".55">0</text>
+          <text x="163" y="75" font-family="IBM Plex Mono, monospace" font-size="14" text-anchor="middle" fill="currentColor" opacity=".55">0</text>
+          <text x="197" y="75" font-family="IBM Plex Mono, monospace" font-size="14" text-anchor="middle" fill="currentColor" opacity=".55">0</text>
+          <text x="231" y="75" font-family="IBM Plex Mono, monospace" font-size="14" text-anchor="middle" fill="var(--copper)">1</text>
+          <text x="265" y="75" font-family="IBM Plex Mono, monospace" font-size="14" text-anchor="middle" fill="var(--signal)">0</text>
+
+          <line x1="231" y1="90" x2="231" y2="112" stroke="var(--copper)" stroke-width="1.3"/>
+          <line x1="231" y1="112" x2="330" y2="112" stroke="var(--copper)" stroke-width="1.3"/>
+          <text x="338" y="108" font-family="Archivo, sans-serif" font-size="12.5" font-weight="600" fill="var(--copper)">Locally administered</text>
+          <text x="338" y="126" font-family="Archivo, sans-serif" font-size="12" fill="currentColor" opacity=".7">&#8220;I made this address up, and that is allowed.&#8221;</text>
+
+          <line x1="265" y1="90" x2="265" y2="156" stroke="var(--signal)" stroke-width="1.3"/>
+          <line x1="265" y1="156" x2="330" y2="156" stroke="var(--signal)" stroke-width="1.3"/>
+          <text x="338" y="152" font-family="Archivo, sans-serif" font-size="12.5" font-weight="600" fill="var(--signal)">Individual, not group</text>
+          <text x="338" y="170" font-family="Archivo, sans-serif" font-size="12" fill="currentColor" opacity=".7">one machine, not a broadcast</text>
+
+          <text x="10" y="200" font-family="Archivo, sans-serif" font-size="12" fill="currentColor" opacity=".6">Set both bits and you get ff:ff:ff:ff:ff:ff &#8212; the broadcast address every station accepts.</text>
+        </svg>
+      </div>
+      <figcaption>Your board's address is invented, not bought — and the <b>locally administered</b> bit is what makes that legitimate rather than a collision risk.</figcaption>
+    </figure>
+
+    <h3>Two sizes that matter</h3>
+
+    <p><strong>The minimum is 46 bytes of payload.</strong> Send fewer and the hardware pads with zeros. This is a fossil from the era of shared coaxial cable: a frame had to be long enough to still be transmitting when a collision came back down the wire. Nobody uses shared coax now; the rule remains.</p>
+
+    <p><strong>The maximum is 1500 bytes.</strong> This is the <strong>MTU</strong>, and it is the origin of a number you have already seen: subtract a 20-byte IP header and an 8-byte ICMP header and you get <span class="mono">1472</span> — the largest <span class="mono">ping -l</span> your board answers.</p>
+
+    <div class="trap">
+      <span class="tag">Why padding is dangerous</span>
+      <p>Because of the 46-byte minimum, a small packet arrives <em>longer</em> than it really is. If your code trusts the frame length instead of the length in the IP header, it processes padding as data. Your stack gets this right: it derives payload length from the IP header, never from the frame.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 5 ================= -->
+<section class="ch" id="c5">
+  <div class="col">
+    <div class="ch-head"><span class="ch-num">05</span><h2>Rings and DMA</h2></div>
+    <p class="q">By the end: you can explain how a frame gets from the wire into memory without the CPU copying it.</p>
+
+    <p>At 100 Mbit/s a full frame arrives in 120 microseconds. A CPU that had to catch every byte as it landed would do nothing else. So it does not: the Ethernet controller writes directly into memory by itself. That is <strong>DMA</strong>.</p>
+
+    <p>The CPU and the DMA engine coordinate through a <strong>descriptor ring</strong> — a small circular array where each entry says "here is a buffer" and, crucially, <em>who owns it right now</em>.</p>
+
+    <figure>
+      <div class="frame">
+        <svg viewBox="0 0 760 300" role="img" aria-label="A four-entry receive descriptor ring. Two descriptors are owned by the DMA and empty, two hold received frames owned by the CPU.">
+          <defs>
+            <marker id="ar3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+              <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--signal)"/>
+            </marker>
+            <marker id="ar3c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+              <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--copper)"/>
+            </marker>
+          </defs>
+
+          <!-- ring of 4 -->
+          <g>
+            <rect x="300" y="30"  width="150" height="52" rx="4" fill="var(--copper-soft)" stroke="var(--copper)" stroke-width="1.6"/>
+            <text x="375" y="52" font-family="IBM Plex Mono, monospace" font-size="11" text-anchor="middle" fill="var(--copper)">DESC 0</text>
+            <text x="375" y="70" font-family="Archivo, sans-serif" font-size="11.5" text-anchor="middle" fill="currentColor">frame waiting</text>
+
+            <rect x="490" y="110" width="150" height="52" rx="4" fill="var(--copper-soft)" stroke="var(--copper)" stroke-width="1.6"/>
+            <text x="565" y="132" font-family="IBM Plex Mono, monospace" font-size="11" text-anchor="middle" fill="var(--copper)">DESC 1</text>
+            <text x="565" y="150" font-family="Archivo, sans-serif" font-size="11.5" text-anchor="middle" fill="currentColor">frame waiting</text>
+
+            <rect x="300" y="190" width="150" height="52" rx="4" fill="none" stroke="var(--signal)" stroke-width="1.6" stroke-dasharray="5 3"/>
+            <text x="375" y="212" font-family="IBM Plex Mono, monospace" font-size="11" text-anchor="middle" fill="var(--signal)">DESC 2</text>
+            <text x="375" y="230" font-family="Archivo, sans-serif" font-size="11.5" text-anchor="middle" fill="currentColor" opacity=".7">empty, armed</text>
+
+            <rect x="110" y="110" width="150" height="52" rx="4" fill="none" stroke="var(--signal)" stroke-width="1.6" stroke-dasharray="5 3"/>
+            <text x="185" y="132" font-family="IBM Plex Mono, monospace" font-size="11" text-anchor="middle" fill="var(--signal)">DESC 3</text>
+            <text x="185" y="150" font-family="Archivo, sans-serif" font-size="11.5" text-anchor="middle" fill="currentColor" opacity=".7">empty, armed</text>
+          </g>
+
+          <!-- circular arrows -->
+          <path d="M 452 56 Q 500 62 512 106" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".4"/>
+          <path d="M 545 164 Q 500 200 452 212" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".4"/>
+          <path d="M 298 216 Q 240 200 218 164" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".4"/>
+          <path d="M 208 106 Q 240 62 298 56" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".4"/>
+
+          <text x="375" y="140" font-family="Archivo, sans-serif" font-size="12" text-anchor="middle" fill="currentColor" opacity=".45">4 descriptors</text>
+          <text x="375" y="158" font-family="Archivo, sans-serif" font-size="12" text-anchor="middle" fill="currentColor" opacity=".45">round and round</text>
+
+          <!-- legend -->
+          <rect x="10" y="258" width="16" height="14" rx="2" fill="var(--copper-soft)" stroke="var(--copper)" stroke-width="1.4"/>
+          <text x="34" y="270" font-family="Archivo, sans-serif" font-size="12" fill="currentColor">OWN = 0 &#8212; yours. Read it, then hand it back.</text>
+          <rect x="400" y="258" width="16" height="14" rx="2" fill="none" stroke="var(--signal)" stroke-width="1.4" stroke-dasharray="4 2"/>
+          <text x="424" y="270" font-family="Archivo, sans-serif" font-size="12" fill="currentColor">OWN = 1 &#8212; the DMA&#8217;s. Do not touch.</text>
+        </svg>
+      </div>
+      <figcaption>One bit — <b>OWN</b> — is the entire handover protocol. The DMA fills a descriptor and clears OWN; your code reads it and sets OWN again. Nothing else is needed, and nothing else is safe.</figcaption>
+    </figure>
+
+    <p>When all four fill up because your software was too slow, the DMA has nowhere left to write and stops. That condition has a name — <strong>receive buffer unavailable</strong> — and recovering from it means handing back a descriptor and nudging the hardware to look again. Your driver does that on every release, which is why a flood test drops one packet and then recovers instead of going deaf. With the bigger ring the board runs today the frame usually waits in the MAC's own FIFO while the engine is stopped and is not lost at all; the counter still ticks, so read it as near misses, not losses (measured: 1079 frames on the wire, 1079 received, 8 ticks).</p>
+
+    <div class="board">
+      <span class="tag">On your board</span>
+      <p>Sixteen receive descriptors and eight transmit. It began as four and four, and under a flood of 300 rapid pings you saw exactly the picture above: the ring filled, one packet was lost, the engine restarted itself, and the next 40 pings were flawless. TCP made the cost visible: Windows sends six full frames back to back, 125&nbsp;µs apart, and a four-entry ring dropped about 300 of them per 256&nbsp;KB — silently repaired by Windows, at the price of throughput. At sixteen the drop counter reads zero.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 6 ================= -->
+<section class="ch" id="c6">
+  <div class="col">
+    <div class="ch-head"><span class="ch-num">06</span><h2>IP and addresses</h2></div>
+    <p class="q">By the end: you can explain why IP exists when Ethernet already delivers, and work out whether two addresses are on the same network.</p>
+
+    <p>Ethernet already delivers to a named machine. So why another layer?</p>
+
+    <p>Because Ethernet only works <em>on one wire</em>. MAC addresses have no structure that says where a machine is — they are serial numbers. To reach a machine three networks away, you would need every switch on earth to know every MAC address on earth. That does not scale.</p>
+
+    <p>IP addresses are structured. <span class="mono">169.254.100.50</span> splits into a <strong>network</strong> part and a <strong>host</strong> part, and the split is set by the <strong>netmask</strong>. That structure is what lets a router say "everything starting 169.254 goes that way" without knowing any individual machine.</p>
+
+    <figure>
+      <div class="frame">
+        <svg viewBox="0 0 760 250" role="img" aria-label="Applying the netmask 255.255.0.0 to 169.254.100.50 and 169.254.158.209 yields the same network, 169.254.0.0, so the two are on the same wire.">
+          <text x="10" y="24" font-family="IBM Plex Mono, monospace" font-size="10" fill="currentColor" opacity=".55">YOUR BOARD</text>
+          <text x="10" y="48" font-family="IBM Plex Mono, monospace" font-size="15" fill="currentColor">169 . 254 . 100 .  50</text>
+          <text x="10" y="72" font-family="IBM Plex Mono, monospace" font-size="15" fill="currentColor" opacity=".55">255 . 255 .   0 .   0</text>
+          <line x1="10" y1="82" x2="270" y2="82" stroke="currentColor" stroke-width="1.2"/>
+          <text x="10" y="104" font-family="IBM Plex Mono, monospace" font-size="15" fill="var(--signal)">169 . 254 .   0 .   0</text>
+          <text x="10" y="122" font-family="Archivo, sans-serif" font-size="11" fill="currentColor" opacity=".55">AND, byte by byte</text>
+
+          <text x="420" y="24" font-family="IBM Plex Mono, monospace" font-size="10" fill="currentColor" opacity=".55">YOUR LAPTOP</text>
+          <text x="420" y="48" font-family="IBM Plex Mono, monospace" font-size="15" fill="currentColor">169 . 254 . 158 . 209</text>
+          <text x="420" y="72" font-family="IBM Plex Mono, monospace" font-size="15" fill="currentColor" opacity=".55">255 . 255 .   0 .   0</text>
+          <line x1="420" y1="82" x2="680" y2="82" stroke="currentColor" stroke-width="1.2"/>
+          <text x="420" y="104" font-family="IBM Plex Mono, monospace" font-size="15" fill="var(--signal)">169 . 254 .   0 .   0</text>
+
+          <rect x="180" y="146" width="400" height="52" rx="5" fill="var(--signal-soft)" stroke="var(--signal)" stroke-width="1.6"/>
+          <text x="380" y="170" font-family="Archivo, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="var(--signal)">Same network</text>
+          <text x="380" y="188" font-family="Archivo, sans-serif" font-size="12" text-anchor="middle" fill="currentColor" opacity=".75">so send it straight there &#8212; no router involved</text>
+
+          <line x1="140" y1="112" x2="230" y2="142" stroke="var(--signal)" stroke-width="1.3"/>
+          <line x1="550" y1="112" x2="470" y2="142" stroke="var(--signal)" stroke-width="1.3"/>
+
+          <text x="10" y="230" font-family="Archivo, sans-serif" font-size="12" fill="currentColor" opacity=".65">If the two results differed, the packet would go to a router instead &#8212; and your board has none configured, so it refuses.</text>
+        </svg>
+      </div>
+      <figcaption>Every send starts with this test. Same network means "shout down the wire"; different network means "give it to the gateway". <b>It is a bitwise AND, nothing more.</b></figcaption>
+    </figure>
+
+    <h3>What is in the IP header</h3>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Field</th><th class="m">Bytes</th><th>What it is for</th></tr></thead>
+        <tbody>
+          <tr><td>Version &amp; header length</td><td class="m">1</td><td>Always <span class="mono">0x45</span> here: IPv4, 20-byte header</td></tr>
+          <tr><td>Total length</td><td class="m">2</td><td><strong>The authoritative length.</strong> Trust this, not the frame size</td></tr>
+          <tr><td>Identification, flags, offset</td><td class="m">4</td><td>Fragmentation — splitting a big packet across several frames</td></tr>
+          <tr><td>Time to live</td><td class="m">1</td><td>Decremented by every router; at zero the packet dies. Stops loops</td></tr>
+          <tr><td>Protocol</td><td class="m">1</td><td><span class="mono">1</span> = ICMP, <span class="mono">6</span> = TCP, <span class="mono">17</span> = UDP</td></tr>
+          <tr><td>Header checksum</td><td class="m">2</td><td>Covers the header only — <em>not</em> your data</td></tr>
+          <tr><td>Source, destination</td><td class="m">8</td><td>Four bytes each</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>Note the <strong>Protocol</strong> field. It plays exactly the same role for IP that EtherType plays for Ethernet: one number saying which piece of software gets the payload. You will see this pattern at every layer.</p>
+
+    <p class="key">Each layer needs exactly one field saying "what is inside me". Find that field and you understand the layer's place in the stack.</p>
+
+    <h3>Where an address comes from</h3>
+
+    <p>Nobody types 169.254.100.50 into a laptop. A host that joins a network asks for an address, and the asking is a protocol of its own: <strong>DHCP</strong>. The host has no address yet, so it shouts: a <em>DISCOVER</em> to everyone, from 0.0.0.0. A server answers with an <em>OFFER</em>: an address, a mask, a router, and how long the lease lasts. The host <em>REQUESTs</em> that offer, the server <em>ACKs</em> it, and from then on the host renews the lease when half of it has run out. Four messages, all carried in UDP, all of them needing to work before the host has an address to receive them at, which is why every one is a broadcast.</p>
+
+    <div class="board">
+      <span class="tag">On your board</span>
+      <p>Your board does this now. A small DHCP server on the laptop logged the whole exchange: DISCOVER, OFFER, REQUEST and ACK inside five milliseconds of the board booting, then a renewal every 20 s on a 40 s lease. If no server answers within eight seconds the board falls back to the static 169.254.100.50 and keeps asking. The router it is given is where anything off its own subnet is sent, which is the only routing this stack has: one subnet, one default.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 7 ================= -->
+<section class="ch" id="c7">
+  <div class="col">
+    <div class="ch-head"><span class="ch-num">07</span><h2>ARP, the missing link</h2></div>
+    <p class="q">By the end: you can explain the gap between an IP address and a deliverable frame, and why your first UDP send can fail.</p>
+
+    <p>Here is a problem the last two chapters created. You want to send to <span class="mono">169.254.158.209</span>. But to put a frame on the wire you need a <em>MAC</em> address, and nothing so far tells you which one belongs to that IP.</p>
+
+    <p><strong>ARP</strong> — Address Resolution Protocol — fills exactly that gap, by asking everyone.</p>
+
+    <figure>
+      <div class="frame">
+        <svg viewBox="0 0 760 270" role="img" aria-label="ARP exchange: the board broadcasts a who-has request to every station, and only the owner replies directly with its MAC address.">
+          <defs>
+            <marker id="ar4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--copper)"/>
+            </marker>
+            <marker id="ar4s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--pass)"/>
+            </marker>
+          </defs>
+
+          <rect x="10" y="30" width="130" height="44" rx="4" fill="var(--surface-2)" stroke="currentColor" stroke-width="1.4"/>
+          <text x="75" y="49" font-family="Archivo, sans-serif" font-size="12" font-weight="600" text-anchor="middle" fill="currentColor">Your board</text>
+          <text x="75" y="65" font-family="IBM Plex Mono, monospace" font-size="9.5" text-anchor="middle" fill="currentColor" opacity=".65">169.254.100.50</text>
+
+          <rect x="600" y="30" width="150" height="44" rx="4" fill="var(--surface-2)" stroke="currentColor" stroke-width="1.4"/>
+          <text x="675" y="49" font-family="Archivo, sans-serif" font-size="12" font-weight="600" text-anchor="middle" fill="currentColor">Your laptop</text>
+          <text x="675" y="65" font-family="IBM Plex Mono, monospace" font-size="9.5" text-anchor="middle" fill="currentColor" opacity=".65">169.254.158.209</text>
+
+          <rect x="330" y="30" width="110" height="44" rx="4" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".4"/>
+          <text x="385" y="55" font-family="Archivo, sans-serif" font-size="11.5" text-anchor="middle" fill="currentColor" opacity=".5">other stations</text>
+
+          <line x1="75" y1="80" x2="75" y2="240" stroke="currentColor" stroke-width="1" opacity=".3"/>
+          <line x1="385" y1="80" x2="385" y2="240" stroke="currentColor" stroke-width="1" opacity=".3"/>
+          <line x1="675" y1="80" x2="675" y2="240" stroke="currentColor" stroke-width="1" opacity=".3"/>
+
+          <!-- broadcast -->
+          <line x1="78" y1="118" x2="672" y2="118" stroke="var(--copper)" stroke-width="1.8" marker-end="url(#ar4)"/>
+          <line x1="78" y1="118" x2="382" y2="118" stroke="var(--copper)" stroke-width="1.8" marker-end="url(#ar4)"/>
+          <text x="375" y="108" font-family="IBM Plex Mono, monospace" font-size="11" text-anchor="middle" fill="var(--copper)">to ff:ff:ff:ff:ff:ff &#8212; everyone</text>
+          <text x="375" y="136" font-family="Archivo, sans-serif" font-size="12.5" text-anchor="middle" fill="currentColor">&#8220;Who has 169.254.158.209?&#8221;</text>
+
+          <!-- silence -->
+          <text x="385" y="170" font-family="Archivo, sans-serif" font-size="11.5" text-anchor="middle" fill="currentColor" opacity=".45">(not mine &#8212; ignored)</text>
+
+          <!-- reply -->
+          <line x1="672" y1="206" x2="78" y2="206" stroke="var(--pass)" stroke-width="1.8" marker-end="url(#ar4s)"/>
+          <text x="375" y="196" font-family="IBM Plex Mono, monospace" font-size="11" text-anchor="middle" fill="var(--pass)">unicast, straight back</text>
+          <text x="375" y="224" font-family="Archivo, sans-serif" font-size="12.5" text-anchor="middle" fill="currentColor">&#8220;I do &#8212; my MAC is 00:e0:4c:…&#8221;</text>
+
+          <text x="10" y="258" font-family="Archivo, sans-serif" font-size="12" fill="currentColor" opacity=".62">The answer is cached, so this happens once per peer, not once per packet.</text>
+        </svg>
+      </div>
+      <figcaption>A question shouted to the whole wire; an answer sent to one station. This is also how your laptop learned your board's address — <b>which is why <span class="mono">arp -a</span> showing <span class="mono">02-00-00-00-00-01</span> proves the board actually replied.</b></figcaption>
+    </figure>
+
+    <p>ARP is not carried inside IP. It sits directly in an Ethernet frame with EtherType <span class="mono">0x0806</span> — it has to, because it is the thing that makes IP possible in the first place.</p>
+
+    <div class="board">
+      <span class="tag">On your board</span>
+      <p>This explains a behaviour you have already met. <span class="mono">Eth_Udp_Send()</span> returns <span class="mono">ETH_E_NO_DATA</span> when ARP has no cached entry: with no memory allocator there is nowhere to park your datagram while the question and answer travel, so the send fails and you retry. Replying from inside a receive callback never hits it — the sender's address arrived with the frame.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 8 ================= -->
+<section class="ch" id="c8">
+  <div class="col">
+    <div class="ch-head"><span class="ch-num">08</span><h2>What ping really is</h2></div>
+    <p class="q">By the end: you can say exactly what those 32 bytes are and why the reply must echo them unchanged.</p>
+
+    <p><strong>ICMP</strong> is IP's own maintenance channel — the layer talking about itself rather than carrying anyone's data. Ping uses two of its messages: <em>echo request</em> (type 8) and <em>echo reply</em> (type 0).</p>
+
+    <p>The rule is almost comically simple: <strong>send back exactly what you received, with the type changed from 8 to 0.</strong> The identifier, the sequence number and every byte of payload come back untouched.</p>
+
+    <p>That is what makes ping a real test rather than a formality. The sender knows precisely what it sent; if one byte comes back wrong, something on the path corrupted it. <em>The sender's own memory is the oracle</em> — no trust in the responder is required.</p>
+
+    <p>Here is a real request, byte for byte:</p>
+
+    <div class="dump">
+<span class="off">0000</span>  <span class="eth">02 00 00 00 00 01  00 00 5e 00 53 10  08 00</span>
+      <span class="lbl">└ to your board ──┘  └ from laptop ───┘  └ IPv4</span>
+
+<span class="off">000e</span>  <span class="ip">45 00 00 3c  1a 2e 00 00  40 01  b8 c1</span>
+      <span class="lbl">│  │  └ 60 total │        TTL 64 │  └ header checksum</span>
+      <span class="lbl">│  └ no options  └ id        proto 1 = ICMP</span>
+      <span class="lbl">└ IPv4, 20-byte header</span>
+
+<span class="off">001a</span>  <span class="ip">a9 fe 9e d1   a9 fe 64 32</span>
+      <span class="lbl">└ 169.254.158.209  └ 169.254.100.50</span>
+
+<span class="off">0022</span>  <span class="icmp">08 00  4d 5a  00 01  00 2a</span>
+      <span class="lbl">│      │      │      └ sequence 42</span>
+      <span class="lbl">│      │      └ identifier</span>
+      <span class="lbl">└ type 8 = echo request, code 0</span>
+
+<span class="off">002a</span>  <span class="icmp">61 62 63 64 65 66 67 68 …</span>   <span class="lbl">32 bytes: "abcdefgh…"</span>
+    </div>
+
+    <p>Every field there is something from the last four chapters. The first 14 bytes are chapter 4. The next 20 are chapter 6. The <span class="mono">08 00</span> at offset <span class="mono">0x0022</span> is this chapter. The trailing letters are Windows filling space so the packet has a size.</p>
+
+    <div class="trap">
+      <span class="tag">A thing that will mislead you</span>
+      <p>When <span class="mono">ping</span> reports <em>"Reply from 169.254.158.209: Destination host unreachable"</em>, that address is <strong>your own laptop</strong>, not the board — it is your machine reporting that ARP failed. It counts as "received" in the summary line. During this project that once looked like 55% packet loss when the true figure was 100%. Always check <span class="mono">arp -a</span>, not the loss percentage.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 9 ================= -->
+<section class="ch" id="c9">
+  <div class="col">
+    <div class="ch-head"><span class="ch-num">09</span><h2>Ports and UDP</h2></div>
+    <p class="q">By the end: you can explain what a port adds that an IP address does not, and why the UDP checksum covers fields it never sends.</p>
+
+    <p>An IP address identifies a machine. But a machine runs many programs, and a packet arriving at your laptop has to reach the right one. That is what a <strong>port</strong> is: a 16-bit number naming a conversation endpoint <em>within</em> a machine.</p>
+
+    <p>UDP is the thinnest possible layer that adds ports. Eight bytes, and almost no promises.</p>
+
+    <figure>
+      <div class="frame">
+        <svg viewBox="0 0 760 300" role="img" aria-label="The UDP header is eight bytes; the checksum additionally covers a twelve-byte pseudo-header of IP addresses, protocol and length that is never transmitted.">
+          <!-- real header -->
+          <text x="10" y="22" font-family="IBM Plex Mono, monospace" font-size="10" fill="currentColor" opacity=".55">SENT ON THE WIRE &#8212; 8 BYTES</text>
+          <rect x="10"  y="32" width="175" height="44" rx="3" fill="var(--surface-2)" stroke="currentColor" stroke-width="1.5"/>
+          <rect x="185" y="32" width="175" height="44" rx="3" fill="var(--surface-2)" stroke="currentColor" stroke-width="1.5"/>
+          <rect x="360" y="32" width="175" height="44" rx="3" fill="var(--surface-2)" stroke="currentColor" stroke-width="1.5"/>
+          <rect x="535" y="32" width="175" height="44" rx="3" fill="var(--copper-soft)" stroke="var(--copper)" stroke-width="1.5"/>
+          <text x="97"  y="52" font-family="Archivo, sans-serif" font-size="12" text-anchor="middle" fill="currentColor">Source port</text>
+          <text x="272" y="52" font-family="Archivo, sans-serif" font-size="12" text-anchor="middle" fill="currentColor">Dest port</text>
+          <text x="447" y="52" font-family="Archivo, sans-serif" font-size="12" text-anchor="middle" fill="currentColor">Length</text>
+          <text x="622" y="52" font-family="Archivo, sans-serif" font-size="12" text-anchor="middle" fill="var(--copper)">Checksum</text>
+          <text x="97"  y="68" font-family="IBM Plex Mono, monospace" font-size="10" text-anchor="middle" fill="currentColor" opacity=".6">2 bytes</text>
+          <text x="272" y="68" font-family="IBM Plex Mono, monospace" font-size="10" text-anchor="middle" fill="currentColor" opacity=".6">2 bytes</text>
+          <text x="447" y="68" font-family="IBM Plex Mono, monospace" font-size="10" text-anchor="middle" fill="currentColor" opacity=".6">header + data</text>
+          <text x="622" y="68" font-family="IBM Plex Mono, monospace" font-size="10" text-anchor="middle" fill="var(--copper)" opacity=".8">2 bytes</text>
+
+          <!-- pseudo header -->
+          <text x="10" y="128" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--signal)">SUMMED BUT NEVER SENT &#8212; THE PSEUDO-HEADER, 12 BYTES</text>
+          <rect x="10"  y="138" width="175" height="44" rx="3" fill="var(--signal-soft)" stroke="var(--signal)" stroke-width="1.5" stroke-dasharray="5 3"/>
+          <rect x="185" y="138" width="175" height="44" rx="3" fill="var(--signal-soft)" stroke="var(--signal)" stroke-width="1.5" stroke-dasharray="5 3"/>
+          <rect x="360" y="138" width="110" height="44" rx="3" fill="var(--signal-soft)" stroke="var(--signal)" stroke-width="1.5" stroke-dasharray="5 3"/>
+          <rect x="470" y="138" width="110" height="44" rx="3" fill="var(--signal-soft)" stroke="var(--signal)" stroke-width="1.5" stroke-dasharray="5 3"/>
+          <text x="97"  y="158" font-family="Archivo, sans-serif" font-size="12" text-anchor="middle" fill="currentColor">Source IP</text>
+          <text x="272" y="158" font-family="Archivo, sans-serif" font-size="12" text-anchor="middle" fill="currentColor">Dest IP</text>
+          <text x="415" y="158" font-family="Archivo, sans-serif" font-size="12" text-anchor="middle" fill="currentColor">Protocol</text>
+          <text x="525" y="158" font-family="Archivo, sans-serif" font-size="12" text-anchor="middle" fill="currentColor">Length</text>
+          <text x="97"  y="174" font-family="IBM Plex Mono, monospace" font-size="10" text-anchor="middle" fill="currentColor" opacity=".6">4 bytes</text>
+          <text x="272" y="174" font-family="IBM Plex Mono, monospace" font-size="10" text-anchor="middle" fill="currentColor" opacity=".6">4 bytes</text>
+          <text x="415" y="174" font-family="IBM Plex Mono, monospace" font-size="10" text-anchor="middle" fill="currentColor" opacity=".6">17 = UDP</text>
+          <text x="525" y="174" font-family="IBM Plex Mono, monospace" font-size="10" text-anchor="middle" fill="currentColor" opacity=".6">again</text>
+
+          <path d="M 622 80 Q 622 108 300 134" fill="none" stroke="var(--copper)" stroke-width="1.4"/>
+          <text x="600" y="112" font-family="Archivo, sans-serif" font-size="11.5" fill="var(--copper)">the checksum covers both</text>
+
+          <rect x="10" y="216" width="700" height="62" rx="5" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".45"/>
+          <text x="26" y="240" font-family="Archivo, sans-serif" font-size="13" font-weight="600" fill="currentColor">Why borrow fields you already sent?</text>
+          <text x="26" y="262" font-family="Archivo, sans-serif" font-size="12.5" fill="currentColor" opacity=".78">Because the UDP header carries no addresses. Without the pseudo-header, a datagram misdelivered to the wrong host would still checksum perfectly.</text>
+        </svg>
+      </div>
+      <figcaption>The pseudo-header is a checksum-only construct: twelve bytes that exist purely to be summed. <b>Get this wrong and everything works on your desk</b> — because both machines compute the same wrong answer only if they make the same mistake, which they will not.</figcaption>
+    </figure>
+
+    <h3>Three details that catch everyone</h3>
+
+    <p><strong>The Length field counts the header.</strong> Its smallest legal value is 8, not 0. Take a length of 3, subtract 8 in 16-bit arithmetic, and you get 65531 — which, used as a payload size, reads 64 KB out of a 1.5 KB buffer. This is a real class of security bug, and it is why your stack checks the value <em>before</em> subtracting.</p>
+
+    <p><strong>A checksum of zero means "I did not compute one."</strong> UDP over IPv4 lets the sender skip it. The obvious implementation — compute the checksum, compare against the stored field — rejects exactly the datagrams the standard says to accept.</p>
+
+    <p><strong>A computed checksum of zero is transmitted as <span class="mono">0xFFFF</span>.</strong> Zero already means something else. In this arithmetic the two values are equal, so the receiver is satisfied either way — but only one of them says what you meant. It happens to about one datagram in 65,536: rare enough to work perfectly right up until it doesn't.</p>
+
+    <div class="board">
+      <span class="tag">On your board</span>
+      <p>Port 7 runs an echo service. When you sent 13 different payload lengths and every byte came back identical, Windows had already verified the checksum on each reply — so a wrong pseudo-header would have shown up as silence, not as bad data. <em>The test was checked by something outside the board.</em></p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 10 ================= -->
+<section class="ch" id="c10">
+  <div class="col">
+    <div class="ch-head"><span class="ch-num">10</span><h2>TCP, on the wire</h2></div>
+    <p class="q">By the end: you can read a TCP exchange segment by segment, say why a lost segment is noticed twice over, and explain what the board does about it. Every number in this chapter was captured from your board.</p>
+
+    <p>UDP promises almost nothing: your datagram may vanish, arrive twice, or arrive after one you sent later. For many things that is fine.</p>
+
+    <p>TCP promises a <strong>stream</strong>: every byte arrives, exactly once, in the order you sent it. Everything difficult follows from making that true over a network that offers none of it.</p>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>To promise this</th><th>You must build</th><th>In your stack</th></tr></thead>
+        <tbody>
+          <tr><td>Nothing is lost</td><td>Keep every unacknowledged byte and resend it: a timer, and a guess at how long is too long</td><td>an 8 KB send ring per connection; a timer set from measured round trips</td></tr>
+          <tr><td>Order is preserved</td><td>Hold early arrivals until the gap fills</td><td>one segment held aside per connection</td></tr>
+          <tr><td>No duplicates</td><td>Number every byte and remember what you have seen</td><td>32-bit sequence numbers, one per byte</td></tr>
+          <tr><td>Do not drown the receiver</td><td>A window the receiver advertises and you must respect</td><td>the free space of an 8 KB receive ring</td></tr>
+          <tr><td>Do not drown the network</td><td>Congestion control: infer capacity from loss, back off</td><td>a congestion window from 4 segments, halved on loss</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Reading a capture</h3>
+
+    <p>The board remembers the last 32 segments it sent or received, and hands them over on request. Each line below is one segment: the direction (<span class="mono">R</span> received from the laptop, <span class="mono">T</span> sent by the board), the time in milliseconds since boot, the flags, the sequence number, the acknowledgement number, and the number of bytes of data. That is nearly the entire TCP header. Read it slowly once and every later capture reads itself.</p>
+
+    <h3>One connection, start to finish</h3>
+
+    <p>The laptop connected to the board's echo service, sent 100 bytes, got them back, and then the board was told to close first. Here it is, with the numbers shortened to their last three digits once you have seen them whole.</p>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th class="m">t (ms)</th><th class="m">dir</th><th class="m">flags</th><th class="m">seq</th><th class="m">ack</th><th class="m">data</th><th>what it means</th></tr></thead>
+        <tbody>
+          <tr><td class="m">37054</td><td class="m">R</td><td class="m">SYN</td><td class="m">562574697</td><td class="m">-</td><td class="m">0</td><td>"I want to talk; my numbering starts at 562574697."</td></tr>
+          <tr><td class="m">37054</td><td class="m">T</td><td class="m">SYN ACK</td><td class="m">783817414</td><td class="m">…698</td><td class="m">0</td><td>"Agreed; mine starts at 783817414. I have your SYN, so I expect …698 next."</td></tr>
+          <tr><td class="m">37055</td><td class="m">R</td><td class="m">ACK</td><td class="m">…698</td><td class="m">…415</td><td class="m">0</td><td>"I have yours too." Connected, in one millisecond.</td></tr>
+          <tr><td class="m">37092</td><td class="m">R</td><td class="m">ACK PSH</td><td class="m">…698</td><td class="m">…415</td><td class="m">100</td><td>100 bytes, numbered …698 to …797.</td></tr>
+          <tr><td class="m">37092</td><td class="m">T</td><td class="m">ACK PSH</td><td class="m">…415</td><td class="m">…798</td><td class="m">100</td><td>The echo, and in the same segment: "I have everything up to …797, send …798 next."</td></tr>
+          <tr><td class="m">37134</td><td class="m">R</td><td class="m">ACK</td><td class="m">…798</td><td class="m">…515</td><td class="m">0</td><td>The laptop has the echo: …415 + 100 = …515.</td></tr>
+          <tr><td class="m">37159</td><td class="m">T</td><td class="m">FIN ACK</td><td class="m">…515</td><td class="m">…798</td><td class="m">0</td><td>"I have nothing more to send." The FIN takes number …515 itself.</td></tr>
+          <tr><td class="m">37160</td><td class="m">R</td><td class="m">ACK</td><td class="m">…798</td><td class="m">…516</td><td class="m">0</td><td>"Noted." The laptop may still send; this is a half-open state.</td></tr>
+          <tr><td class="m">37175</td><td class="m">R</td><td class="m">FIN ACK</td><td class="m">…798</td><td class="m">…516</td><td class="m">0</td><td>"Neither have I."</td></tr>
+          <tr><td class="m">37175</td><td class="m">T</td><td class="m">ACK</td><td class="m">…516</td><td class="m">…799</td><td class="m">0</td><td>Done. The board now waits a minute before reusing this pair of ports, in case a straggler arrives.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <figure>
+      <div class="frame">
+        <svg viewBox="0 0 820 400" role="img" aria-label="Sequence diagram of one TCP connection between the laptop and the board: three-way handshake, 100 bytes each way, and the four-segment close started by the board.">
+          <defs>
+            <marker id="ar10c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--copper)"/></marker>
+            <marker id="ar10s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--signal)"/></marker>
+          </defs>
+          <text x="100" y="22" font-family="Archivo, sans-serif" font-size="13" font-weight="600" text-anchor="middle" fill="currentColor">Your laptop</text>
+          <text x="700" y="22" font-family="Archivo, sans-serif" font-size="13" font-weight="600" text-anchor="middle" fill="currentColor">Your board</text>
+          <line x1="100" y1="34" x2="100" y2="380" stroke="currentColor" stroke-width="1.2" opacity=".35"/>
+          <line x1="700" y1="34" x2="700" y2="380" stroke="currentColor" stroke-width="1.2" opacity=".35"/>
+          <g font-family="IBM Plex Mono, monospace" font-size="10.5">
+            <text x="10" y="56" fill="currentColor" opacity=".55">open</text>
+            <line x1="104" y1="62" x2="696" y2="62" stroke="var(--copper)" stroke-width="1.7" marker-end="url(#ar10c)"/>
+            <text x="400" y="56" text-anchor="middle" fill="var(--copper)">SYN  seq …697</text>
+            <line x1="696" y1="90" x2="104" y2="90" stroke="var(--signal)" stroke-width="1.7" marker-end="url(#ar10s)"/>
+            <text x="400" y="84" text-anchor="middle" fill="var(--signal)">SYN ACK  seq …414  ack …698</text>
+            <line x1="104" y1="118" x2="696" y2="118" stroke="var(--copper)" stroke-width="1.7" marker-end="url(#ar10c)"/>
+            <text x="400" y="112" text-anchor="middle" fill="var(--copper)">ACK  ack …415</text>
+            <text x="10" y="160" fill="currentColor" opacity=".55">data</text>
+            <line x1="104" y1="166" x2="696" y2="166" stroke="var(--copper)" stroke-width="2.2" marker-end="url(#ar10c)"/>
+            <text x="400" y="160" text-anchor="middle" fill="var(--copper)">100 bytes  seq …698</text>
+            <line x1="696" y1="194" x2="104" y2="194" stroke="var(--signal)" stroke-width="2.2" marker-end="url(#ar10s)"/>
+            <text x="400" y="188" text-anchor="middle" fill="var(--signal)">100 bytes back  seq …415  ack …798</text>
+            <line x1="104" y1="222" x2="696" y2="222" stroke="var(--copper)" stroke-width="1.7" marker-end="url(#ar10c)"/>
+            <text x="400" y="216" text-anchor="middle" fill="var(--copper)">ACK  ack …515</text>
+            <text x="10" y="264" fill="currentColor" opacity=".55">close</text>
+            <line x1="696" y1="270" x2="104" y2="270" stroke="var(--signal)" stroke-width="1.7" marker-end="url(#ar10s)"/>
+            <text x="400" y="264" text-anchor="middle" fill="var(--signal)">FIN  seq …515</text>
+            <line x1="104" y1="298" x2="696" y2="298" stroke="var(--copper)" stroke-width="1.7" marker-end="url(#ar10c)"/>
+            <text x="400" y="292" text-anchor="middle" fill="var(--copper)">ACK  ack …516</text>
+            <line x1="104" y1="326" x2="696" y2="326" stroke="var(--copper)" stroke-width="1.7" marker-end="url(#ar10c)"/>
+            <text x="400" y="320" text-anchor="middle" fill="var(--copper)">FIN  seq …798</text>
+            <line x1="696" y1="354" x2="104" y2="354" stroke="var(--signal)" stroke-width="1.7" marker-end="url(#ar10s)"/>
+            <text x="400" y="348" text-anchor="middle" fill="var(--signal)">ACK  ack …799</text>
+            <text x="706" y="378" fill="var(--signal)">TIME-WAIT, 60 s</text>
+          </g>
+        </svg>
+      </div>
+      <figcaption>Ten segments, 121 ms. <b>A SYN and a FIN each cost one sequence number</b> though they carry no data: that is why …697 becomes …698 before any byte moves, and why the close is acknowledged with …516 and …799.</figcaption>
+    </figure>
+
+    <p>Two things to notice. Every segment the board sends carries an acknowledgement, and it is the acknowledgement that does the real work: it says "I have everything before this number", and the sender uses it to throw away what it no longer needs to keep. And the close is <em>four</em> segments, not two, because each direction of the stream is closed on its own. After the board's FIN the laptop could have gone on sending for as long as it liked.</p>
+
+    <h3>Loss, and the two ways to notice it</h3>
+
+    <p>Now the same board echoing 12000 bytes, with a test hook that throws away every fourth segment it sends. The laptop's stack is unmodified Windows. The board is sending nine segments of 1460 bytes; the fourth one never leaves.</p>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th class="m">t (ms)</th><th class="m">dir</th><th class="m">seq</th><th class="m">ack</th><th class="m">data</th><th>what it means</th></tr></thead>
+        <tbody>
+          <tr><td class="m">13845</td><td class="m">R</td><td class="m">-</td><td class="m">…901</td><td class="m">0</td><td rowspan="3">Three acknowledgements in the same millisecond, all saying "…901 next". The laptop got segments 5, 6 and 7 and is repeating that segment 4 is missing. <b>Three identical ACKs are the signal.</b></td></tr>
+          <tr><td class="m">13845</td><td class="m">R</td><td class="m">-</td><td class="m">…901</td><td class="m">0</td></tr>
+          <tr><td class="m">13845</td><td class="m">R</td><td class="m">-</td><td class="m">…901</td><td class="m">0</td></tr>
+          <tr><td class="m">13847</td><td class="m">T</td><td class="m">…901</td><td class="m">-</td><td class="m">1460</td><td><b>Fast retransmit</b>, 2 ms after the third duplicate: the board resends segment 4 without waiting for any timer.</td></tr>
+          <tr><td class="m">14868</td><td class="m">T</td><td class="m">…901</td><td class="m">-</td><td class="m">1460</td><td>The hook threw that one away too (it was the eighth segment). Nothing came back, so 1021 ms later the <b>timer</b> fires and the board resends again. The timer was set to one second: the round trip it measured, with a floor.</td></tr>
+          <tr><td class="m">14910</td><td class="m">R</td><td class="m">-</td><td class="m">…897</td><td class="m">0</td><td>Progress: …897 is 2996 bytes further on. The laptop had been holding segments 5 and 6 and released them the moment 4 arrived.</td></tr>
+          <tr><td class="m">17068</td><td class="m">T</td><td class="m">…897</td><td class="m">-</td><td class="m">1460</td><td>Another loss, no duplicates to trigger on; the timer again, now <b>2 s</b>.</td></tr>
+          <tr><td class="m">21268</td><td class="m">T</td><td class="m">…121</td><td class="m">-</td><td class="m">1460</td><td>The timer again, now <b>4 s</b>.</td></tr>
+          <tr><td class="m">29468</td><td class="m">T</td><td class="m">…121</td><td class="m">-</td><td class="m">1460</td><td>And again, <b>8 s</b>. The interval doubles each time: a network that keeps losing is a network that wants less, not more.</td></tr>
+          <tr><td class="m">29470</td><td class="m">R</td><td class="m">-</td><td class="m">…469</td><td class="m">0</td><td>All 12000 bytes acknowledged. Every byte arrived exactly once, 16 s later than it would have on a clean cable.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="key">A lost segment is noticed twice over: quickly, by the receiver repeating itself, and slowly, by a timer that doubles until it is answered. The first is how most losses are repaired; the second is the one that cannot be fooled.</p>
+
+    <div class="trap">
+      <span class="tag">Why the doubling matters</span>
+      <p>The doubling is not politeness. If every host on a congested network resent at a fixed rate, the retransmissions themselves would keep it congested for ever; this was learned on the real Internet in 1986, when throughput between two buildings 400 metres apart fell by a factor of a thousand. Backing off exponentially is what let the network recover, and every TCP since has done it.</p>
+    </div>
+
+    <h3>When the handshake itself is lost</h3>
+
+    <p>The test hook can also drop the board's reply to a SYN. The laptop connects, and for 1.5 s nothing the board sends gets out.</p>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th class="m">t (ms)</th><th class="m">dir</th><th class="m">flags</th><th>what it means</th></tr></thead>
+        <tbody>
+          <tr><td class="m">32010</td><td class="m">R</td><td class="m">SYN</td><td>The laptop asks.</td></tr>
+          <tr><td class="m">32010</td><td class="m">T</td><td class="m">SYN ACK</td><td>The board answers; the hook discards it.</td></tr>
+          <tr><td class="m">33016</td><td class="m">R</td><td class="m">SYN</td><td>Windows asks again after one second. It has its own timer.</td></tr>
+          <tr><td class="m">33016</td><td class="m">T</td><td class="m">SYN ACK</td><td>Answered again, lost again.</td></tr>
+          <tr><td class="m">33067</td><td class="m">T</td><td class="m">SYN ACK</td><td>The board's own timer, one second after its first reply. Lost.</td></tr>
+          <tr><td class="m">35028</td><td class="m">R</td><td class="m">SYN</td><td>Windows again, two seconds later this time.</td></tr>
+          <tr><td class="m">35028</td><td class="m">T</td><td class="m">SYN ACK</td><td>The hook was switched off at 1.5 s; this one arrives.</td></tr>
+          <tr><td class="m">35030</td><td class="m">R</td><td class="m">ACK</td><td>Connected, 3.02 s after the first attempt. The application saw a slow connect, nothing else.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>Both ends have a timer for the handshake, and either one alone would have completed it. That redundancy is typical: TCP was designed by people who assumed the other end might be slow, broken, or lying, and every mechanism has a second one behind it.</p>
+
+    <h3>The window</h3>
+
+    <p>Look back at the first capture: the laptop advertises a window of 64240 bytes, the board 8192. The window is the receiver saying "I have room for this much more", and the sender never has more than that in flight. The board's number is exactly the free space in its receive ring: it is measured, not chosen, and it shrinks as data arrives faster than the application reads it, down to zero if it must. A sender facing a zero window sends one probing byte now and then until the window opens; a receiver that read a little does not announce it until the space is worth a segment. Both of those rules exist because the naive versions produce a stream of tiny segments, and both were found by people who shipped the naive version first.</p>
+
+    <div class="board">
+      <span class="tag">Where your stack stands</span>
+      <p>It has TCP, every row of the table above, and it was proved the way this chapter reads: 23 cases against a synthetic peer on every boot, seven wire tests against Windows, five loss tests with the board discarding its own segments, and a deliberate defect for each tier to show the tests could fail. The design, the criteria written before the code, and every number are in the companion page <span class="mono">tcp-design.html</span>.</p>
+      <p>Two applications sit on it now. The status page you may have seen in a browser is served by this TCP on port 80, and the address you typed to reach it came from DHCP: the board asked the network for an address, mask and router, and renews the lease every 20 s. Chapter 12 has the file map.</p>
+      <p>And on the second day the cable moved to a Raspberry Pi acting as a router. The board resolved <span class="mono">example.com</span> through the name server its lease named, fetched the page from a server on the internet with a <span class="mono">200 OK</span> in 0.3 s, and set its clock from a public time server to the same second as the Pi. Every chapter of this document was in that one exchange: ARP for the router, an IP packet with a far-away destination handed to the router's hardware address, a UDP question to port 53, and a TCP stream to port 80 that crossed the internet and came back.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 11 ================= -->
+<section class="ch" id="c11">
+  <div class="col">
+    <div class="ch-head"><span class="ch-num">11</span><h2>One ping, end to end</h2></div>
+    <p class="q">By the end: everything above is one continuous story.</p>
+
+    <p>You type <span class="mono">ping 169.254.100.50</span>. Here is every step, with the chapter each one comes from.</p>
+
+    <figure>
+      <div class="frame">
+        <svg viewBox="0 0 820 470" role="img" aria-label="End-to-end trace of one ping: ARP resolution, frame construction, transmission, interrupt-driven receipt, reply construction and return, taking about one millisecond in total.">
+          <defs>
+            <marker id="ar5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--copper)"/>
+            </marker>
+            <marker id="ar5s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--signal)"/>
+            </marker>
+          </defs>
+
+          <text x="90" y="22" font-family="Archivo, sans-serif" font-size="13" font-weight="600" text-anchor="middle" fill="currentColor">Your laptop</text>
+          <text x="640" y="22" font-family="Archivo, sans-serif" font-size="13" font-weight="600" text-anchor="middle" fill="currentColor">Your board</text>
+          <line x1="90"  y1="34" x2="90"  y2="418" stroke="currentColor" stroke-width="1.2" opacity=".35"/>
+          <line x1="640" y1="34" x2="640" y2="418" stroke="currentColor" stroke-width="1.2" opacity=".35"/>
+
+          <!-- step rows -->
+          <g font-family="Archivo, sans-serif" font-size="12">
+            <text x="10" y="62" fill="currentColor" opacity=".5" font-family="IBM Plex Mono, monospace" font-size="10">ch 6</text>
+            <text x="104" y="62" fill="currentColor">Same network? 169.254 = 169.254 &#8594; yes, send direct</text>
+
+            <text x="10" y="98" fill="currentColor" opacity=".5" font-family="IBM Plex Mono, monospace" font-size="10">ch 7</text>
+            <line x1="94" y1="104" x2="636" y2="104" stroke="var(--copper)" stroke-width="1.7" marker-end="url(#ar5)"/>
+            <text x="365" y="98" text-anchor="middle" fill="var(--copper)" font-family="IBM Plex Mono, monospace" font-size="10.5">ARP: who has 169.254.100.50?</text>
+
+            <line x1="636" y1="132" x2="94" y2="132" stroke="var(--signal)" stroke-width="1.7" marker-end="url(#ar5s)"/>
+            <text x="365" y="126" text-anchor="middle" fill="var(--signal)" font-family="IBM Plex Mono, monospace" font-size="10.5">ARP: 02:00:00:00:00:01</text>
+
+            <text x="10" y="170" fill="currentColor" opacity=".5" font-family="IBM Plex Mono, monospace" font-size="10">ch 2</text>
+            <text x="104" y="170" fill="currentColor">Wrap 32 bytes in ICMP, then IP, then Ethernet &#8594; 74 bytes</text>
+
+            <text x="10" y="206" fill="currentColor" opacity=".5" font-family="IBM Plex Mono, monospace" font-size="10">ch 3</text>
+            <line x1="94" y1="212" x2="636" y2="212" stroke="var(--copper)" stroke-width="2.2" marker-end="url(#ar5)"/>
+            <text x="365" y="206" text-anchor="middle" fill="var(--copper)" font-family="IBM Plex Mono, monospace" font-size="10.5">74 bytes &#183; 2 bits per 50 MHz tick &#183; ~6 &#181;s</text>
+
+            <text x="10" y="246" fill="currentColor" opacity=".5" font-family="IBM Plex Mono, monospace" font-size="10">ch 5</text>
+            <text x="452" y="246" fill="currentColor">DMA writes it to a descriptor, raises IRQ 107</text>
+
+            <text x="10" y="276" fill="currentColor" opacity=".5" font-family="IBM Plex Mono, monospace" font-size="10">ch 4</text>
+            <text x="452" y="276" fill="currentColor">Type 0x0800 &#8594; hand to IP</text>
+
+            <text x="10" y="306" fill="currentColor" opacity=".5" font-family="IBM Plex Mono, monospace" font-size="10">ch 6</text>
+            <text x="452" y="306" fill="currentColor">Checksum ok, for me, protocol 1 &#8594; hand to ICMP</text>
+
+            <text x="10" y="336" fill="currentColor" opacity=".5" font-family="IBM Plex Mono, monospace" font-size="10">ch 8</text>
+            <text x="452" y="336" fill="currentColor">Type 8 &#8594; copy payload back, set type 0</text>
+
+            <line x1="636" y1="374" x2="94" y2="374" stroke="var(--signal)" stroke-width="2.2" marker-end="url(#ar5s)"/>
+            <text x="365" y="368" text-anchor="middle" fill="var(--signal)" font-family="IBM Plex Mono, monospace" font-size="10.5">echo reply &#8212; no ARP needed, address came with the frame</text>
+
+            <text x="104" y="406" fill="currentColor">Bytes match what was sent &#8594; print &#8220;time=1ms&#8221;</text>
+          </g>
+
+          <line x1="10" y1="432" x2="810" y2="432" stroke="currentColor" stroke-width="1" opacity=".3"/>
+          <text x="10" y="454" font-family="Archivo, sans-serif" font-size="12" fill="currentColor" opacity=".7">Roughly 12 &#181;s of that millisecond is wire time. Nearly all the rest is the two operating systems deciding to care.</text>
+        </svg>
+      </div>
+      <figcaption>Every step here is a chapter of this document. <b>The ARP exchange happens once</b>; the 24 later pings in a run skip straight to the frame.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ================= 12 ================= -->
+<section class="ch" id="c12">
+  <div class="col">
+    <div class="ch-head"><span class="ch-num">12</span><h2>Your stack, mapped</h2></div>
+    <p class="q">By the end: you can open any file in your project and say which chapter it implements.</p>
+
+    <p>Everything in this document exists as a file on your disk. This is the map.</p>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Chapter</th><th>Layer</th><th>File</th><th>What it does</th></tr></thead>
+        <tbody>
+          <tr><td class="m">03</td><td>Physical</td><td class="m">eth/port/s32k344/</td><td>Pin mux, clocks, PHY reset — the ten wires</td></tr>
+          <tr><td class="m">03</td><td>Physical</td><td class="m">eth/phy/Eth_Phy_Ksz8091.c</td><td>Talks to the PHY over MDIO; auto-negotiation</td></tr>
+          <tr><td class="m">04, 05</td><td>Ethernet</td><td class="m">eth/mac_eqos/Eth_Mac_Eqos.c</td><td>Descriptor rings, DMA, frame in and out</td></tr>
+          <tr><td class="m">04</td><td>Ethernet</td><td class="m">eth/net/Eth_Net.c</td><td>Frame header, EtherType dispatch, checksums</td></tr>
+          <tr><td class="m">07</td><td>Glue</td><td class="m">eth/net/Eth_Arp.c</td><td>IP ↔ MAC resolution and the cache</td></tr>
+          <tr><td class="m">06</td><td>IP</td><td class="m">eth/net/Eth_Ipv4.c</td><td>Header parse and build, protocol dispatch</td></tr>
+          <tr><td class="m">08</td><td>ICMP</td><td class="m">eth/net/Eth_Icmp.c</td><td>Echo request in, echo reply out</td></tr>
+          <tr><td class="m">09</td><td>UDP</td><td class="m">eth/net/Eth_Udp.c</td><td>Ports, pseudo-header checksum, port table</td></tr>
+          <tr><td class="m">06</td><td>Glue</td><td class="m">eth/net/Eth_Dhcp.c</td><td>Asking the network for an address, and keeping the lease alive</td></tr>
+          <tr><td class="m">10</td><td>TCP</td><td class="m">eth/net/Eth_Tcp.c</td><td>The stream: rings, timers, windows, all eleven states, and the loss injector that proves them</td></tr>
+          <tr><td class="m">10</td><td>Application</td><td class="m">app/App_Http.c</td><td>A status page over HTTP, the first thing built on the stream</td></tr>
+          <tr><td class="m">—</td><td>All</td><td class="m">eth/Eth_If.c</td><td>The front door: init, start, the main loop</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>The ordering is not arbitrary. Each file only knows about the one below it, which is what let you bring the board up one layer at a time — MDIO first, then loopback, then link, then ARP, then ping. When something broke, the layer that failed told you where to look.</p>
+
+    <p class="key">That is the real payoff of layering. Not elegance — diagnosability.</p>
+
+    <h3>Where to go next</h3>
+
+    <p>Read <span class="mono">Eth_Icmp.c</span> first. It is the shortest complete protocol in the project: receive, validate, build a reply, send. Once that file reads easily, <span class="mono">Eth_Udp.c</span> is the same shape with ports added, and <span class="mono">Eth_Arp.c</span> is the same shape again with a cache.</p>
+
+    <p>Leave <span class="mono">Eth_Mac_Eqos.c</span> until last. It is the largest file and the one furthest from the ideas — it is mostly register programming, and it makes far more sense once you already know what a frame is and why a ring exists.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="col">
+    <p>Written against the working stack on FRDM-A-S32K344: MAC <span class="mono">02:00:00:00:00:01</span>, IP <span class="mono">169.254.100.50/16</span>, KSZ8091 PHY at 100 Mbit/s full duplex, interrupt-driven receive on IRQ 107, ARP + IPv4 + ICMP + UDP + DHCP + TCP, and an HTTP status page on top. Every number in this document was measured on that board.</p>
+  </div>
+  <div class="col"><p>Copyright (c) 2026 Ashish kumar Verma. Released under the MIT license.</p></div>
+</footer>
+
+</div>
+</main>
+</div>

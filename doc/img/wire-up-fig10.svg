@@ -1,0 +1,57 @@
+<!-- SPDX-License-Identifier: MIT. Copyright (c) 2026 Ashish kumar Verma. -->
+<svg viewBox="0 0 820 470" role="img" aria-label="End-to-end trace of one ping: ARP resolution, frame construction, transmission, interrupt-driven receipt, reply construction and return, taking about one millisecond in total." xmlns="http://www.w3.org/2000/svg" width="820" height="470" color="#16212A" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<rect x="0" y="0" width="100%" height="100%" rx="10" fill="#FFFFFF"/>
+          <defs>
+            <marker id="ar5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 0 L 10 5 L 0 10 z" fill="#A85D28"/>
+            </marker>
+            <marker id="ar5s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 0 L 10 5 L 0 10 z" fill="#10708A"/>
+            </marker>
+          </defs>
+
+          <text x="90" y="22" font-family="Archivo, sans-serif" font-size="13" font-weight="600" text-anchor="middle" fill="currentColor">Your laptop</text>
+          <text x="640" y="22" font-family="Archivo, sans-serif" font-size="13" font-weight="600" text-anchor="middle" fill="currentColor">Your board</text>
+          <line x1="90"  y1="34" x2="90"  y2="418" stroke="currentColor" stroke-width="1.2" opacity=".35"/>
+          <line x1="640" y1="34" x2="640" y2="418" stroke="currentColor" stroke-width="1.2" opacity=".35"/>
+
+          <!-- step rows -->
+          <g font-family="Archivo, sans-serif" font-size="12">
+            <text x="10" y="62" fill="currentColor" opacity=".5" font-family="IBM Plex Mono, monospace" font-size="10">ch 6</text>
+            <text x="104" y="62" fill="currentColor">Same network? 169.254 = 169.254 &#8594; yes, send direct</text>
+
+            <text x="10" y="98" fill="currentColor" opacity=".5" font-family="IBM Plex Mono, monospace" font-size="10">ch 7</text>
+            <line x1="94" y1="104" x2="636" y2="104" stroke="#A85D28" stroke-width="1.7" marker-end="url(#ar5)"/>
+            <text x="365" y="98" text-anchor="middle" fill="#A85D28" font-family="IBM Plex Mono, monospace" font-size="10.5">ARP: who has 169.254.100.50?</text>
+
+            <line x1="636" y1="132" x2="94" y2="132" stroke="#10708A" stroke-width="1.7" marker-end="url(#ar5s)"/>
+            <text x="365" y="126" text-anchor="middle" fill="#10708A" font-family="IBM Plex Mono, monospace" font-size="10.5">ARP: 02:00:00:00:00:01</text>
+
+            <text x="10" y="170" fill="currentColor" opacity=".5" font-family="IBM Plex Mono, monospace" font-size="10">ch 2</text>
+            <text x="104" y="170" fill="currentColor">Wrap 32 bytes in ICMP, then IP, then Ethernet &#8594; 74 bytes</text>
+
+            <text x="10" y="206" fill="currentColor" opacity=".5" font-family="IBM Plex Mono, monospace" font-size="10">ch 3</text>
+            <line x1="94" y1="212" x2="636" y2="212" stroke="#A85D28" stroke-width="2.2" marker-end="url(#ar5)"/>
+            <text x="365" y="206" text-anchor="middle" fill="#A85D28" font-family="IBM Plex Mono, monospace" font-size="10.5">74 bytes &#183; 2 bits per 50 MHz tick &#183; ~6 &#181;s</text>
+
+            <text x="10" y="246" fill="currentColor" opacity=".5" font-family="IBM Plex Mono, monospace" font-size="10">ch 5</text>
+            <text x="452" y="246" fill="currentColor">DMA writes it to a descriptor, raises IRQ 107</text>
+
+            <text x="10" y="276" fill="currentColor" opacity=".5" font-family="IBM Plex Mono, monospace" font-size="10">ch 4</text>
+            <text x="452" y="276" fill="currentColor">Type 0x0800 &#8594; hand to IP</text>
+
+            <text x="10" y="306" fill="currentColor" opacity=".5" font-family="IBM Plex Mono, monospace" font-size="10">ch 6</text>
+            <text x="452" y="306" fill="currentColor">Checksum ok, for me, protocol 1 &#8594; hand to ICMP</text>
+
+            <text x="10" y="336" fill="currentColor" opacity=".5" font-family="IBM Plex Mono, monospace" font-size="10">ch 8</text>
+            <text x="452" y="336" fill="currentColor">Type 8 &#8594; copy payload back, set type 0</text>
+
+            <line x1="636" y1="374" x2="94" y2="374" stroke="#10708A" stroke-width="2.2" marker-end="url(#ar5s)"/>
+            <text x="365" y="368" text-anchor="middle" fill="#10708A" font-family="IBM Plex Mono, monospace" font-size="10.5">echo reply &#8212; no ARP needed, address came with the frame</text>
+
+            <text x="104" y="406" fill="currentColor">Bytes match what was sent &#8594; print &#8220;time=1ms&#8221;</text>
+          </g>
+
+          <line x1="10" y1="432" x2="810" y2="432" stroke="currentColor" stroke-width="1" opacity=".3"/>
+          <text x="10" y="454" font-family="Archivo, sans-serif" font-size="12" fill="currentColor" opacity=".7">Roughly 12 &#181;s of that millisecond is wire time. Nearly all the rest is the two operating systems deciding to care.</text>
+        </svg>
