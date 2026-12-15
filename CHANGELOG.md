@@ -30,8 +30,18 @@ First public release.
 
 ### Known issues
 
-- See section 16 of the README: an unexplained hang seen once on a busy home
-  network, connection slots exhausted by a reloading browser, and a status
-  page label that overstates frame loss.
+Three known bugs ship in this release. Each has a tracking issue with the
+evidence, the cause as far as it is known, a workaround and the planned fix.
+
+- [#1](https://github.com/ashishverma2614/s32k344-ethernet-stack/issues/1) **Board stops answering on a busy LAN after about 10 minutes of
+  browser auto-refresh.** Seen once, cause unknown. Do not leave a board on a
+  busy network unattended until it is explained; a power cycle restarts it.
+- [#2](https://github.com/ashishverma2614/s32k344-ethernet-stack/issues/2) **Status page refused for about a minute at a time when a
+  browser keeps reloading it.** Cause understood: two connection slots, and
+  idle connections closed by the server wait 60 s in TIME-WAIT. Load the
+  page without auto-refresh in the meantime.
+- [#3](https://github.com/ashishverma2614/s32k344-ethernet-stack/issues/3) **Status page calls a receive-ring near miss "frames lost".**
+  A label only: those frames are delivered. Real loss shows as receive
+  errors.
 
 Copyright (c) 2026 Ashish kumar Verma. MIT license.

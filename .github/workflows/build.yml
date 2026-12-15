@@ -77,13 +77,27 @@ jobs:
       - name: Create the release with the firmware attached
         env:
           GH_TOKEN: ${{ github.token }}
+        # The notes are this version's section of CHANGELOG.md, known issues
+        # included, followed by how to use the attached files.
         run: |
-          cd firmware
-          mv Ethernet_FRDM_S32k344_Learning.hex "s32k344-ethernet-stack-${GITHUB_REF_NAME}.hex"
-          mv Ethernet_FRDM_S32k344_Learning.elf "s32k344-ethernet-stack-${GITHUB_REF_NAME}.elf"
-          gh release create "$GITHUB_REF_NAME" \
-            "s32k344-ethernet-stack-${GITHUB_REF_NAME}.hex" \
-            "s32k344-ethernet-stack-${GITHUB_REF_NAME}.elf" \
+          set -eu
+          NAME="s32k344-ethernet-stack-${GITHUB_REF_NAME}"
+          mv firmware/Ethernet_FRDM_S32k344_Learning.hex "$NAME.hex"
+          mv firmware/Ethernet_FRDM_S32k344_Learning.elf "$NAME.elf"
+          VERSION="${GITHUB_REF_NAME#v}"
+          awk -v v="$VERSION" '$0 == "## " v {f = 1; next} /^## / && f {exit} f' CHANGELOG.md > notes.md
+          [ -s notes.md ] || echo "Release $GITHUB_REF_NAME." > notes.md
+          {
+            echo ""
+            echo "### Firmware files"
+            echo ""
+            echo "- \`$NAME.hex\`: flash it to the FRDM-A-S32K344 with S32 Design Studio or the P&E tools."
+            echo "- \`$NAME.elf\`: the same image with debug symbols, for gdb or the IDE debugger."
+            echo ""
+            echo "Built from this tag by the Build workflow. See the README's quick start."
+          } >> notes.md
+          cat notes.md
+          gh release create "$GITHUB_REF_NAME" "$NAME.hex" "$NAME.elf" \
             --repo "$GITHUB_REPOSITORY" \
             --title "$GITHUB_REF_NAME" \
-            --notes "Firmware for the FRDM-A-S32K344, built from this tag by the Build workflow. Flash the .hex with S32 Design Studio or the P&E tools; the .elf carries debug symbols. See the README's quick start and CHANGELOG.md."
+            --notes-file notes.md

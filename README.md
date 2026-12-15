@@ -867,7 +867,7 @@ Deliberate omissions, not oversights:
 
 Open, and worth knowing before a board is left on a network unattended:
 
-1. **The board once stopped answering on a home network.** On 11 September
+1. **The board once stopped answering on a home network** ([#1](https://github.com/ashishverma2614/s32k344-ethernet-stack/issues/1)). On 11 September
    2026, after about ten minutes of a browser reloading the status page every
    five seconds on a busy home LAN, the board stopped answering everything,
    ARP included, and never recovered on its own. The cause was not found:
@@ -876,7 +876,7 @@ Open, and worth knowing before a board is left on a network unattended:
    with `tools/deaf_dump.gdb` exist to catch it: they run the board under
    gdb, halt it the moment it stops answering, and print the fault
    registers, the DMA state and every counter.
-2. **Two connection slots fill up under a browser.** A browser reloading the
+2. **Two connection slots fill up under a browser** ([#2](https://github.com/ashishverma2614/s32k344-ethernet-stack/issues/2)). A browser reloading the
    page opens several connections at once, including spare ones that send
    nothing. The server closes an idle connection after 3 s, and because the
    server closed first, that slot then waits 60 s in TIME-WAIT, as TCP
@@ -884,7 +884,7 @@ Open, and worth knowing before a board is left on a network unattended:
    time. The planned fix: abort idle connections instead of closing them,
    which needs no TIME-WAIT; stop the favicon request; and raise
    `ETH_CFG_TCP_MAX_CONNS` to 4.
-3. **The status page calls a near miss a loss.** Its "Receive ring full
+3. **The status page calls a near miss a loss** ([#3](https://github.com/ashishverma2614/s32k344-ethernet-stack/issues/3)). Its "Receive ring full
    (frames lost)" row counts the times the receive ring ran dry. The MAC's
    own FIFO usually holds the frame meanwhile, so most of those frames are
    not lost; see `rxDropped` in `eth/mac_eqos/Eth_Mac_Eqos.h`.
