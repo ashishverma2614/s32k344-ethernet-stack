@@ -22,6 +22,12 @@ DNS, HTTP and SNTP clients. No RTOS, no heap and no vendor SDK: no RTD
 drivers, no lwIP, no generated code and no configuration tool. The whole
 firmware fits in about 45 KB of flash.
 
+![The FRDM-A-S32K344 board](doc/img/frdm-a-s32k344-board.jpg)
+
+*The FRDM-A-S32K344 this stack runs on: the S32K344 in the middle, the
+Ethernet socket (J7) and its magnetics on the right, the USB-C debug
+port on the left.*
+
 Copyright (c) 2026 Ashish kumar Verma. Released under the MIT license; see
 [LICENSE](LICENSE).
 
